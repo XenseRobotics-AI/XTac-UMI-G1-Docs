@@ -126,7 +126,7 @@ This table compares legacy V1 source recordings with Training MCAP. In Collector
 
 ## Downloading raw recordings {#raw-mcap}
 
-For XHE projects, use [task export](#export) to download a ZIP or upload the original `.xhe.mcap` files. The engineering-mode procedure below applies to individual legacy V1 source recordings for technical support or data analysis.
+For XHE projects, use [task export](#export) to download a ZIP or upload the original `.xhe.mcap` files; their content and how to read them are in [XHE data format](xhe-format.md). The engineering-mode procedure below applies to individual legacy V1 source recordings for technical support or data analysis.
 
 1. Enable engineering mode with guidance from technical support; the entry point is hidden in normal mode.
 2. On the Project page, find the recording and click "Export raw MCAP"; the browser downloads that recording's `.mcap` file directly (desktop and mobile both work).

@@ -114,6 +114,7 @@ plugins:
             网络与控制台入口: Network and console access
             实时监控与录制: Live monitor and recording
             项目、回放与导出: Projects, playback and export
+            XHE 数据格式: XHE data format
             系统设置: System settings
             安装: Installation
             主机配置: Host setup
@@ -289,6 +290,7 @@ nav:
       - 实时监控与录制: backpack/monitor-record.md
       - 夹爪按键、指示灯与语音: backpack/gripper.md
       - 项目、回放与导出: backpack/projects-export.md
+      - XHE 数据格式: backpack/xhe-format.md
       - 系统设置: backpack/system.md
       - 版本与升级: backpack/versions.md
       - 故障排查: backpack/troubleshooting.md
