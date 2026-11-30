@@ -2300,28 +2300,7 @@ Firmware upgrades: for a leader gripper see <a href="../pc/versions/#ota">Firmwa
 <p>The collection environment has no visuotactile inference engine, so marker flow, resultant force and depth fail with <code>No module named 'onnxruntime'</code>. When running in the collection environment, add <code>--no-force</code> to <code>rerun_viewer.py</code> and <code>gripper_console.py --rerun</code>, and <code>--outputs rectify,difference</code> to <code>tactile_sensor.py</code>. The standalone <code>taccap</code> environment does not have this limit.</p>
 </div>
 <h2 id="migrate">Migrating from older versions<a class="headerlink" href="#migrate" title="锚点链接">¶</a></h2>
-<p>The full list of changes is in the SDK's <a href="https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.0/CHANGELOG.md">CHANGELOG</a>.</p>
-<p><strong>0.1.x / 0.2.x → 0.4.x</strong></p>
-<ul>
-<li>The follower gripper now uses controllers: <code>ImpedanceController</code> or <code>ForcePositionController</code>, configured with <code>for_spec()</code>. The old <code>ControlLoop</code>, <code>set_position()</code> and similar interfaces have been removed.</li>
-<li>Positive velocity and torque now consistently mean the closing direction.</li>
-<li>Follower gripper firmware must be 1.2.5 or later; below 1.2.11 you are prompted to upgrade.</li>
-<li>The example scripts now select a gripper with a positional argument <code>left</code> / <code>right</code> / serial number, and the old control-type example scripts have been removed.</li>
-<li>The wrist camera frames delivered by gripper objects are now RGB by default.</li>
-</ul>
-<p><strong>0.3.x → 0.4.x</strong></p>
-<ul>
-<li>Force-position control now uses a single torque-limited control law, which holds more steadily when grasping; <code>snapshot().holding</code> becomes true about 150ms later than before, so revalidate any program that relies on it.</li>
-<li>When closing to 0, the final state may be either <code>HOLDING_FORCE</code> or <code>HOLDING_POSITION</code>; both are normal.</li>
-<li>During operation, <code>set_target(opening, grip_force)</code> with a grip force above 1.1N·m now raises an error instead of being silently accepted.</li>
-<li>New <code>g.motor.motor_version()</code> reads the motor firmware version (from gripper firmware 1.2.14 on, this works regardless of the motor's communication mode).</li>
-</ul>
-<p><strong>0.4.1 → 0.4.3</strong> (no API changes)</p>
-<ul>
-<li><code>ForcePositionController</code> no longer stutters when following a streamed target, at the cost of about 10–15ms more tracking lag.</li>
-<li>A stall short of a target that is still moving enters <code>HOLDING_FORCE</code> about 150ms later than before; review programs that rely on it to detect a grasp.</li>
-<li>The bundled follower firmware moves to 1.2.16; <a href="../follower/firmware/#mcu-ota">upgrade the firmware</a>.</li>
-</ul>
+<p>The full list of changes is in the SDK's <a href="https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.0/CHANGELOG.md">CHANGELOG</a>. These notes start from SDK 0.4.3.</p>
 <p><strong>0.4.3 → 0.4.4</strong> (no API changes)</p>
 <ul>
 <li>New <a href="#tactile">visuotactile</a> and <a href="#full-chain">full-chain check</a> examples.</li>
