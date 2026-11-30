@@ -2002,7 +2002,15 @@
 </tr>
 <tr>
 <td><strong>MCAP</strong></td>
-<td>The raw recording format for each Backpack Kit episode. It stores camera data, encoder data, gripper IMU readings, poses, and events by topic. LeRobot exports are converted from it</td>
+<td>A file format that stores multi-stream time series by topic. The Backpack Kit uses it for recordings and exports: <code>.xhe.mcap</code> raw recordings in XHE projects, and raw recordings plus exported <code>.train.mcap</code> in V1 projects</td>
+</tr>
+<tr>
+<td><strong>XHE</strong></td>
+<td>Xense Human-Experience, the default recording format for new projects from Collector 0.5.0: each recording is written directly as one <code>.xhe.mcap</code> holding the raw layer only; see <a href="../../backpack/xhe-format/">XHE data format</a></td>
+</tr>
+<tr>
+<td><strong>V1</strong></td>
+<td>The recording format before 0.5.0, still selectable for new projects; only V1 projects can export a LeRobot dataset or Training MCAP, see <a href="../../backpack/projects-export/#formats">Export formats</a></td>
 </tr>
 <tr>
 <td><strong>OTA bundle</strong></td>
