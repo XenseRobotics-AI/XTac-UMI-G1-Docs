@@ -2218,23 +2218,22 @@
 <td>Dual gripper</td>
 <td><code>bi_taccap_gripper</code></td>
 <td>6</td>
-<td>20 (32 with TCP velocity)</td>
+<td>20</td>
 </tr>
 <tr>
 <td>Dual gripper + stereo headset</td>
 <td><code>xtac_umi_g1</code></td>
 <td>8</td>
-<td>29 (41 with TCP velocity)</td>
+<td>29</td>
 </tr>
 <tr>
 <td>Dual gripper + headset right eye</td>
 <td><code>xtac_umi_g1</code></td>
 <td>7</td>
-<td>29 (41 with TCP velocity)</td>
+<td>29</td>
 </tr>
 </tbody>
 </table>
-<p><strong>TCP velocity</strong>: when the headset app reported tracker velocity during recording, 12 more dims are appended to state and action: <code>left_tcp.vx/vy/vz/wx/wy/wz</code> and <code>right_tcp.vx/vy/vz/wx/wy/wz</code>, the linear (m/s) and angular (rad/s) velocity of the left and right TCP, in the same frame as the poses. The first 20 / 29 dims keep their order. Whether a dataset has these 12 dims is decided by its first recording; a dataset cannot mix recordings with and without velocity, and exporting such a mix reports a dimension conflict.</p>
 <p>It also includes <code>meta/taccap_extrinsics.json</code> (tracker extrinsics) and <code>meta/xumi_collection_devices.json</code> (which devices recorded each episode and which version exported it).</p>
 <ul>
 <li><strong>Pose origin</strong>: the headset and left / right TCP poses in state and action are relative to the headset at the start of each episode, see <a href="../../common/coordinates/#episode-origin">Coordinate frames · Origin of exported data</a>.</li>

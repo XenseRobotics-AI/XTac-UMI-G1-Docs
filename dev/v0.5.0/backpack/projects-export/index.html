@@ -2218,23 +2218,22 @@
 <td>双爪</td>
 <td><code>bi_taccap_gripper</code></td>
 <td>6</td>
-<td>20（带末端速度 32）</td>
+<td>20</td>
 </tr>
 <tr>
 <td>双爪 + 头显双目</td>
 <td><code>xtac_umi_g1</code></td>
 <td>8</td>
-<td>29（带末端速度 41）</td>
+<td>29</td>
 </tr>
 <tr>
 <td>双爪 + 头显右单目</td>
 <td><code>xtac_umi_g1</code></td>
 <td>7</td>
-<td>29（带末端速度 41）</td>
+<td>29</td>
 </tr>
 </tbody>
 </table>
-<p><strong>末端速度</strong>：录制时头显应用上报了追踪器速度，状态与动作末尾再追加 12 维 <code>left_tcp.vx/vy/vz/wx/wy/wz</code>、<code>right_tcp.vx/vy/vz/wx/wy/wz</code>，即左右 TCP 的线速度（m/s）与角速度（rad/s），所在坐标系与位姿相同；前 20 / 29 维的顺序不变。带不带这 12 维按数据集里第一条录制决定，同一数据集不能混入带与不带速度的录制，混在一起导出会报维度冲突。</p>
 <p>另附 <code>meta/taccap_extrinsics.json</code>（追踪器外参）与 <code>meta/xumi_collection_devices.json</code>（每条数据由哪套设备采集、由哪个版本导出）。</p>
 <ul>
 <li><strong>位姿原点</strong>：状态与动作里的头显、左右 TCP 位姿以每条开录时的头显为原点，见<a href="../../common/coordinates/#episode-origin">坐标系 · 导出数据的原点</a>。</li>
