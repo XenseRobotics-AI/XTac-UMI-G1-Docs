@@ -310,7 +310,7 @@ In an exported LeRobot dataset, each row is the **observation** from frame t-1 p
 
 - The action leads the observation by one step; the first frame of each episode has nothing to pair with, so each episode is one frame shorter.
 - The poses `*_tcp.*` and `head.*` are 9-D each: position x, y, z plus a 6-D rotation; for the convention and the origin see [Export formats](projects-export.md#lerobot).
-- Dimensions: Dual gripper, state and action 20-D each, 6 image streams; Dual gripper + stereo headset, 29-D each, 8 streams; Dual gripper + headset right eye, 29-D each, 7 streams (`head_right` only). When the headset app reported TCP velocity, each gains 12 more dims (32 / 41), see [LeRobot dataset](projects-export.md#lerobot).
+- Dimensions: Dual gripper, state and action 20-D each, 6 image streams; Dual gripper + stereo headset, 29-D each, 8 streams; Dual gripper + headset right eye, 29-D each, 7 streams (`head_right` only).
 
 ## Known limitations {#faq}
 

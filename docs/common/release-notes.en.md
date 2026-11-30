@@ -7,7 +7,7 @@ Matching software and main changes for each documentation version. Changes to th
 Matching: Collector 0.5.0, XR 0.4.6, SDK 0.5.0 (firmware 1.3.1), collection v0.1.6.
 
 - New: [XHE data format](../backpack/xhe-format.md) and [FAQ](../product/faq.md).
-- Backpack Kit updated to Collector 0.5.0: XHE recording by default, 1080p wrist images, finalization checks, automatic upload; no rollback to 0.4.7. Added auto-delete after download, the pose view's Reset view, and LeRobot TCP velocity dims (32 / 41).
+- Backpack Kit updated to Collector 0.5.0: XHE recording by default, 1080p wrist images, finalization checks, automatic upload; no rollback to 0.4.7. Added auto-delete after download and the pose view's Reset view.
 - SDK 0.5.0 migration notes; the follower gripper chapter split into four pages.
 - TacVerse figures updated; visuotactile rate (60Hz) and follower IMU corrected.
 

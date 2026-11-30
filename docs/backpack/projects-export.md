@@ -108,11 +108,10 @@ V1 项目可分别导出 LeRobot 或 Training MCAP。XHE 项目直接生成 `.xh
 
 | 采集模式 | `robot_type` | 视频路数 | 状态 / 动作维度 |
 |---|---|---|---|
-| 双爪 | `bi_taccap_gripper` | 6 | 20（带末端速度 32） |
-| 双爪 + 头显双目 | `xtac_umi_g1` | 8 | 29（带末端速度 41） |
-| 双爪 + 头显右单目 | `xtac_umi_g1` | 7 | 29（带末端速度 41） |
+| 双爪 | `bi_taccap_gripper` | 6 | 20 |
+| 双爪 + 头显双目 | `xtac_umi_g1` | 8 | 29 |
+| 双爪 + 头显右单目 | `xtac_umi_g1` | 7 | 29 |
 
-**末端速度**：录制时头显应用上报了追踪器速度，状态与动作末尾再追加 12 维 `left_tcp.vx/vy/vz/wx/wy/wz`、`right_tcp.vx/vy/vz/wx/wy/wz`，即左右 TCP 的线速度（m/s）与角速度（rad/s），所在坐标系与位姿相同；前 20 / 29 维的顺序不变。带不带这 12 维按数据集里第一条录制决定，同一数据集不能混入带与不带速度的录制，混在一起导出会报维度冲突。
 
 另附 `meta/taccap_extrinsics.json`（追踪器外参）与 `meta/xumi_collection_devices.json`（每条数据由哪套设备采集、由哪个版本导出）。
 
