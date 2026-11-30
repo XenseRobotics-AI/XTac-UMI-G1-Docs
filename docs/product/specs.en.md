@@ -34,7 +34,7 @@ The fingertip sensor is Xense's GS-PS visuotactile sensor; see the [product page
 | Deformation accuracy | 0.1mm |
 | Modalities | 3D shape, 6-axis force, 3D force distribution, slip detection |
 
-The frame rate used during collection can be set as needed (the Developer Kit records tactile at 30fps by default).
+The frame rate used during collection can be set as needed: Backpack Kit XHE recordings store the 700×400 image rectified and color-corrected on the device, at 60fps; the Developer Kit records tactile at 30fps by default.
 
 ## Follower gripper {#follower}
 

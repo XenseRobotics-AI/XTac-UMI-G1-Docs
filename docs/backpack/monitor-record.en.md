@@ -64,7 +64,7 @@ The fields for a new task:
 
 Camera parameters and rectification:
 
-- **Wrist cameras and tactile sensors**: Choose 640×480 or 1920×1080 wrist capture when creating a project. 1080p requires matching fisheye calibration. XHE records tactile video at 60fps.
+- **Wrist cameras and tactile sensors**: Choose 640×480 or 1920×1080 wrist capture when creating a project. 1080p requires matching fisheye calibration. XHE records the tactile image rectified and color-corrected on the device, 700×400 at 60fps, see [XHE data format](xhe-format.md#topics).
 - **V1 export rectification**: Tactile images are geometrically rectified in the chosen orientation. If wrist fisheye rectification is enabled, export uses the calibration parameters saved at the start of recording.
 - **V1 LeRobot export**: Fixed at 30fps. When streaming encoding is enabled for V1, video is encoded at its native frame rate and written to disk during recording, at the same quality as High exports. Export can reuse the encoded video to reduce transcoding.
 

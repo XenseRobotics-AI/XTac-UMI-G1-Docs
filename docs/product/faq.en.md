@@ -91,7 +91,7 @@ Both configurations ([Backpack Kit](../backpack/index.md) / [Developer Kit](../p
     | Multi-device time sync | 5ms |
     | Visuotactile force accuracy / deformation accuracy | 0.2N / 0.1mm |
     | Headset pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) sends the headset pose to the collection unit |
-    | Tactile video and gripper IMU | XHE tactile video: 60fps. Gripper firmware 1.3.1 IMU: accelerometer and gyroscope up to 1125Hz, magnetometer 100Hz |
+    | Tactile video and gripper IMU | XHE records tactile video at 60fps and the gripper IMU at 100Hz. Through the SDK, gripper firmware 1.3.1 can report accelerometer and gyroscope at up to 1125Hz, magnetometer up to 100Hz |
 
     Source: [Technical specifications](specs.md#tracking). These are system specifications, not a per-unit factory report; real accuracy depends on tracker field of view, mounting and site lighting. The checks below are ones you can run yourself.
 

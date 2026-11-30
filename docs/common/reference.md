@@ -11,7 +11,9 @@
 | **XTac UMI Collector** | 数采背包上的采集软件，接入相机、夹爪 MCU 与头显位姿，负责录制、回放、导出与设备管理；当前发布版 0.5.0，以系统页为准 |
 | **控制台** | Collector 的浏览器界面（实时监控、项目、系统等页面），平板、手机、电脑连上背包后打开 |
 | **项目 / 任务 / episode** | 背包版的数据组织层级：项目下建任务，任务带 LeRobot 语言指令，每次开录到停录是一条 episode |
-| **MCAP** | 背包版每条 episode 的原始记录格式，按 topic 存相机、编码器、夹爪 IMU、位姿与事件。导出 LeRobot 时从它转换 |
+| **MCAP** | 按 topic 存多路时序数据的文件格式，背包版的录制与导出都用它：XHE 项目的原始录制 `.xhe.mcap`，V1 项目的原始录制与导出的 `.train.mcap` |
+| **XHE** | Xense Human-Experience，Collector 0.5.0 起新建项目的默认录制格式：每条录制直接写成一个 `.xhe.mcap`，只含原始层；见 [XHE 数据格式](../backpack/xhe-format.md) |
+| **V1** | 0.5.0 之前的录制格式，新建项目时可选；只有 V1 项目能导出 LeRobot 数据集与 Training MCAP，见[导出格式](../backpack/projects-export.md#formats) |
 | **OTA bundle** | 背包版 Collector 的升级包（`.tar.zst`），在控制台 系统 → 系统更新 页上传、校验、应用并重启，升级失败时自动回退上一版本；PC 版夹爪固件的 OTA 见[固件升级](../pc/versions.md#ota) |
 | **SoftAP** | 数采背包自建的常驻 WiFi 热点，SSID `xense-<序列号后 6 位>`，只有 5GHz，网关固定 `192.168.44.1`；不依赖现场网络的兜底入口 |
 | **TacCap** | 包名 `xense.taccap`、设备类型 `taccap_gripper` 与背包机身标签里的名字（Tactile Capture）；产品名为 XTac UMI G1 |
