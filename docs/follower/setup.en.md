@@ -7,7 +7,7 @@ Complete the four steps below in order before putting the gripper to work. Mount
 Do this once on every computer that runs the SDK; it is the same for the Backpack Kit and the Developer Kit. It requires Ubuntu 22.04 or 24.04 (x86_64).
 
 !!! tip "Computers that already have the Developer Kit collection environment"
-    The collection environment (v0.1.6) already includes SDK 0.5.0 (`third_party/taccap-gripper` in the data-collection repository). Skip steps 1–5,
+    The collection environment (v0.1.6) already includes SDK 0.5.1 (`third_party/taccap-gripper` in the data-collection repository). Skip steps 1–5,
     go to that directory inside the collection environment and start from [step 6](#host).
 
 ### Step 1: install Miniforge (mamba) {#miniforge}
@@ -34,7 +34,7 @@ sudo apt install -y git curl v4l-utils
 
 ```bash
 cd ~
-git clone --branch v0.5.0 https://github.com/XenseRobotics-AI/TacCap-Gripper.git
+git clone --branch v0.5.1 https://github.com/XenseRobotics-AI/TacCap-Gripper.git
 cd TacCap-Gripper
 ```
 
@@ -59,11 +59,11 @@ uv pip install -e . --no-build-isolation
 python -c "import xense.taccap as t; print(t.hello())"
 ```
 
-It should print `taccap-gripper OK; version 0.5.0`.
+It should print `taccap-gripper OK; version 0.5.1`.
 
 !!! warning "Build errors or the wrong version"
     - Run `mamba activate taccap` before installing, and keep `--no-build-isolation`.
-    - Version is not 0.5.0: this terminal is loading an SDK from somewhere else. Close it, open a new one, run only `mamba activate taccap` and try again.
+    - Version is not 0.5.1: this terminal is loading an SDK from somewhere else. Close it, open a new one, run only `mamba activate taccap` and try again.
 
 ### Step 6: host setup (miss one and the gripper will not connect) {#host}
 

@@ -1,6 +1,6 @@
 # SDK & development
 
-`xense.taccap` (repository [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper)) is the SDK for the XTac UMI G1 grippers. It provides both Python and C++ interfaces, for writing your own programs that read the leader gripper and control the follower gripper. This page is written for SDK 0.5.0.
+`xense.taccap` (repository [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper)) is the SDK for the XTac UMI G1 grippers. It provides both Python and C++ interfaces, for writing your own programs that read the leader gripper and control the follower gripper. This page is written for SDK 0.5.1.
 
 ## What it can do {#scope}
 
@@ -24,14 +24,14 @@ Visuotactile images are captured by `xensesdk` and are not part of this SDK; fro
 
 ## Install {#python}
 
-**We recommend using the collection environment directly**: once the data-collection repository `xense-taccap-lerobot` v0.1.6 is set up per [Installation](../pc/install.md) it already includes SDK 0.5.0 (submodule `third_party/taccap-gripper`), and the source and example scripts are all in that directory. To verify:
+**We recommend using the collection environment directly**: once the data-collection repository `xense-taccap-lerobot` v0.1.6 is set up per [Installation](../pc/install.md) it already includes SDK 0.5.1 (submodule `third_party/taccap-gripper`), and the source and example scripts are all in that directory. To verify:
 
 ```bash
 cd third_party/taccap-gripper
 python -c "import xense.taccap as t; print(t.hello())"
 ```
 
-It should print `taccap-gripper OK; version 0.5.0`. If the version is wrong, pull the submodules and rerun `./setup_env.sh --install`, see [Repo and submodule update](../pc/versions.md#repo-update).
+It should print `taccap-gripper OK; version 0.5.1`. If the version is wrong, pull the submodules and rerun `./setup_env.sh --install`, see [Repo and submodule update](../pc/versions.md#repo-update).
 
 ### Standalone install (Backpack Kit, or without the data-collection repository) {#standalone}
 
@@ -190,7 +190,7 @@ python python/examples/rerun_viewer.py left --save rig.rrd --duration 20   # sav
 
 ## Migrating from older versions {#migrate}
 
-The full list of changes is in the SDK's [CHANGELOG](https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.0/CHANGELOG.md). These notes start from SDK 0.4.3.
+The full list of changes is in the SDK's [CHANGELOG](https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.1/CHANGELOG.md). These notes start from SDK 0.4.3.
 
 **0.4.3 → 0.4.4** (no API changes)
 
@@ -221,3 +221,8 @@ The full list of changes is in the SDK's [CHANGELOG](https://github.com/XenseRob
 - From firmware 1.3.1, the IMU accelerometer and gyroscope (6 axes) report at up to 1125Hz and the magnetometer at up to 100Hz; high-rate IMU needs the timed exchange `start_exchange()`. 1125Hz is the firmware reporting limit; recording and delivery rates depend on the collection workflow. Follower motor status refreshes at the requested rate, and timed exchange receives motor status and IMU while sending targets. Followers add accelerometer and gyroscope calibration and magnetometer capture, with improved initialization and homing.
 - `close()` releases the wrist camera, so the same camera can be reopened right after.
 - Firmware can be flashed with `ota_update.py slave left`, selecting a gripper by role plus side.
+
+**0.5.0 → 0.5.1** (2026-11-25, backward compatible, bundled firmware unchanged)
+
+- `find_left()` / `find_right()` take an optional role: `find_left(role=t.Role.Follower)` (C++ `find_left(Role::Follower)`). Without it they still return the first unit found on that side, whatever its role; with a leader and a follower on the same side of one host that may be the wrong one, and a warning is logged. Programs that want one role should pass `role`.
+- The example visuotactile viewers (`tactile_sensor.py` and others) no longer show the image mirrored; they now rotate 90° clockwise, like the Backpack Kit and the collection driver. Examples only; the SDK's own output is unchanged.

@@ -64,13 +64,13 @@ The page footer shows the documentation version, which is independent of softwar
 
 | Docs version | xense-taccap-lerobot (Developer Kit collection) | XTac UMI XR (headset app) | XTac UMI Collector (Backpack Kit collection unit) | TacCap-Gripper SDK (gripper SDK) |
 |---|---|---|---|---|
-| v0.1.4 | v0.1.6 | 0.4.6 | 0.5.0 | 0.5.0 |
+| v0.1.4 | v0.1.6 | 0.4.6 | 0.5.0 | 0.5.1 |
 | v0.1.3 | v0.1.6 | 0.3.9 | 0.4.7 | 0.4.6 |
 | v0.1.2 | v0.1.5 | 0.3.6 | 0.4.6 | 0.4.5 |
 | v0.1.1 | v0.1.1 | 0.3.3 | 0.4.3 | 0.4.3 |
 | v0.1.0 | v0.1.0 | 0.3.2 | 0.4.3 | 0.4.1 |
 
-The gripper firmware ships with the SDK (SDK 0.5.0 ships leader and follower 1.3.1) and is not listed separately. How to upgrade each component is in [Developer Kit · Versions and upgrades](../pc/versions.md) and [Backpack Kit · Versions](../backpack/versions.md).
+The gripper firmware ships with the SDK (SDK 0.5.1 ships leader and follower 1.3.1) and is not listed separately. How to upgrade each component is in [Developer Kit · Versions and upgrades](../pc/versions.md) and [Backpack Kit · Versions](../backpack/versions.md).
 
 ## What this manual covers {#scope}
 

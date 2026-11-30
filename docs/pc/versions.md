@@ -5,13 +5,13 @@
 ## 必须升级到最新版本 {#required}
 
 !!! warning "采集前先把各项都升到下表版本，这不是可选项"
-    固件带[命令集 V2.1](#v21) 才支持行程标定，SDK 0.5.0 附带的镜像修掉了[已知缺陷](#ota-when)，三者齐了 `gripper.pos` 归一化才成立。主夹爪缺标定或固件过低会被拒绝连接；其它不配套组合照常落盘，但数据对不上。
+    固件带[命令集 V2.1](#v21) 才支持行程标定，SDK 0.5.1 附带的镜像修掉了[已知缺陷](#ota-when)，三者齐了 `gripper.pos` 归一化才成立。主夹爪缺标定或固件过低会被拒绝连接；其它不配套组合照常落盘，但数据对不上。
 
 | 组件 | 最低要求 | 怎么查 |
 |---|---|---|
 | `xense-taccap-lerobot` | `0.5.1+xtac.0.1.6` | `pip show lerobot` 或看 `pyproject.toml` |
-| `xense.taccap` SDK | **0.5.0** | `python -c "import xense.taccap as t; print(t.__version__)"` |
-| 夹爪固件 | 主、从夹爪 **≥ 1.3.1**（随 SDK 0.5.0 附带） | 跑 [`calibrate.py`](calibration.md#41) 或[直接读](#check-versions) |
+| `xense.taccap` SDK | **0.5.1** | `python -c "import xense.taccap as t; print(t.__version__)"` |
+| 夹爪固件 | 主、从夹爪 **≥ 1.3.1**（随 SDK 0.5.1 附带） | 跑 [`calibrate.py`](calibration.md#41) 或[直接读](#check-versions) |
 | 每台 leader 的编码器标定 | 零点 + 行程上限已写入 flash | [夹爪标定](calibration.md#41) |
 | XenseVR PC Service | ≥ v0.2.0，装机直接用 v0.2.1 | `dpkg -s xensevr-pc-service` 的 `Version` |
 
@@ -44,8 +44,8 @@ flowchart LR
 | `opencv-python` | `==4.12.0.88` | 4.12.0.88 |
 | NumPy | `>=1.26.4` | 2.2.6 |
 | `xense-taccap-lerobot` | 基于 lerobot 0.5.1，版本号 `0.5.1+xtac.0.1.6` | `v0.1.6` |
-| `xense.taccap` SDK | 与主仓库子模块 `third_party/taccap-gripper` 配套 | 0.5.0（tag `v0.5.0`） |
-| 夹爪固件 | 主、从夹爪 ≥ 1.3.1 | 主、从夹爪均为 1.3.1，命令集 V2.11，随 SDK 0.5.0 提供，以 `firmware/manifest.json` 为准 |
+| `xense.taccap` SDK | 与主仓库子模块 `third_party/taccap-gripper` 配套 | 0.5.1（tag `v0.5.1`） |
+| 夹爪固件 | 主、从夹爪 ≥ 1.3.1 | 主、从夹爪均为 1.3.1，命令集 V2.11，随 SDK 0.5.1 提供，以 `firmware/manifest.json` 为准 |
 | `xensesdk` | 由安装脚本提供 | 2.1.2 |
 | XenseVR PC Service(`.deb`) | ≥ v0.2.0（v0.2.0 起转发[头显相机](recording.md#56)帧） | v0.2.1 |
 | `xensevr_pc_service_sdk` | 在主仓库内，链接 `.deb` 的 C SDK | 0.2.1，版本号取自 `.deb` |
@@ -70,7 +70,7 @@ flowchart LR
 python - <<'EOF'
 import xense.taccap as t
 from xense.taccap import scan_grippers, LeaderGripper, Cmd
-print("xense.taccap", t.__version__, "(需要 >= 0.5.0)")
+print("xense.taccap", t.__version__, "(需要 >= 0.5.1)")
 for ep in scan_grippers():
     g = LeaderGripper(mcu_device=ep.mcu_device)   # 只读版本,主从夹爪通用
     ack = g.transport.send_cmd(Cmd.GetVersion, b"", 500)
@@ -81,7 +81,7 @@ EOF
 刷固件前的输出（两只主夹爪，旧版 `fw` 1.2.5，刷完应为 1.3.1）：
 
 ```text
-xense.taccap 0.5.0 (需要 >= 0.5.0)
+xense.taccap 0.5.1 (需要 >= 0.5.1)
   TCGU01A28Z0023m  Left   fw=1.2.5
   TCGU01A28Z0024m  Right  fw=1.2.5
 ```
@@ -115,9 +115,10 @@ python -c "import xensevr_pc_service_sdk as xrt; print('pico camera API:', hasat
 
 ### 0.1.6 {#whats-new-016}
 
-2026-11-23 发布。配套的 `lerobot-xense` 版本为 0.5.1，两个数采仓库均更新 SDK 子模块至 0.5.0。
+2026-11-25 发布。配套的 `lerobot-xense` 版本为 0.5.1，两个数采仓库均更新 SDK 子模块至 0.5.1。
 
-- 夹爪 SDK 升到 **0.5.0**，附带固件升到主夹爪 / 从夹爪 **1.3.1**，请[刷固件](#ota)。1.3.1 为腕部相机的 640×480 与 1920×1080 各存一份鱼眼内参；SDK 按固件能力自动适配，在 1.2.7 / 1.2.17 上照常运行。SDK 自身的变化见 [SDK · 从旧版本迁移](../sdk/index.md#migrate)。
+- 夹爪 SDK 升到 **0.5.1**，附带固件升到主夹爪 / 从夹爪 **1.3.1**，请[刷固件](#ota)。1.3.1 为腕部相机的 640×480 与 1920×1080 各存一份鱼眼内参；SDK 按固件能力自动适配，在 1.2.7 / 1.2.17 上照常运行。SDK 自身的变化见 [SDK · 从旧版本迁移](../sdk/index.md#migrate)。
+- **视触觉画面方向修正**：以前驱动用转置把竖版画面转成横版，转置等于顺时针转 90° 再左右翻转，所以 PC 版录的视触觉图与背包版左右镜像（接触点、剪切方向都反了）。现在改为顺时针旋转 90°，与背包版一致。新旧录制的视触觉画面方向不同，不要混进同一个数据集；旧数据集的视触觉帧左右翻转一次即与新版一致。
 - 从夹爪（`--robot.role=follower`）可以录制：开口度改为读电机状态并按设备自己的行程标定换算，与 SDK 的 `g.position()` 一致；只读，不使能电机。
 - 1920×1080 腕部相机可以打开：先请求 MJPEG 再设分辨率与帧率，`--robot.wrist_camera_width=1920 --robot.wrist_camera_height=1080` 不再报 `failed to set fps=30`。
 - 新型号视触觉模组（序列号带角色后缀，如 `GSPS01A29Z0023m`）和序列号末位为大写 `S` 的腕部相机能被识别。
@@ -156,14 +157,14 @@ python -c "import xensevr_pc_service_sdk as xrt; print('pico camera API:', hasat
 
 ## 仓库与子模块更新 {#repo-update}
 
-客户数采仓库 `xense-taccap-lerobot` 0.1.6 和 `lerobot-xense` 0.5.1 均使用 SDK 子模块 0.5.0。更新任一数采仓库后，在该仓库运行 `git fetch --tags --force` 和 `git submodule update`，随后在对应数采环境重新安装 SDK。以下是 `xense-taccap-lerobot` 的升级命令：
+客户数采仓库 `xense-taccap-lerobot` 0.1.6 和 `lerobot-xense` 0.5.1 均使用 SDK 子模块 0.5.1。更新任一数采仓库后，在该仓库运行 `git fetch --tags --force` 和 `git submodule update`，随后在对应数采环境重新安装 SDK。以下是 `xense-taccap-lerobot` 的升级命令：
 
 ```bash
 git fetch --tags --force
 git checkout v0.1.6
 git submodule update --init --recursive --progress
 ./setup_env.sh --install     # 对齐依赖并重编 xense.taccap
-git submodule status         # 子模块应对应 v0.5.0
+git submodule status         # 子模块应对应 v0.5.1
 ```
 
 !!! warning "拉完子模块必须重新编译 `xense.taccap`"
@@ -196,7 +197,7 @@ git submodule status         # 子模块应对应 v0.5.0
 ### 怎么刷
 
 !!! warning "先升级 SDK，再刷固件"
-    - 镜像随 SDK 走：先把子模块升到 SDK 0.5.0，用它刷写与校验，才能刷到 1.3.1；绝不要用低于 0.1.7 的 SDK 刷。
+    - 镜像随 SDK 走：先把子模块升到 SDK 0.5.1，用它刷写与校验，才能刷到 1.3.1；绝不要用低于 0.1.7 的 SDK 刷。
     - 先安装配套 SDK 再更新固件。主夹爪固件 1.2.7 起，IMU 与编码器设备时间戳改用 1 MHz 时基，约 71 分钟回绕。字段格式不变，但语义改变。自行解析设备时间戳的程序也要更新。
     - 镜像版本以 `firmware/manifest.json` 里的 `version` 为准，不要从 SDK 版本号推。
 

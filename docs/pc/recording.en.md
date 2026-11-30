@@ -229,7 +229,7 @@ Device identity is recorded in the hardware manifest: `lerobot-record` writes `m
 | `tcp.x`, `tcp.y`, `tcp.z` | Tracker → EEF TCP position | `--robot.enable_tracker` (default `true`) | float (m) |
 | `tcp.r1`..`tcp.r6` | Same, orientation as a 6-D rotation | as above | float |
 | `gripper.pos` | Gripper encoder | `--robot.enable_gripper` (default `true`) | float ∈ [0, 1] |
-| `tactile_left` / `tactile_right` | Left and right visuotactile sensors | recorded by default; `--robot.enable_tactile=false` is diagnostic only, see the warning below | uint8, about `(400, 700, 3)`; size is derived automatically, do not hard-code it |
+| `tactile_left` / `tactile_right` | Left and right visuotactile sensors | recorded by default; `--robot.enable_tactile=false` is diagnostic only, see the warning below | uint8, about `(400, 700, 3)`; size is derived automatically, do not hard-code it. The portrait image is rotated 90° clockwise to landscape, the same orientation as the Backpack Kit (from 0.1.6; earlier recordings are mirrored, see [the release notes](versions.md#whats-new-016)) |
 | `wrist_cam` | Wrist camera | `--robot.enable_wrist_camera` (default `true`) | uint8 `(H, W, 3)` |
 | `head_left` / `head_right` | Headset stereo, one key per eye | `--robot.type=xtac_umi_g1` (single gripper: `--robot.enable_head_camera=true`) | uint8, `(480, 640, 3)` by default |
 | `head.x/y/z` | Headset position (same world frame as `tcp.*`), also an action | as above | float (m) |

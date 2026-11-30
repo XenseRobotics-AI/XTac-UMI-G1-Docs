@@ -1,6 +1,6 @@
 # Follower gripper overview
 
-The follower gripper mounts on the robot's end effector, opens and closes under motor drive, and performs the motion captured with the leader gripper. This chapter shows how to control it with the `xense.taccap` SDK. It is written against [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper) **v0.5.0** and applies to both the Backpack Kit and the Developer Kit; features marked “0.4.4 and later” need 0.4.4 or newer.
+The follower gripper mounts on the robot's end effector, opens and closes under motor drive, and performs the motion captured with the leader gripper. This chapter shows how to control it with the `xense.taccap` SDK. It is written against [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper) **v0.5.1** and applies to both the Backpack Kit and the Developer Kit; features marked “0.4.4 and later” need 0.4.4 or newer.
 
 ![XTac UMI G1 follower gripper](../assets/product/follower-scene-front.webp){ width="720" }
 
@@ -15,7 +15,7 @@ The follower gripper mounts on the robot's end effector, opens and closes under 
 | Encoder / buttons | Yes | No |
 | Travel calibration | Manual | Automatic at power-on |
 | Last letter of the serial number | `m` | `s` |
-| Firmware bundled with SDK 0.5.0 | 1.3.1 | 1.3.1 |
+| Firmware bundled with SDK 0.5.1 | 1.3.1 | 1.3.1 |
 
 - Leader and follower grippers use separate firmware images under a shared version numbering scheme. The current version for both is **1.3.1**.
 

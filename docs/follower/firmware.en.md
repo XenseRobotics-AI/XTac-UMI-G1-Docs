@@ -8,7 +8,7 @@ The `[fw]` line of the [self-check](setup.md#self-check) output is the gripper f
 
 | Gripper firmware version | Notes |
 |---|---|
-| 1.3.1 | Bundled with SDK 0.5.0 and uses command set V2.11. Stores separate fisheye calibration for 640×480 and 1920×1080.<br>Adds IMU calibration and magnetometer capture, and improves initialization and homing. |
+| 1.3.1 | Bundled with SDK 0.5.0 / 0.5.1 and uses command set V2.11. Stores separate fisheye calibration for 640×480 and 1920×1080.<br>Adds IMU calibration and magnetometer capture, and improves initialization and homing. |
 | 1.2.17 | Bundled with SDK 0.4.5 / 0.4.6; upgrade to 1.3.1; device timestamps use a 1 MHz timebase, so the host needs SDK 0.4.5 or newer |
 | 1.2.16 | Bundled with SDK 0.4.3 / 0.4.4, fine to use |
 | 1.2.11 – 1.2.15 | Usable, upgrade recommended |
@@ -82,7 +82,7 @@ This requires gripper firmware 1.2.8 or later. The motor does not need to be rem
 
 ## Motor firmware version {#motor-version}
 
-SDK 0.5.0 ships EL05 motor firmware **1.0.5.0.4**. EL05 requires 1.0.5.0.4 or later. Older versions may cause irregular speed feedback or motion jitter. Contact [technical support](../common/reference.md#support) for the required file and upgrade guidance.
+SDK 0.5.1 ships EL05 motor firmware **1.0.5.0.4**. EL05 requires 1.0.5.0.4 or later. Older versions may cause irregular speed feedback or motion jitter. Contact [technical support](../common/reference.md#support) for the required file and upgrade guidance.
 
 Check the version (do not run this while control is running; the read may stop the motor; requires gripper firmware 1.2.14 or later):
 

@@ -5,13 +5,13 @@ Serial and version numbers here are examples; go by what you read on your own de
 ## You must upgrade to the latest versions {#required}
 
 !!! warning "Bring every item up to the versions in the table below before collecting; this is not optional"
-    The firmware needs [command set V2.1](#v21) for travel calibration, the images bundled with SDK 0.5.0 fix the [known defects](#ota-when), and `gripper.pos` normalization only holds once all three are in place. An uncalibrated leader, or one on too-old firmware, cannot connect; other mismatches still write to disk "normally", but the data will not line up.
+    The firmware needs [command set V2.1](#v21) for travel calibration, the images bundled with SDK 0.5.1 fix the [known defects](#ota-when), and `gripper.pos` normalization only holds once all three are in place. An uncalibrated leader, or one on too-old firmware, cannot connect; other mismatches still write to disk "normally", but the data will not line up.
 
 | Component | Minimum | How to check |
 |---|---|---|
 | `xense-taccap-lerobot` | `0.5.1+xtac.0.1.6` | `pip show lerobot`, or look at `pyproject.toml` |
-| `xense.taccap` SDK | **0.5.0** | `python -c "import xense.taccap as t; print(t.__version__)"` |
-| Gripper firmware | Leader and follower **≥ 1.3.1** (bundled with SDK 0.5.0) | Run [`calibrate.py`](calibration.md#41) or [read it directly](#check-versions) |
+| `xense.taccap` SDK | **0.5.1** | `python -c "import xense.taccap as t; print(t.__version__)"` |
+| Gripper firmware | Leader and follower **≥ 1.3.1** (bundled with SDK 0.5.1) | Run [`calibrate.py`](calibration.md#41) or [read it directly](#check-versions) |
 | Encoder calibration on every leader | Zero + travel limit written to flash | [Gripper calibration (zero + travel)](calibration.md#41) |
 | XenseVR PC Service | ≥ v0.2.0; install v0.2.1 on a new machine | `Version` from `dpkg -s xensevr-pc-service` |
 
@@ -44,8 +44,8 @@ For collection PC hardware, see [Collection PC requirements](install.md#host-spe
 | `opencv-python` | `==4.12.0.88` | 4.12.0.88 |
 | NumPy | `>=1.26.4` | 2.2.6 |
 | `xense-taccap-lerobot` | Based on lerobot 0.5.1, version `0.5.1+xtac.0.1.6` | `v0.1.6` |
-| `xense.taccap` SDK | Matched to the main repo's submodule `third_party/taccap-gripper` | 0.5.0 (tag `v0.5.0`) |
-| Gripper firmware | Leader and follower ≥ 1.3.1 | Leader and follower 1.3.1, command set V2.11, bundled with SDK 0.5.0, with `firmware/manifest.json` as the authority |
+| `xense.taccap` SDK | Matched to the main repo's submodule `third_party/taccap-gripper` | 0.5.1 (tag `v0.5.1`) |
+| Gripper firmware | Leader and follower ≥ 1.3.1 | Leader and follower 1.3.1, command set V2.11, bundled with SDK 0.5.1, with `firmware/manifest.json` as the authority |
 | `xensesdk` | Provided by the install script | 2.1.2 |
 | XenseVR PC Service (`.deb`) | ≥ v0.2.0 (v0.2.0 onward relays [head camera](recording.md#56) frames) | v0.2.1 |
 | `xensevr_pc_service_sdk` | In the main repo; links the `.deb`'s C SDK | 0.2.1, the version comes from the `.deb` |
@@ -70,7 +70,7 @@ The firmware version is not in the SN; read it with `GetVersion`. This also prin
 python - <<'EOF'
 import xense.taccap as t
 from xense.taccap import scan_grippers, LeaderGripper, Cmd
-print("xense.taccap", t.__version__, "(needs >= 0.5.0)")
+print("xense.taccap", t.__version__, "(needs >= 0.5.1)")
 for ep in scan_grippers():
     g = LeaderGripper(mcu_device=ep.mcu_device)   # read-only version query, works for both roles
     ack = g.transport.send_cmd(Cmd.GetVersion, b"", 500)
@@ -81,7 +81,7 @@ EOF
 Output before flashing (two leaders on the old `fw` 1.2.5; after flashing it should read 1.3.1):
 
 ```text
-xense.taccap 0.5.0 (needs >= 0.5.0)
+xense.taccap 0.5.1 (needs >= 0.5.1)
   TCGU01A28Z0023m  Left   fw=1.2.5
   TCGU01A28Z0024m  Right  fw=1.2.5
 ```
@@ -115,9 +115,10 @@ After moving to any new version you **must re-run `./setup_env.sh --install`**, 
 
 ### 0.1.6 {#whats-new-016}
 
-Released 2026-11-23. The corresponding `lerobot-xense` version is 0.5.1. Both collection repositories update the SDK submodule to 0.5.0.
+Released 2026-11-25. The corresponding `lerobot-xense` version is 0.5.1. Both collection repositories update the SDK submodule to 0.5.1.
 
-- The gripper SDK moves to **0.5.0** and the bundled firmware to leader / follower **1.3.1**; [flash it](#ota). 1.3.1 stores a separate fisheye calibration for 640×480 and 1920×1080 wrist cameras; the SDK adapts to the firmware's capabilities and still runs on 1.2.7 / 1.2.17. Changes in the SDK itself are in [SDK · Migrating from older versions](../sdk/index.md#migrate).
+- The gripper SDK moves to **0.5.1** and the bundled firmware to leader / follower **1.3.1**; [flash it](#ota). 1.3.1 stores a separate fisheye calibration for 640×480 and 1920×1080 wrist cameras; the SDK adapts to the firmware's capabilities and still runs on 1.2.7 / 1.2.17. Changes in the SDK itself are in [SDK · Migrating from older versions](../sdk/index.md#migrate).
+- **Visuotactile image orientation fixed**: the driver used to turn the portrait image landscape with a transpose, which is a 90° clockwise rotation plus a left-right flip, so visuotactile images recorded on the Developer Kit were mirrored relative to the Backpack Kit (contact points and shear directions reversed). It now rotates 90° clockwise, matching the Backpack Kit. Old and new recordings have different visuotactile orientation, so do not mix them in one dataset; flipping an old dataset's visuotactile frames left-right once makes them match the new ones.
 - Follower grippers (`--robot.role=follower`) can be recorded: the opening is now read from motor status and converted with the device's own travel calibration, matching the SDK's `g.position()`; read-only, the motor is never enabled.
 - 1920×1080 wrist cameras open: MJPEG is requested before resolution and frame rate, so `--robot.wrist_camera_width=1920 --robot.wrist_camera_height=1080` no longer fails with `failed to set fps=30`.
 - New visuotactile modules (serials with a role suffix, such as `GSPS01A29Z0023m`) and wrist cameras whose serial ends in an upper-case `S` are recognized.
@@ -156,14 +157,14 @@ Released 2026-11-23. The corresponding `lerobot-xense` version is 0.5.1. Both co
 
 ## Repo and submodule update {#repo-update}
 
-Both collection repositories, `xense-taccap-lerobot` 0.1.6 and `lerobot-xense` 0.5.1, use SDK submodule 0.5.0. After updating either collection repository, run `git fetch --tags --force` and `git submodule update` there. Then reinstall the SDK in its collection environment. The commands below apply to `xense-taccap-lerobot`:
+Both collection repositories, `xense-taccap-lerobot` 0.1.6 and `lerobot-xense` 0.5.1, use SDK submodule 0.5.1. After updating either collection repository, run `git fetch --tags --force` and `git submodule update` there. Then reinstall the SDK in its collection environment. The commands below apply to `xense-taccap-lerobot`:
 
 ```bash
 git fetch --tags --force
 git checkout v0.1.6
 git submodule update --init --recursive --progress
 ./setup_env.sh --install     # realign the dependencies and rebuild xense.taccap
-git submodule status         # the submodule should match v0.5.0
+git submodule status         # the submodule should match v0.5.1
 ```
 
 !!! warning "`xense.taccap` must be rebuilt after pulling the submodule"
@@ -196,7 +197,7 @@ Unless the board is replaced or the firmware erased, once is enough.
 ### How to flash
 
 !!! warning "Upgrade the SDK first, then flash the firmware"
-    - Images follow the SDK: bring the submodule to SDK 0.5.0 and flash and verify with it to reach 1.3.1; never flash with an SDK older than 0.1.7.
+    - Images follow the SDK: bring the submodule to SDK 0.5.1 and flash and verify with it to reach 1.3.1; never flash with an SDK older than 0.1.7.
     - Install the matching SDK before updating the firmware. Starting with leader firmware 1.2.7, IMU and encoder device timestamps use a 1 MHz timer and wrap after about 71 minutes. The field format is unchanged, but its semantics have changed. Update any application that parses device timestamps.
     - The `version` field in `firmware/manifest.json` is the authority on the image version; do not infer it from the SDK version.
 

@@ -229,7 +229,7 @@ ValueError: --robot.id is required: the station label for this rig, e.g. --robot
 | `tcp.x`, `tcp.y`, `tcp.z` | 追踪器 → EEF TCP 位置 | `--robot.enable_tracker`（默认 `true`） | float(m) |
 | `tcp.r1`..`tcp.r6` | 同上，姿态的 6-D 旋转 | 同上 | float |
 | `gripper.pos` | 夹爪编码器 | `--robot.enable_gripper`（默认 `true`） | float ∈ [0, 1] |
-| `tactile_left` / `tactile_right` | 左右视触觉传感器 | 默认采集；`--robot.enable_tactile=false` 仅排查用，见下方警告 | uint8，约 `(400, 700, 3)`，宽高自动推导勿写死 |
+| `tactile_left` / `tactile_right` | 左右视触觉传感器 | 默认采集；`--robot.enable_tactile=false` 仅排查用，见下方警告 | uint8，约 `(400, 700, 3)`，宽高自动推导勿写死；竖版原图顺时针转 90° 存成横版，与背包版同向（0.1.6 起，此前为左右镜像，见[版本说明](versions.md#whats-new-016)） |
 | `wrist_cam` | 腕部相机 | `--robot.enable_wrist_camera`（默认 `true`） | uint8 `(H, W, 3)` |
 | `head_left` / `head_right` | 头显双目，一只眼一个键 | `--robot.type=xtac_umi_g1`（单夹爪为 `--robot.enable_head_camera=true`） | uint8，默认 `(480, 640, 3)` |
 | `head.x/y/z` | 头显位置（同 `tcp.*` 世界系），也是动作 | 同上 | float(m) |

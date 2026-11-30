@@ -1,6 +1,6 @@
 # SDK 与二次开发
 
-`xense.taccap`（仓库 [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper)）是 XTac UMI G1 夹爪的开发包，提供 Python 与 C++ 两种接口，用于自己编写程序读取主夹爪、控制从夹爪。本页按 SDK 0.5.0 编写。
+`xense.taccap`（仓库 [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper)）是 XTac UMI G1 夹爪的开发包，提供 Python 与 C++ 两种接口，用于自己编写程序读取主夹爪、控制从夹爪。本页按 SDK 0.5.1 编写。
 
 ## 能做什么 {#scope}
 
@@ -24,14 +24,14 @@
 
 ## 安装 {#python}
 
-**推荐直接用数采环境**：按[安装](../pc/install.md)装好数采仓库 `xense-taccap-lerobot` v0.1.6 后就已经带有 SDK 0.5.0（子模块 `third_party/taccap-gripper`），源码和示例脚本都在这个目录下。验证：
+**推荐直接用数采环境**：按[安装](../pc/install.md)装好数采仓库 `xense-taccap-lerobot` v0.1.6 后就已经带有 SDK 0.5.1（子模块 `third_party/taccap-gripper`），源码和示例脚本都在这个目录下。验证：
 
 ```bash
 cd third_party/taccap-gripper
 python -c "import xense.taccap as t; print(t.hello())"
 ```
 
-应输出 `taccap-gripper OK; version 0.5.0`。版本不对时拉子模块并重跑 `./setup_env.sh --install`，见[仓库与子模块更新](../pc/versions.md#repo-update)。
+应输出 `taccap-gripper OK; version 0.5.1`。版本不对时拉子模块并重跑 `./setup_env.sh --install`，见[仓库与子模块更新](../pc/versions.md#repo-update)。
 
 ### 单独安装（背包版或不用数采仓库） {#standalone}
 
@@ -190,7 +190,7 @@ python python/examples/rerun_viewer.py left --save rig.rrd --duration 20   # 存
 
 ## 从旧版本迁移 {#migrate}
 
-完整变更见 SDK 的 [CHANGELOG](https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.0/CHANGELOG.md)。文档从 SDK 0.4.3 起记录迁移要点。
+完整变更见 SDK 的 [CHANGELOG](https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.1/CHANGELOG.md)。文档从 SDK 0.4.3 起记录迁移要点。
 
 **0.4.3 → 0.4.4**（接口不变）
 
@@ -221,3 +221,8 @@ python python/examples/rerun_viewer.py left --save rig.rrd --duration 20   # 存
 - 固件 1.3.1 起，IMU 的加速度与角速度（6 轴）最高可按 1125Hz 上报，磁力计最高 100Hz；高频 IMU 需用分时交换 `start_exchange()`。1125Hz 是固件上报上限，录制与交付数据的采样率取决于所用采集流程。从夹爪的电机状态按请求的频率刷新，分时交换可在下发目标的同时获取电机状态与 IMU。从夹爪新增加速度计和陀螺仪校准、磁力计数据采集，并优化初始化及回零。
 - `close()` 会释放腕部相机，同一相机关闭后可以立即重新打开。
 - 刷固件可以写 `ota_update.py slave left`，按角色加左右选择夹爪。
+
+**0.5.0 → 0.5.1**（2026-11-25，向后兼容，附带固件不变）
+
+- `find_left()` / `find_right()` 可按角色过滤：`find_left(role=t.Role.Follower)`（C++ 为 `find_left(Role::Follower)`）。不传角色时仍返回这一侧最先扫到的那只，不论主从；同一台主机上同侧既接主夹爪又接从夹爪时可能拿错，此时会打一条警告。只想打开某一角色的程序请传 `role`。
+- 示例里的视触觉查看器（`tactile_sensor.py` 等）修正了画面左右镜像，现在与背包版、数采驱动一样顺时针旋转 90°。只影响示例，SDK 本身输出不变。
