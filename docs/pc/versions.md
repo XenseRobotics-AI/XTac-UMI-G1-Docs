@@ -13,6 +13,8 @@
 | `xense.taccap` SDK | **0.5.1** | `python -c "import xense.taccap as t; print(t.__version__)"` |
 | 夹爪固件 | 主、从夹爪 **≥ 1.3.1**（随 SDK 0.5.1 附带） | 跑 [`calibrate.py`](calibration.md#41) 或[直接读](#check-versions) |
 | 每台 leader 的编码器标定 | 零点 + 行程上限已写入 flash | [夹爪标定](calibration.md#41) |
+| Pico OS（头显系统） | **≥ 5.15.8** | 头显 设置 → 通用 → 关于；见 [Pico4 头显与追踪器](../common/pico4.md) |
+| XTac UMI XR（头显应用） | **≥ 0.4.6** | 在头显应用库查看；见[安装 XTac UMI XR](../common/pico4.md#pico-app) |
 | XenseVR PC Service | ≥ v0.2.0，装机直接用 v0.2.1 | `dpkg -s xensevr-pc-service` 的 `Version` |
 
 顺序（升级不产生标定值，标定放最后）：

@@ -11,8 +11,8 @@ The following baseline applies to XTac UMI Collector 0.5.0. Check it after upgra
 | Tablet OS (REDMI Pad 2 SE) | 3.0.303 or later recommended | Tablet Settings → My device |
 | Backpack system firmware | RK3588 V1.2.3 | Factory-installed. See [System image](#system-image) |
 | XTac UMI Collector (collection unit) | 0.5.0 | Console System → [Device information](system.md#device-info). See [Importing an upgrade bundle](#bundle) |
-| Pico OS | 5.15.5.U or later recommended | Headset Settings → General → About. See [Pico4 headset and tracker setup](../common/pico4.md#pico-system) |
-| XTac UMI XR (headset app) | 0.4.6 (latest release; the headset features new in Collector 0.5.0 need it) | Headset app library. See [Installing or upgrading XTac UMI XR](../common/pico4.md#pico-app) |
+| Pico OS | **5.15.8** or later (required) | Headset Settings → General → About. See [Pico4 headset and tracker setup](../common/pico4.md#pico-system) |
+| XTac UMI XR (headset app) | **0.4.6** or later (needed for the headset features new in Collector 0.5.0) | Headset app library. See [Installing or upgrading XTac UMI XR](../common/pico4.md#pico-app) |
 | Leader gripper firmware | **1.3.1** or later | Console System → [Device information](system.md#device-info). See [Gripper firmware](#gripper-firmware) |
 | Follower gripper firmware | **1.3.1** or later | See [Follower firmware](../follower/firmware.md#check-version) |
 

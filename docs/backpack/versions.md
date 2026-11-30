@@ -11,8 +11,8 @@
 | 平板 OS（REDMI Pad 2 SE） | 建议 3.0.303 及以上 | 平板 设置 → 我的设备；随系统更新 |
 | 数采背包 OS 固件 | RK3588 V1.2.3 | 出厂预装，见[系统镜像](#system-image) |
 | XTac UMI Collector（采集单元） | 0.5.0 | 控制台 系统 → [设备信息](system.md#device-info)；升级见[导入升级包](#bundle) |
-| Pico OS | 建议 5.15.5.U 及以上 | 头显 设置 → 通用 → 关于；见 [Pico4 头显与追踪器](../common/pico4.md#pico-system) |
-| XTac UMI XR（头显应用） | 0.4.6（最新发布版，Collector 0.5.0 新增的头显功能需要此版本） | 在头显应用库查看。见[安装或升级 XTac UMI XR](../common/pico4.md#pico-app) |
+| Pico OS | **5.15.8** 及以上（必须） | 头显 设置 → 通用 → 关于；见 [Pico4 头显与追踪器](../common/pico4.md#pico-system) |
+| XTac UMI XR（头显应用） | **0.4.6** 及以上（Collector 0.5.0 新增的头显功能需要） | 在头显应用库查看。见[安装或升级 XTac UMI XR](../common/pico4.md#pico-app) |
 | 主夹爪固件 | **1.3.1** 及以上 | 控制台 系统 → [设备信息](system.md#device-info)；见[夹爪固件](#gripper-firmware) |
 | 从夹爪固件 | **1.3.1** 及以上 | 见[从夹爪固件](../follower/firmware.md#check-version) |
 

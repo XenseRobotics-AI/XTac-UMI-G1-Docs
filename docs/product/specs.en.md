@@ -58,7 +58,7 @@ How to use it is in [Follower gripper](../follower/index.md); the flange interfa
 | Parameter | Specification |
 |---|---|
 | Pose source | Pico4 Ultra Enterprise headset + trackers, 6-DoF |
-| Pose streaming | [XTac UMI XR 0.4.6](../common/pico4.md#pico-app) sends headset and tracker poses to the collection unit |
+| Pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) (0.4.6 or later) sends headset and tracker poses to the collection unit |
 | Collector 0.5.0 headset video specifications | Stereo (per eye): 1280×960 @ 30fps<br>Right eye only: 1920×1440 @ 30fps |
 | Positioning accuracy | < 3mm |
 | Multi-device time sync | 5ms |

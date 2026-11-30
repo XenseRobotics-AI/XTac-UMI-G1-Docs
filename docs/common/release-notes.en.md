@@ -8,7 +8,7 @@ Matching: Collector 0.5.0, XR 0.4.6, SDK 0.5.1 (firmware 1.3.1), collection v0.1
 
 - New: [XHE data format](../backpack/xhe-format.md) and [FAQ](../product/faq.md).
 - Backpack Kit updated to Collector 0.5.0: XHE recording by default, 1080p wrist images, finalization checks, automatic upload; no rollback to 0.4.7. Instructions checked against 0.5.0, with export, upload and the V1 training MCAP format filled in.
-- Gripper firmware requirement unified at 1.3.1 or later.
+- Gripper firmware requirement unified at 1.3.1 or later; Pico OS must be 5.15.8 or later and XTac UMI XR 0.4.6 or later.
 - SDK 0.5.0 / 0.5.1 migration notes; Developer Kit visuotactile images no longer mirrored; the follower gripper chapter split into four pages.
 - TacVerse figures updated; visuotactile rate (60Hz) and follower IMU corrected.
 

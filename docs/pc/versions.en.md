@@ -13,6 +13,8 @@ Serial and version numbers here are examples; go by what you read on your own de
 | `xense.taccap` SDK | **0.5.1** | `python -c "import xense.taccap as t; print(t.__version__)"` |
 | Gripper firmware | Leader and follower **≥ 1.3.1** (bundled with SDK 0.5.1) | Run [`calibrate.py`](calibration.md#41) or [read it directly](#check-versions) |
 | Encoder calibration on every leader | Zero + travel limit written to flash | [Gripper calibration (zero + travel)](calibration.md#41) |
+| Pico OS (headset system) | **≥ 5.15.8** | Headset Settings → General → About; see [Pico4 headset and tracker setup](../common/pico4.md) |
+| XTac UMI XR (headset app) | **≥ 0.4.6** | Headset app library; see [Installing XTac UMI XR](../common/pico4.md#pico-app) |
 | XenseVR PC Service | ≥ v0.2.0; install v0.2.1 on a new machine | `Version` from `dpkg -s xensevr-pc-service` |
 
 Order (upgrading produces no calibration values, so calibration comes last):

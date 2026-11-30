@@ -11,9 +11,9 @@ Pico4 Ultra 企业版配套的独立运动追踪器装在夹爪顶部提供 6-Do
 
     ![前面板传感器条上的保护贴](../assets/pico4/unbox-film.webp){ width="560" }
 
-2. 更新系统：出厂系统偏低，新机必须先升级，再配追踪器、装 APP。连有网的 WiFi，进 设置 → 系统升级，点「下载并安装」升到 Pico OS 5.15.5.U 或更高，安装包约 1.9GB。
+2. 更新系统：出厂系统偏低，新机必须先升级，再配追踪器、装 APP。连有网的 WiFi，进 设置 → 系统升级，点「下载并安装」升到 Pico OS **5.15.8 或更高**（必须），安装包约 1.9GB。
 
-    ![系统升级到 5.15.5.U](../assets/pico4/system-update.webp){ width="560" }
+    ![系统升级页面（截图为早期的 5.15.5.U）](../assets/pico4/system-update.webp){ width="560" }
 
 ## 系统设置：开发者模式与电源策略 {#pico-system}
 
@@ -41,13 +41,13 @@ Pico4 Ultra 企业版配套的独立运动追踪器装在夹爪顶部提供 6-Do
 
 ## 安装 XTac UMI XR {#pico-app}
 
-XTac UMI XR 的最新版本为 **0.4.6**。请通过[技术支持](reference.md#support)获取 0.4.6 APK，在头显文件管理中安装或升级。头显应用单独更新。
+XTac UMI XR 须为 **0.4.6 或更高版本**。请通过[技术支持](reference.md#support)获取最新 APK，在头显文件管理中安装或升级。头显应用单独更新。
 
-Collector 0.5.0 的头显图像只有两种：双目每眼 **1280×960**、右眼单目 **1920×1440**，均为 30fps，见[项目设置](../backpack/monitor-record.md#project-task)。使用这些新功能请安装最新版 XTac UMI XR 0.4.6。
+Collector 0.5.0 的头显图像只有两种：双目每眼 **1280×960**、右眼单目 **1920×1440**，均为 30fps，见[项目设置](../backpack/monitor-record.md#project-task)。使用这些新功能需要 XTac UMI XR 0.4.6 或更高版本。
 
 安装或升级步骤：
 
-1. 用 USB 线连接头显与电脑，将技术支持提供的 0.4.6 APK 复制到头显的 `Download/` 目录。下图使用早期版本的文件名示例。
+1. 用 USB 线连接头显与电脑，将技术支持提供的 APK 复制到头显的 `Download/` 目录。下图使用早期版本的文件名示例。
 
     ![把 apk 拷进 Pico 的 Download 目录](../assets/pico4/install-step1-copy.webp){ width="480" }
 
