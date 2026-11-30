@@ -152,7 +152,7 @@
 ## 回放 {#replay}
 
 ??? question "录完不下载，能直接在控制台看吗？"
-    能。Collector 0.5.0 的 XHE 录制封存后，在背包控制台「项目」页点击对应条目的「回放」。已归档的条目无法在控制台回放。Collector 0.4.7 的播放操作和预览占用限制见[回放](../backpack/projects-export.md#playback)。
+    能。Collector 0.5.0 的 XHE 录制封存后，在背包控制台「项目」页点击对应条目的「回放」。已归档的条目无法在控制台回放。播放操作，以及与实时预览、导出不能同时进行的限制，见[回放](../backpack/projects-export.md#playback)。
 
 ??? question "PC 版录的时候怎么看？录完怎么回看？"
     - **录的时候**：`--display_data=true` 开 Rerun，实时看各路画面、标量面板和 `/world` 3D 视图（夹爪轨迹拖尾约 3 秒）。

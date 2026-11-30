@@ -87,7 +87,7 @@ Every device plugs into the backpack, which stores the raw recordings; datasets 
     "wrist": {
       "title": "Wrist camera",
       "sub": "Wrist-view fisheye",
-      "desc": "Choose 640×480 or 1920×1080 wrist capture in the project. 1080p requires firmware 1.3.1 and matching calibration."
+      "desc": "Choose 640×480 or 1920×1080 wrist capture in the project. 1080p requires matching calibration; gripper firmware must be 1.3.1 or later."
     },
     "tracker": {
       "title": "Tracker ×2",
@@ -315,7 +315,7 @@ In an exported LeRobot dataset, each row is the **observation** from frame t-1 p
 ## Known limitations {#faq}
 
 - Each time you press start recording, the headset resets the world frame from that frame's gravity direction; face the work area when you start, see [Startup and frame alignment](../common/pico4.md#pico-frame).
-- In Collector 0.4.7, playback and live preview cannot run at the same time. See [Playback](projects-export.md#playback).
+- Playback cannot run alongside live preview, and playback and export exclude each other. See [Playback](projects-export.md#playback).
 - The backpack only joins 5GHz Wi-Fi; with 2.4GHz only on site, use a cable or the backpack hotspot.
 - Some phones and Windows cannot open the `.local` device name; use the IP address instead.
 - While a recording is in progress, switching project / task, gripper calibration, firmware upgrades and system updates are all refused; stop recording first.

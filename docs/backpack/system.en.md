@@ -78,7 +78,7 @@ After you select a project, the headset automatically syncs to its settings. The
 
 With it on, the wrist view in the exported dataset is rectified to a straight-line perspective. Recordings always keep the raw fisheye image; rectification happens only at export.
 
-1080p projects require gripper firmware 1.3.1 and device-specific 1920×1080 fisheye calibration. The default-intrinsics message below describes legacy settings. Complete the 1080p calibration before use. Each gripper shows its rectification status. "Not calibrated · rectified with default intrinsics" means the lens model's generic parameters are used: capture and export work normally, slightly less precisely than per-unit calibration.
+1080p projects require device-specific 1920×1080 fisheye calibration (gripper firmware 1.3.1 or later). The default-intrinsics message below describes legacy settings. Complete the 1080p calibration before use. Each gripper shows its rectification status. "Not calibrated · rectified with default intrinsics" means the lens model's generic parameters are used: capture and export work normally, slightly less precisely than per-unit calibration.
 
 ### Recording shortcut {#keybinding}
 

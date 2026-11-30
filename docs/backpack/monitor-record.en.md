@@ -64,7 +64,7 @@ The fields for a new task:
 
 Camera parameters and rectification:
 
-- **Wrist cameras and tactile sensors**: Choose 640×480 or 1920×1080 wrist capture when creating a project. 1080p requires gripper firmware 1.3.1 and matching fisheye calibration. XHE records tactile video at 60 fps.
+- **Wrist cameras and tactile sensors**: Choose 640×480 or 1920×1080 wrist capture when creating a project. 1080p requires matching fisheye calibration. XHE records tactile video at 60 fps.
 - **V1 export rectification**: Tactile images are geometrically rectified in the chosen orientation. If wrist fisheye rectification is enabled, export uses the calibration parameters saved at the start of recording.
 - **V1 LeRobot export**: Fixed at 30 fps. When streaming encoding is enabled for V1, video is encoded at its native frame rate and written to disk during recording, at the same quality as High exports. Export can reuse the encoded video to reduce transcoding.
 
@@ -80,7 +80,7 @@ Whether started from a gripper button or the console, the device checks these in
 
 1. Disk usage below 70%;
 2. A project and task are selected, and the task's cumulative count has not reached its target;
-3. Gripper MCU online. Collector 0.5.0 requires leader firmware 1.2.7 or later and follower firmware 1.2.17 or later. A 1080p wrist project requires 1.3.1 and matching fisheye calibration;
+3. Gripper MCU online, with leader and follower firmware 1.3.1 or later (see the [version baseline](versions.md#baseline)). A 1080p wrist project also requires matching fisheye calibration;
 4. Pico ready: the headset is connected with pose and clock sync working. In modes that record headset video, the selected eye's video must be working. The device blocks recording if the headset capture rate is below **28 fps**;
 5. Tracker ready: the trackers are connected and "tracking normally within the field of view"; recording is refused if a tracker has been still for more than 5 seconds or has left the field of view (brief stillness mid-recording does not interrupt and is not counted against quality; the position stays accurate while still);
 6. The headset's video parameters match the project: after you select a project or the headset reconnects, the device re-reads mono / stereo, resolution and image source automatically, then checks again just before recording. **If no confirmation arrives, the check times out, or the headset disconnected or its parameters changed meanwhile, recording is refused**, and the message says which;

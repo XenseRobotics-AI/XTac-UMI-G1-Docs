@@ -120,7 +120,7 @@ python python/examples/follower_status.py left
 
 | 看哪里 | 正常 | 不正常时 |
 |---|---|---|
-| `[fw]` | 1.3.1 | 低于 1.2.11 会打印升级提示，低于 1.2.5 会报错退出，都先[升级固件](firmware.md#mcu-ota) |
+| `[fw]` | 1.3.1 | 须 ≥ 1.3.1，低于时先[升级固件](firmware.md#mcu-ota)。低于 1.2.11 会打印升级提示，低于 1.2.5 会报错退出，都先[升级固件](firmware.md#mcu-ota) |
 | `[归一化]` | 0 到 1 之间 | 报 `not calibrated`：清空爪子周围，断电重启 |
 | `[故障]` | 全 0 | 见[故障排查](troubleshooting.md#fault) |
 | `[开流读]` | 约 100Hz，显示 `OK` | 断电重启后再试，仍不正常见[故障排查](troubleshooting.md#self-check) |

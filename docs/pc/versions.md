@@ -11,7 +11,7 @@
 |---|---|---|
 | `xense-taccap-lerobot` | `0.5.1+xtac.0.1.6` | `pip show lerobot` 或看 `pyproject.toml` |
 | `xense.taccap` SDK | **0.5.0** | `python -c "import xense.taccap as t; print(t.__version__)"` |
-| 夹爪固件 | **命令集 V2.1**，即 leader ≥ 1.2.0 / follower ≥ 1.1.0；用从夹爪（`--robot.role=follower`）时 follower 须 ≥ 1.2.5（低于 1.2.11 提示升级） | 跑 [`calibrate.py`](calibration.md#41) 或[直接读](#check-versions) |
+| 夹爪固件 | 主、从夹爪 **≥ 1.3.1**（随 SDK 0.5.0 附带） | 跑 [`calibrate.py`](calibration.md#41) 或[直接读](#check-versions) |
 | 每台 leader 的编码器标定 | 零点 + 行程上限已写入 flash | [夹爪标定](calibration.md#41) |
 | XenseVR PC Service | ≥ v0.2.0，装机直接用 v0.2.1 | `dpkg -s xensevr-pc-service` 的 `Version` |
 
@@ -45,7 +45,7 @@ flowchart LR
 | NumPy | `>=1.26.4` | 2.2.6 |
 | `xense-taccap-lerobot` | 基于 lerobot 0.5.1，版本号 `0.5.1+xtac.0.1.6` | `v0.1.6` |
 | `xense.taccap` SDK | 与主仓库子模块 `third_party/taccap-gripper` 配套 | 0.5.0（tag `v0.5.0`） |
-| 夹爪固件 | 命令集 V2.1（帧格式 V1.8），leader ≥ 1.2.0 / follower ≥ 1.1.0 | 主、从夹爪均为 1.3.1，命令集 V2.11，随 SDK 0.5.0 提供，以 `firmware/manifest.json` 为准 |
+| 夹爪固件 | 主、从夹爪 ≥ 1.3.1 | 主、从夹爪均为 1.3.1，命令集 V2.11，随 SDK 0.5.0 提供，以 `firmware/manifest.json` 为准 |
 | `xensesdk` | 由安装脚本提供 | 2.1.2 |
 | XenseVR PC Service(`.deb`) | ≥ v0.2.0（v0.2.0 起转发[头显相机](recording.md#56)帧） | v0.2.1 |
 | `xensevr_pc_service_sdk` | 在主仓库内，链接 `.deb` 的 C SDK | 0.2.1，版本号取自 `.deb` |
@@ -189,7 +189,7 @@ git submodule status         # 子模块应对应 v0.5.0
 
 - [`calibrate.py`](calibration.md#41) 报 `needs command set >= V2.1` 退出；
 - 主夹爪连不上，报错提示先做 OTA；
-- 固件低于 SDK 0.5.0 附带的 leader 1.3.1 / follower 1.3.1（见[从夹爪固件版本表](../follower/firmware.md#check-version)）：V2.1 只是底线，旧固件有已知缺陷。
+- 固件低于 1.3.1（见[从夹爪固件版本表](../follower/firmware.md#check-version)）：配套要求主、从夹爪 ≥ 1.3.1，旧固件有已知缺陷。
 
 不换主板、不擦固件，刷一次即可。
 

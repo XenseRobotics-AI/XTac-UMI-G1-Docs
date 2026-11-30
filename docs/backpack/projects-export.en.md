@@ -19,35 +19,31 @@ The fields for new projects and tasks are in [Picking a project and task](monito
 
 ## Playback {#playback}
 
-Open the backpack console on a tablet or computer. Go to Project, find the recording under its task, and click Playback at the end of the row. The console plays the source file from the backpack without a download. Archived recordings cannot be played in the console. To review one, use a copy you saved elsewhere.
-
-**XHE projects in Collector 0.5.0**. After stopping the recording, wait for it to pass the [finalization checks](monitor-record.md#record-stop). Then open playback from the Project page. Playback requires no Training MCAP or LeRobot export.
-
-**Playback controls in Collector 0.4.7**
-
-Use a tablet or computer. The phone layout has no playback entry.
+Open the backpack console on a tablet or computer. Go to Project, find the recording under its task, and click Playback at the end of the row. The console plays the source file from the backpack without a download, and needs no Training MCAP or LeRobot export first. For XHE projects, wait until the recording passes the [finalization checks](monitor-record.md#record-stop) after stopping. Archived recordings cannot be played in the console; to review one, use a copy you saved elsewhere. The phone layout has no playback entry.
 
 1. Click "Stream playback". The camera views, poses, and gripper opening play in sync. Drag the progress bar to seek.
-2. Click "Recording information" to view the duration and channel details.
+2. Click "Recording information" to view the duration, frame count, data size and channel details.
 3. Click "Back to projects" to return to the Project page.
 
 ![Earlier console playback screen with the progress bar and recording information control at the bottom](../assets/backpack/playback-live-en.webp)
 
-!!! warning "Playback restrictions in Collector 0.4.7"
-    Playback is blocked while a device is using live preview or an export is transcoding. Click "Stop streaming" on the Live monitoring page or wait for transcoding to finish, then try again.
+!!! warning "Playback cannot run alongside preview or export"
+    Playback, live preview and export share the backpack's hardware codec. Playback is refused, naming what holds it, while a device is using live preview or an export is running; a camera still counts as busy for up to 15 seconds after it disconnects. Likewise, starting an export during playback is refused. Click "Stop streaming" on the Live monitoring page or wait for the export to finish, then try again.
 
 ### Quality flags {#quality}
 
-In Collector 0.5.0, XHE projects check each camera after recording. If a camera exceeds the skipped-frame limit, the console identifies it and reports its frame counts. See [finalization checks after recording](monitor-record.md#record-stop).
-
-The Project page in Collector 0.4.7 shows these flags in the Quality column:
+XHE projects check each camera when recording stops; if a camera exceeds the skipped-frame limit, the console names it and reports its frame counts, see [finalization checks after recording](monitor-record.md#record-stop). The Quality column on the Project page sums up each recording:
 
 | Shows | Meaning |
 |---|---|
 | No issues detected | The episode is clean |
-| Lag N / Drop N / Bad N | Dropped frames, device dropouts or bad frames |
 | Collecting statistics | Still recording |
 | Incomplete statistics / No statistics | A failed or older recording without complete statistics |
+| Recording failed / Recording error / Pico recording incident | The recording failed partway, or the headset had a fault during recording |
+| Lagged N / Disconnected N / Bad N | Dropped frames, device dropouts or bad frames |
+| Low frame rate … | Lists cameras that ran at a low frame rate |
+| Missing camera channels: N / Camera channels without frames: N / Missing sensor channels: N | Expected streams are missing or have no frames |
+| Tracking lost: N events / Tracking unavailable: N ms | How often and for how long the trackers lost tracking |
 
 Replay flagged episodes first and delete the ones you cannot use on the Project page; recordings with missing streams or zero frames are also blocked at export.
 

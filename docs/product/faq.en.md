@@ -152,7 +152,7 @@ Both configurations ([Backpack Kit](../backpack/index.md) / [Developer Kit](../p
 ## Replay {#replay}
 
 ??? question "Can I watch a recording on the console without downloading it?"
-    Yes. In Collector 0.5.0, once an XHE recording is finalized, click Playback on its row on the backpack console's Project page. Archived recordings cannot be played in the console. For Collector 0.4.7 playback controls and live preview restrictions, see [Playback](../backpack/projects-export.md#playback).
+    Yes. In Collector 0.5.0, once an XHE recording is finalized, click Playback on its row on the backpack console's Project page. Archived recordings cannot be played in the console. For the playback controls, and why playback cannot run alongside live preview or an export, see [Playback](../backpack/projects-export.md#playback).
 
 ??? question "On the Developer Kit, how do I watch while recording, and review afterwards?"
     - **While recording**: `--display_data=true` opens Rerun for the live views, the scalar panel and the `/world` 3D view (the gripper's trail covers about 3 seconds).

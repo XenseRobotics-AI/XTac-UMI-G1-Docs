@@ -55,5 +55,4 @@ The device announces key moments, complementing the LEDs. By default it **announ
 | Right gripper single press to mark a subtask | Subtask marker tone (no speech) |
 
 - **Settings**: on/off, language (Chinese / English, following the interface language by default), volume, audio output and per-phrase preview are in System → [Capture settings](system.md#voice).
-- If the headset app has no audio for one of the four prompts added in 0.4.7 (left / right gripper disconnected, grippers swapped, start position out of range), it plays from the backpack's speaker instead.
 - The phrases and when they play are fixed and cannot be changed on site.

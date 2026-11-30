@@ -11,7 +11,7 @@ Serial and version numbers here are examples; go by what you read on your own de
 |---|---|---|
 | `xense-taccap-lerobot` | `0.5.1+xtac.0.1.6` | `pip show lerobot`, or look at `pyproject.toml` |
 | `xense.taccap` SDK | **0.5.0** | `python -c "import xense.taccap as t; print(t.__version__)"` |
-| Gripper firmware | **command set V2.1**, i.e. leader ≥ 1.2.0 / follower ≥ 1.1.0; with a follower gripper (`--robot.role=follower`) the follower needs ≥ 1.2.5 (below 1.2.11 it warns to upgrade) | Run [`calibrate.py`](calibration.md#41) or [read it directly](#check-versions) |
+| Gripper firmware | Leader and follower **≥ 1.3.1** (bundled with SDK 0.5.0) | Run [`calibrate.py`](calibration.md#41) or [read it directly](#check-versions) |
 | Encoder calibration on every leader | Zero + travel limit written to flash | [Gripper calibration (zero + travel)](calibration.md#41) |
 | XenseVR PC Service | ≥ v0.2.0; install v0.2.1 on a new machine | `Version` from `dpkg -s xensevr-pc-service` |
 
@@ -45,7 +45,7 @@ For collection PC hardware, see [Collection PC requirements](install.md#host-spe
 | NumPy | `>=1.26.4` | 2.2.6 |
 | `xense-taccap-lerobot` | Based on lerobot 0.5.1, version `0.5.1+xtac.0.1.6` | `v0.1.6` |
 | `xense.taccap` SDK | Matched to the main repo's submodule `third_party/taccap-gripper` | 0.5.0 (tag `v0.5.0`) |
-| Gripper firmware | Command set V2.1 (wire framing V1.8), leader ≥ 1.2.0 / follower ≥ 1.1.0 | Leader and follower 1.3.1, command set V2.11, bundled with SDK 0.5.0, with `firmware/manifest.json` as the authority |
+| Gripper firmware | Leader and follower ≥ 1.3.1 | Leader and follower 1.3.1, command set V2.11, bundled with SDK 0.5.0, with `firmware/manifest.json` as the authority |
 | `xensesdk` | Provided by the install script | 2.1.2 |
 | XenseVR PC Service (`.deb`) | ≥ v0.2.0 (v0.2.0 onward relays [head camera](recording.md#56) frames) | v0.2.1 |
 | `xensevr_pc_service_sdk` | In the main repo; links the `.deb`'s C SDK | 0.2.1, the version comes from the `.deb` |
@@ -189,7 +189,7 @@ Flash if any of these holds:
 
 - [`calibrate.py`](calibration.md#41) reports `needs command set >= V2.1` and exits;
 - the leader will not connect and the error says to do an OTA first;
-- the firmware is below the leader 1.3.1 / follower 1.3.1 bundled with SDK 0.5.0 (see the [follower firmware version table](../follower/firmware.md#check-version)): V2.1 is only the floor, and older firmware has known defects.
+- the firmware is below 1.3.1 (see the [follower firmware version table](../follower/firmware.md#check-version)): leader and follower must be 1.3.1 or later, and older firmware has known defects.
 
 Unless the board is replaced or the firmware erased, once is enough.
 

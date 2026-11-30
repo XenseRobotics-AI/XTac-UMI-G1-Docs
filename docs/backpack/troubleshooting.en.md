@@ -134,7 +134,7 @@ Find the cause and fix by symptom. Before troubleshooting, listen for the voice 
     - **Other messages** (firmware too old, target reached, disk full, coordinate reset failed, trackers swapped, starting pose out of range): see the entries below.
 
 ??? failure "Recording refused: “… gripper firmware version … is too old; this Collector version requires 1.2.7 or later”"
-    **Cause:** Collector 0.5.0 requires leader gripper firmware 1.2.7 or later and follower firmware 1.2.17 or later. 1080p wrist projects require firmware 1.3.1 and matching fisheye calibration.
+    **Cause:** the gripper firmware is too old. Leader and follower grippers need firmware 1.3.1 or later, see the [version baseline](versions.md#baseline).
 
     **Fix:** Follow the [gripper firmware instructions](versions.md#gripper-firmware). Reconnect USB for a leader. Reconnect 24V power for a follower, leaving USB connected. Verify the version in Device information before recording.
 
@@ -250,10 +250,10 @@ Find the cause and fix by symptom. Before troubleshooting, listen for the voice 
 
 ## Replay, export and data {#export}
 
-??? failure "Collector 0.4.7 blocks playback because live preview is active"
-    **Cause:** replay and live preview share the backpack's hardware encoder. Replay is refused while Live monitoring is open in another tab or on another device; a camera is still treated as using the encoder for up to 15 seconds after it disconnects.
+??? failure "Playback refused because live preview or an export is using the device"
+    **Cause:** playback, live preview and export share the backpack's hardware codec. Playback is refused while Live monitoring is open in another tab or on another device, or while an export is running; a camera still counts as busy for up to 15 seconds after it disconnects. Likewise, starting an export during playback is refused.
 
-    **Fix:** close the monitor page in other tabs and on other devices, wait a few seconds and click Playback again.
+    **Fix:** click "Stop streaming" on the Live monitoring page and close the monitor page in other tabs and on other devices; if an export is running, wait for it to finish. Wait a few seconds and click Playback again.
 
 ??? failure "Archived recordings cannot be played back or exported again"
     **Cause:** expected behavior. [Archiving](projects-export.md#archive) deletes the raw files that replay and export both read, keeping only the record; "Playback" for those episodes is grayed out with "Archived; local source files deleted".
