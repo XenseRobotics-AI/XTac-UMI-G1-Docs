@@ -79,20 +79,25 @@ Nothing is deleted until the package has fully reached your computer; an interru
 
 ### Upload to remote {#upload}
 
-Pick an [upload backend](system.md#upload) (or create one on the spot); optionally tick "Automatically archive after upload (delete local source files; keep metadata only)".
+Pick an [upload backend](system.md#upload) (or choose "+ New upload backend…" in the list to create one on the spot); optionally tick "Automatically archive after upload (delete local source files; keep metadata only)". If no backend is configured yet, the upload uses the global credentials saved on the device.
 
+- **What is uploaded**: XHE projects upload one raw `<episode ID>.xhe.mcap` per recording; V1 projects upload a LeRobot dataset or one `.train.mcap` per recording, depending on the format chosen.
+- **Remote folders**: grouped by recording date, at `project name / prefix-task name-date /` (Tencent Cloud COS can add a path inside the bucket in front); recordings from the same day keep being appended to the same folder. Tasks with earlier upload records keep their original folder.
 - **Confirm the file list**: once packing finishes, "Confirm files to upload" lists the number of files, total size and each file; transfer starts only after you click "Confirm upload". If you close the dialog while it waits, reopening it lets you confirm.
-- **Progress**: Shows the file number, bytes sent, upload speed, and the current group's estimated time remaining. Collector 0.5.0 can export and upload multiple recordings concurrently, retry failed uploads, and resume S3 transfers. See [Upload configurations](system.md#upload).
+- **Progress**: shows the current group and file number, bytes sent, upload speed, the current group's estimated time remaining, and the attempt number when retrying. Multiple recordings can be exported and uploaded concurrently, failed uploads retry automatically, and S3 transfers resume. A LeRobot dataset's metadata is committed last, so if an upload fails partway the remote copy stays at the previous complete batch.
+- **Appending to the same dataset**: the video codec must match the data already on the remote.
 
 | Backend | Formats |
 |---|---|
-| ModelScope | LeRobot dataset, MCAP; creates the repo automatically, private or public |
+| ModelScope | LeRobot dataset, MCAP; creates the repo `account/project name` automatically, private (recommended) or public |
 | S3 object storage | LeRobot dataset, MCAP |
 | Tencent Cloud COS | LeRobot dataset, MCAP |
 | FTP / FTPS, NFS network storage | LeRobot dataset, MCAP |
 | STS | MCAP only |
 
-**Publishing to ModelScope** is simply uploading with the ModelScope backend; there is no separate Publish button. A public release cannot be withdrawn.
+"MCAP" in the table means the raw `.xhe.mcap` for XHE projects and `.train.mcap` for V1 projects. XHE projects upload MCAP only.
+
+**Publishing to ModelScope** is simply uploading with the ModelScope backend; there is no separate Publish button. Private or public applies only when the repo is first created; changing the setting later does not affect existing repos. A public release cannot be withdrawn from the device; use the ModelScope web console.
 
 ## Export formats {#formats}
 
