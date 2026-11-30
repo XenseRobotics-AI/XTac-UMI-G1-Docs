@@ -9,7 +9,7 @@ This page covers the console's "Live monitoring" page. Button gestures, LED patt
 ![Earlier Live monitoring screen. Collector 0.5.0 distinguishes the left and right grippers](../assets/backpack/monitor-live-en.webp)
 
 - **Top bar**: device status (bandwidth, CPU, memory, disk, cameras, live time, recording time, system).
-- **Middle**: the side columns each hold one gripper's fisheye view plus its left-finger / right-finger visuotactile feeds; the center column holds the headset's stereo pair, the "Arm / headset pose" 3D view (with a trail of about 1.5 seconds behind each end effector; "Reset view" turns the view to face the direction the wearer is facing) and, below it, the left and right gripper opening-angle cards.
+- **Middle**: the side columns each hold one gripper's fisheye view plus its left-finger / right-finger visuotactile feeds; the center column holds the headset's stereo pair, the "Arm / headset pose" 3D view (with a trail of about 1.5 seconds behind each end effector; "Reset view" turns the view to face the direction the wearer is facing; the left gripper's fingers, TCP point and trail are teal, the right gripper's magenta) and, below it, the left and right gripper opening-angle cards.
 - **Bottom**: from the left, the "Current task episodes" card, the project / task selectors with the record button, and the "Live monitoring" connection card ("Stop streaming", "Refresh devices").
 
 ## Confirm in the console before recording {#checks}

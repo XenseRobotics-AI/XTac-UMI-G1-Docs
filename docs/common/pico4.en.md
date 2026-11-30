@@ -43,7 +43,7 @@ Otherwise, screen-off or sleep between episodes (also triggered by taking the he
 
 XTac UMI XR **0.4.6** is the latest release. Obtain the 0.4.6 APK from [technical support](reference.md#support) and use the headset's file manager to install or upgrade it. Update the headset app separately.
 
-The new Collector 0.5.0 headset video modes run at **30fps**. See [project settings](../backpack/monitor-record.md#project-task). Install the latest XTac UMI XR 0.4.6 to use these features.
+Collector 0.5.0 has two headset video modes only: stereo at **1280×960** per eye and right eye only at **1920×1440**, both at 30fps. See [project settings](../backpack/monitor-record.md#project-task). Install the latest XTac UMI XR 0.4.6 to use these features.
 
 To install or upgrade:
 
