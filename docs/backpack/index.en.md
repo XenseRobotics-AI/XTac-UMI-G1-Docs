@@ -82,7 +82,7 @@ Every device plugs into the backpack, which stores the raw recordings; datasets 
     "tact": {
       "title": "Visuotactile ×2",
       "sub": "One per finger",
-      "desc": "One visuotactile sensor per finger. Collector 0.5.0 XHE recordings store 640×480 tactile images at 60 fps."
+      "desc": "One visuotactile sensor per finger, 640×480 at the sensor. Collector 0.5.0 XHE recordings store the 700×400 image rectified and color-corrected on the device, at 60fps."
     },
     "wrist": {
       "title": "Wrist camera",
@@ -106,7 +106,7 @@ Every device plugs into the backpack, which stores the raw recordings; datasets 
     },
     "tcam": {
       "title": "Tactile capture",
-      "sub": "XHE · 60 fps",
+      "sub": "XHE · 60fps",
       "desc": "Captured and saved as raw frames; rectified at export with the sensor's own calibration, in the orientation chosen for the project (700 × 400 by default)."
     },
     "fcam": {
@@ -122,7 +122,7 @@ Every device plugs into the backpack, which stores the raw recordings; datasets 
     "enc": {
       "title": "Hardware encoding",
       "sub": "H.264 · preview only",
-      "desc": "The backpack hardware-encodes each view once and pushes it to every device with the console open for live preview; recordings use a separate path, with streaming encoding enabled by default for XHE."
+      "desc": "The backpack hardware-encodes each view once and pushes it to every device with the console open for live preview; recordings use a separate path, and XHE always encodes H.264 while recording."
     },
     "rec": {
       "title": "Recording",

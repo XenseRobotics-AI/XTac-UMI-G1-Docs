@@ -91,7 +91,7 @@ Both configurations ([Backpack Kit](../backpack/index.md) / [Developer Kit](../p
     | Multi-device time sync | 5ms |
     | Visuotactile force accuracy / deformation accuracy | 0.2N / 0.1mm |
     | Headset pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) sends the headset pose to the collection unit |
-    | Tactile video and gripper IMU | XHE tactile video: 60 fps. Gripper firmware 1.3.1 IMU: accelerometer and gyroscope up to 1125Hz, magnetometer 100Hz |
+    | Tactile video and gripper IMU | XHE records tactile video at 60fps and the gripper IMU at 100Hz. Through the SDK, gripper firmware 1.3.1 can report accelerometer and gyroscope at up to 1125Hz, magnetometer up to 100Hz |
 
     Source: [Technical specifications](specs.md#tracking). These are system specifications, not a per-unit factory report; real accuracy depends on tracker field of view, mounting and site lighting. The checks below are ones you can run yourself.
 
@@ -118,7 +118,7 @@ Both configurations ([Backpack Kit](../backpack/index.md) / [Developer Kit](../p
 ## Export and upload {#export}
 
 ??? question "What formats can the Backpack Kit export?"
-    XHE projects can download a ZIP or upload original `.xhe.mcap` files by task. V1 projects can export **LeRobotDataset v3.0** (`meta/` + `data/` + `videos/`, 30 fps) and **Training MCAP** (`.train.mcap`, aligned to 30 Hz). New projects default to XHE. Choose V1 when creating a project that feeds a Training MCAP or LeRobot workflow. See [Export formats](../backpack/projects-export.md#formats).
+    XHE projects can download a ZIP or upload original `.xhe.mcap` files by task. V1 projects can export **LeRobotDataset v3.0** (`meta/` + `data/` + `videos/`, 30fps) and **Training MCAP** (`.train.mcap`, aligned to 30Hz). New projects default to XHE. Choose V1 when creating a project that feeds a Training MCAP or LeRobot workflow. See [Export formats](../backpack/projects-export.md#formats).
 
 ??? question "Where can data be uploaded to?"
     Download an archive to a tablet / computer, or upload to ModelScope, S3, Tencent Cloud COS, FTP / FTPS or NFS; STS supports MCAP only. Before uploading, the file list is shown, and the transfer starts only after you confirm. See [Upload to remote](../backpack/projects-export.md#upload).
@@ -133,7 +133,7 @@ Both configurations ([Backpack Kit](../backpack/index.md) / [Developer Kit](../p
     Yes. Both are LeRobotDataset v3, and the same tools read either. But camera key names and field layout differ, so compare each side's `meta/info.json` before merging; for the Backpack Kit also use `tcp_frame_convention` (currently `mirrored-v1`) to tell the left- and right-hand conventions apart. See [How the two differ](editions.md).
 
 ??? question "How large is one dataset?"
-    An exported Backpack Kit LeRobot dataset is about **0.5 GB per hour**, set mainly by the project's "Export quality" (High quality / Standard / Compact, chosen when the project is created and not changeable afterwards). See [LeRobot dataset size](../backpack/troubleshooting.md#export). The Developer Kit has separate [storage planning](../pc/dataset.md#storage-planning).
+    An exported Backpack Kit LeRobot dataset is about **0.5GB per hour**, set mainly by the project's "Export quality" (High quality / Standard / Compact, chosen when the project is created and not changeable afterwards). See [LeRobot dataset size](../backpack/troubleshooting.md#export). The Developer Kit has separate [storage planning](../pc/dataset.md#storage-planning).
 
 ??? question "How is data delivered on the Developer Kit?"
     Recordings live locally under `$HF_LEROBOT_HOME`; uploading is both an off-site backup and the delivery:
@@ -147,7 +147,7 @@ Both configurations ([Backpack Kit](../backpack/index.md) / [Developer Kit](../p
     Optional `--private`, `--upload-large-folder` and `--no-videos`; run `hf auth login` before uploading, and run `lerobot-check-dataset` once. See [Pushing to the Hugging Face Hub and backup](../pc/dataset.md#64).
 
 ??? question "How does a raw recording differ from an exported MCAP?"
-    XHE writes `.xhe.mcap` directly, retains native stream rates and sensor readings, and opens in Foxglove. V1 exports `.train.mcap` aligned to 30 Hz, with images corrected according to project settings. Legacy V1 engineering mode also supports downloading individual source recordings for analysis. See [MCAP](../backpack/projects-export.md#mcap).
+    XHE writes `.xhe.mcap` directly, retains native stream rates and sensor readings, and opens in Foxglove. V1 exports `.train.mcap` aligned to 30Hz, with images corrected according to project settings. Legacy V1 engineering mode also supports downloading individual source recordings for analysis. See [MCAP](../backpack/projects-export.md#mcap).
 
 ## Replay {#replay}
 

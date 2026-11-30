@@ -11,9 +11,9 @@ The standalone tracker that ships with the Pico4 Ultra Enterprise mounts on top 
 
     ![Protective sticker on the front sensor bar](../assets/pico4/unbox-film.webp){ width="560" }
 
-2. Update the system: a new unit ships on an older build and must be updated before you pair trackers or install the app. Join a Wi-Fi network with internet access, go to Settings → "System Update" and tap "Download and Install" to reach Pico OS 5.15.5.U or later (about 1.9GB).
+2. Update the system: a new unit ships on an older build and must be updated before you pair trackers or install the app. Join a Wi-Fi network with internet access, go to Settings → "System Update" and tap "Download and Install" to reach Pico OS **5.15.8 or later** (required; about 1.9GB).
 
-    ![System update to 5.15.5.U](../assets/pico4/system-update-en.webp){ width="560" }
+    ![System update screen (the screenshot shows the earlier 5.15.5.U)](../assets/pico4/system-update-en.webp){ width="560" }
 
 ## System settings: developer mode and power policy {#pico-system}
 
@@ -41,13 +41,13 @@ Otherwise, screen-off or sleep between episodes (also triggered by taking the he
 
 ## Installing XTac UMI XR {#pico-app}
 
-XTac UMI XR **0.4.6** is the latest release. Obtain the 0.4.6 APK from [technical support](reference.md#support) and use the headset's file manager to install or upgrade it. Update the headset app separately.
+XTac UMI XR must be **0.4.6 or later**. Obtain the latest APK from [technical support](reference.md#support) and use the headset's file manager to install or upgrade it. Update the headset app separately.
 
-The new Collector 0.5.0 headset video modes run at **30 fps**. See [project settings](../backpack/monitor-record.md#project-task). Install the latest XTac UMI XR 0.4.6 to use these features.
+Collector 0.5.0 has two headset video modes only: stereo at **1280×960** per eye and right eye only at **1920×1440**, both at 30fps. See [project settings](../backpack/monitor-record.md#project-task). These features need XTac UMI XR 0.4.6 or later.
 
 To install or upgrade:
 
-1. Connect the headset to the computer over USB and copy the 0.4.6 APK from technical support into the headset's `Download/` directory. The screenshot shows an earlier APK filename as an example.
+1. Connect the headset to the computer over USB and copy the APK from technical support into the headset's `Download/` directory. The screenshot shows an earlier APK filename as an example.
 
     ![Copy the apk into the Pico's Download folder](../assets/pico4/install-step1-copy.webp){ width="480" }
 
@@ -62,7 +62,7 @@ To install or upgrade:
 **Headset app release history**
 
 - **0.4.6**. Improved the stability of headset pose data streaming.
-- **0.4.4 (2026-11-26)**. Improved headset pose and IMU capture and time synchronization between trackers and the headset. This release reported IMU and pose data at approximately 60 Hz.
+- **0.4.4 (2026-11-26)**. Improved headset pose and IMU capture and time synchronization between trackers and the headset. This release reported IMU and pose data at approximately 60Hz.
 
 ## Network connection {#pico-network}
 

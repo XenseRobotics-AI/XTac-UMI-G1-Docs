@@ -11,9 +11,9 @@ XHE (Xense Human-Experience) is the default recording format from Collector 0.5.
 |---|---|
 | One file per episode | one recording (start to stop) is one MCAP, written directly while recording, with no intermediate format |
 | Raw data only | whatever the device reports is recorded as reported. The only transform is remapping the headset SDK axes to `world`; no TCP pose, no opening, no alignment |
-| Native rates | cameras 30 fps, visuotactile 60 fps, gripper and IMU 100Hz, poses at the headset's report rate; one message per sample, nothing dropped, filled in or resampled; channel metadata `time_mapping: native` |
+| Native rates | cameras 30fps, visuotactile 60fps, gripper and IMU 100Hz, poses at the headset's report rate; one message per sample, nothing dropped, filled in or resampled; channel metadata `time_mapping: native` |
 | Message encoding | protobuf throughout, one type per topic. [Foxglove standard types](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction) where one exists, `xhe.*` otherwise (see [section 5](#messages)); the message definitions are stored in the file's MCAP schema records |
-| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. Collector 0.5.0 uses 2 seconds: every 60 frames for 30 fps cameras, every 120 frames for 60 fps visuotactile |
+| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. Collector 0.5.0 uses 2 seconds: every 60 frames for 30fps cameras, every 120 frames for 60fps visuotactile |
 | Compression | the file is not compressed |
 | Layer | every channel's metadata carries `layer`; in an XHE recording all channels are `raw` |
 | Missing values | fields the device did not report are left unset (proto3 `optional`; check presence when reading); a missing sample has no message. No 0, -1 or NaN placeholders |
@@ -36,15 +36,15 @@ Topics are named `/<modality>/<position>/<part>/<stream>`. `{left,right}` means 
 
 | Topic | Message type | `umi` | `pico-stereo` | `pico-mono` | Rate | Description |
 |---|---|---|---|---|---|---|
-| `/camera/{left,right}/wrist/video` | `foxglove.CompressedVideo` | Required | Required | Required | 30 fps | wrist fisheye, unrectified; 640×480 or 1920×1080 as set in the project |
-| `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | — | Required | — | 30 fps | headset stereo fisheye, 1280×960 per eye |
-| `/camera/head/video` | `foxglove.CompressedVideo` | — | — | Required | 30 fps | headset right fisheye, 1920×1440 |
+| `/camera/{left,right}/wrist/video` | `foxglove.CompressedVideo` | Required | Required | Required | 30fps | wrist fisheye, unrectified; 640×480 or 1920×1080 as set in the project |
+| `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | — | Required | — | 30fps | headset stereo fisheye, 1280×960 per eye |
+| `/camera/head/video` | `foxglove.CompressedVideo` | — | — | Required | 30fps | headset right fisheye, 1920×1440 |
 | `…/calibration` for every camera | `foxglove.CameraCalibration` | Required | Required | Required | 1 per episode | intrinsics, see [Camera intrinsics](#calibration) |
 | `…/timing` for every camera | `xhe.CameraTiming` | Required | Required | Required | one per video frame | per-frame timing, see [Per-frame timing](#timing) |
 | `…/image` for every camera | `foxglove.RawImage` / `foxglove.CompressedImage` | Optional | Optional | Optional | as the video | uncompressed frames or per-frame JPEG instead of `…/video`; which one is in `xhe.capture.streams` |
-| `/tactile/{left,right}/{finger_left,finger_right}/video` | `foxglove.CompressedVideo` | Required | Required | Required | 60 fps | visuotactile image, rectified and color-corrected by the collector, 700×400 by default |
-| `…/timing` for every visuotactile stream | `xhe.CameraTiming` | Required | Required | Required | 60 fps | per-frame timing |
-| `…/image` for every visuotactile stream | `foxglove.RawImage` / `foxglove.CompressedImage` | Optional | Optional | Optional | 60 fps | as above |
+| `/tactile/{left,right}/{finger_left,finger_right}/video` | `foxglove.CompressedVideo` | Required | Required | Required | 60fps | visuotactile image, rectified and color-corrected by the collector, 700×400 by default |
+| `…/timing` for every visuotactile stream | `xhe.CameraTiming` | Required | Required | Required | 60fps | per-frame timing |
+| `…/image` for every visuotactile stream | `foxglove.RawImage` / `foxglove.CompressedImage` | Optional | Optional | Optional | 60fps | as above |
 
 **Poses and motion**
 

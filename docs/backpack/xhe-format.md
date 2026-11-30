@@ -11,9 +11,9 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 |---|---|
 | 一集一个文件 | 一次录制（开始到停止）一个 MCAP，录制时直接写出，不经其他格式 |
 | 只记原始数据 | 设备报什么记什么。唯一的变换是把头显 SDK 的坐标轴换到 `world`；不算 TCP 位姿、不算开合度、不做对齐 |
-| 原生频率 | 相机 30 fps、视触觉 60 fps、夹爪与 IMU 100Hz、位姿按头显上报频率；一个样本一条消息，不丢、不补、不重采样，通道元数据 `time_mapping: native` |
+| 原生频率 | 相机 30fps、视触觉 60fps、夹爪与 IMU 100Hz、位姿按头显上报频率；一个样本一条消息，不丢、不补、不重采样，通道元数据 `time_mapping: native` |
 | 消息编码 | 一律 protobuf，一个话题只有一种类型。有 [Foxglove 标准类型](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction)的用标准类型，其余用 `xhe.*`（见[第 5 节](#messages)）；消息定义随文件存在 MCAP schema 记录里 |
-| 视频 | H.264 或 H.265，码流原样，一条消息一帧，无 B 帧；每路首帧是带参数集的关键帧（IDR），之后每隔固定帧数一个，两个关键帧相隔不超过 2 秒。Collector 0.5.0 为 2 秒：30 fps 相机每 60 帧，60 fps 视触觉每 120 帧 |
+| 视频 | H.264 或 H.265，码流原样，一条消息一帧，无 B 帧；每路首帧是带参数集的关键帧（IDR），之后每隔固定帧数一个，两个关键帧相隔不超过 2 秒。Collector 0.5.0 为 2 秒：30fps 相机每 60 帧，60fps 视触觉每 120 帧 |
 | 压缩 | 文件整体不压缩 |
 | 层 | 每个通道的元数据都有 `layer`，XHE 录制里全部是 `raw` |
 | 缺失值 | 设备没报的字段不设（proto3 `optional`，读取时查 presence）；整条样本缺失就没有那条消息。不用 0、-1、NaN 占位 |
@@ -36,15 +36,15 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 
 | 话题 | 消息类型 | `umi` | `pico-stereo` | `pico-mono` | 频率 | 说明 |
 |---|---|---|---|---|---|---|
-| `/camera/{left,right}/wrist/video` | `foxglove.CompressedVideo` | 必有 | 必有 | 必有 | 30 fps | 腕部鱼眼，未矫正；640×480 或 1920×1080，按项目设置 |
-| `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | — | 必有 | — | 30 fps | 头显双目鱼眼，每眼 1280×960 |
-| `/camera/head/video` | `foxglove.CompressedVideo` | — | — | 必有 | 30 fps | 头显右目鱼眼，1920×1440 |
+| `/camera/{left,right}/wrist/video` | `foxglove.CompressedVideo` | 必有 | 必有 | 必有 | 30fps | 腕部鱼眼，未矫正；640×480 或 1920×1080，按项目设置 |
+| `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | — | 必有 | — | 30fps | 头显双目鱼眼，每眼 1280×960 |
+| `/camera/head/video` | `foxglove.CompressedVideo` | — | — | 必有 | 30fps | 头显右目鱼眼，1920×1440 |
 | 每路相机的 `…/calibration` | `foxglove.CameraCalibration` | 必有 | 必有 | 必有 | 每集 1 条 | 内参，见[相机内参](#calibration) |
 | 每路相机的 `…/timing` | `xhe.CameraTiming` | 必有 | 必有 | 必有 | 与视频逐帧对应 | 逐帧时序，见[逐帧时序](#timing) |
 | 每路相机的 `…/image` | `foxglove.RawImage` / `foxglove.CompressedImage` | 可选 | 可选 | 可选 | 同视频 | 代替 `…/video` 存非压缩帧或逐帧 JPEG，用哪种见 `xhe.capture.streams` |
-| `/tactile/{left,right}/{finger_left,finger_right}/video` | `foxglove.CompressedVideo` | 必有 | 必有 | 必有 | 60 fps | 视触觉图像，采集端已矫正并校色，默认 700×400 |
-| 每路视触觉的 `…/timing` | `xhe.CameraTiming` | 必有 | 必有 | 必有 | 60 fps | 逐帧时序 |
-| 每路视触觉的 `…/image` | `foxglove.RawImage` / `foxglove.CompressedImage` | 可选 | 可选 | 可选 | 60 fps | 同上 |
+| `/tactile/{left,right}/{finger_left,finger_right}/video` | `foxglove.CompressedVideo` | 必有 | 必有 | 必有 | 60fps | 视触觉图像，采集端已矫正并校色，默认 700×400 |
+| 每路视触觉的 `…/timing` | `xhe.CameraTiming` | 必有 | 必有 | 必有 | 60fps | 逐帧时序 |
+| 每路视触觉的 `…/image` | `foxglove.RawImage` / `foxglove.CompressedImage` | 可选 | 可选 | 可选 | 60fps | 同上 |
 
 **位姿与运动**
 

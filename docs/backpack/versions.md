@@ -11,8 +11,8 @@
 | 平板 OS（REDMI Pad 2 SE） | 建议 3.0.303 及以上 | 平板 设置 → 我的设备；随系统更新 |
 | 数采背包 OS 固件 | RK3588 V1.2.3 | 出厂预装，见[系统镜像](#system-image) |
 | XTac UMI Collector（采集单元） | 0.5.0 | 控制台 系统 → [设备信息](system.md#device-info)；升级见[导入升级包](#bundle) |
-| Pico OS | 建议 5.15.5.U 及以上 | 头显 设置 → 通用 → 关于；见 [Pico4 头显与追踪器](../common/pico4.md#pico-system) |
-| XTac UMI XR（头显应用） | 0.4.6（最新发布版，Collector 0.5.0 新增的头显功能需要此版本） | 在头显应用库查看。见[安装或升级 XTac UMI XR](../common/pico4.md#pico-app) |
+| Pico OS | **5.15.8** 及以上（必须） | 头显 设置 → 通用 → 关于；见 [Pico4 头显与追踪器](../common/pico4.md#pico-system) |
+| XTac UMI XR（头显应用） | **0.4.6** 及以上（Collector 0.5.0 新增的头显功能需要） | 在头显应用库查看。见[安装或升级 XTac UMI XR](../common/pico4.md#pico-app) |
 | 主夹爪固件 | **1.3.1** 及以上 | 控制台 系统 → [设备信息](system.md#device-info)；见[夹爪固件](#gripper-firmware) |
 | 从夹爪固件 | **1.3.1** 及以上 | 见[从夹爪固件](../follower/firmware.md#check-version) |
 
@@ -43,7 +43,7 @@
 !!! danger "升级前务必上传或导出全部录制数据"
     请将数据保存到设备外，确认副本可读取且覆盖所有录制。成功升级至 0.5.0 后，不支持降级至 0.4.7。旧版本无法读取新版生成的数据与缓存。升级后首次导出时会重新生成旧导出缓存。
 
-向[技术支持](../common/reference.md#support)获取 aarch64 OTA 包 `taccap-collector-v0.5.0-447ec0631096-aarch64.tar.zst`（21.9 MB）。
+向[技术支持](../common/reference.md#support)获取 aarch64 OTA 包 `taccap-collector-v0.5.0-447ec0631096-aarch64.tar.zst`（21.9MB）。
 
 此 OTA 仅更新 Collector 应用，RK3588 系统保持 V1.2.3，无需刷写整机镜像。现有项目保留原设置。新项目默认采用 XHE，需继续使用 Training MCAP 或 LeRobot 时，请在[新建项目](monitor-record.md#project-task)时选择 V1。
 
@@ -103,7 +103,7 @@
 - **训练数据交付**：需要 LeRobot 或 Training MCAP 时，新建项目请选择 V1。V1 导出可选 H.265 或 MJPEG，默认关闭的流式编码可在高级设置中开启。LeRobot 批量导出的效率更高、资源占用更低，导出也改善了对 NFSv4.1 的兼容性。Training MCAP 记录每帧对应的原始帧号，并优化了数据组织和存储。见[导出格式](projects-export.md#formats)。
 - **自动上传和网络**：配置自动上传并连接网线后，设备可在空闲时上传，失败会自动重试。S3 支持断点续传，多条录制可边导出边上传。Wi-Fi 断开后会自动重连，设备首次配网时默认开启热点，并改进了热点信道管理。见[上传配置](system.md#upload)。
 - **相机选择**：新项目可使用 640×480 或 1920×1080 的腕部画面。1080p 需要对应鱼眼标定。连接腕部相机时会检查参数并恢复预设。头显分辨率按新项目的采集模式设置，相关功能需配套新版头显应用。见[项目采集配置](monitor-record.md#project-task)。
-- **采集检查**：实时监控区分左右夹爪。录制头显画面的项目在开录前检查头显采集帧率，低于 **28 fps** 时拒绝开录。XHE 停录后逐路检查相机，每路跳帧率均不超过 **2%** 时才通过此项封存检查。任一路超限时，设备会提示对应相机及帧数。录制盘占用达到 70% 时，设备会阻止开始新录制，为导出预留空间。见[开录条件](monitor-record.md#record-gates)与[停录后的封存检查](monitor-record.md#record-stop)。
+- **采集检查**：实时监控区分左右夹爪。录制头显画面的项目在开录前检查头显采集帧率，低于 **28fps** 时拒绝开录。XHE 停录后逐路检查相机，每路跳帧率均不超过 **2%** 时才通过此项封存检查。任一路超限时，设备会提示对应相机及帧数。录制盘占用达到 70% 时，设备会阻止开始新录制，为导出预留空间。见[开录条件](monitor-record.md#record-gates)与[停录后的封存检查](monitor-record.md#record-stop)。
 - **数据内容**：通过配套新版头显应用记录头显 PUI 版本。优化了左手末端位姿换算和触觉画面的色彩校正。
 
 ### 0.4.7（2026-11-05） {#v047}

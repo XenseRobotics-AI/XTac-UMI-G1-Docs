@@ -299,7 +299,7 @@ Record the serial number, connection method, error message and a photo of the se
 ## Data and disk
 
 ??? failure "Collection slows down / the disk fills up"
-    **Cause:** insufficient disk space, slow sustained writes or encoding that cannot keep up (a bimanual setup can produce around 280 MB/s of raw video).
+    **Cause:** insufficient disk space, slow sustained writes or encoding that cannot keep up (a bimanual setup can produce around 280MB/s of raw video).
 
     **Fix:** first record a few episodes to measure the encoded size and dropped frames; check `df -h` regularly, see [Planning and estimating disk usage](dataset.md#storage-planning).
 

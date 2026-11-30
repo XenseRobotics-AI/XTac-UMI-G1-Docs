@@ -13,6 +13,8 @@
 | `xense.taccap` SDK | **0.5.1** | `python -c "import xense.taccap as t; print(t.__version__)"` |
 | 夹爪固件 | 主、从夹爪 **≥ 1.3.1**（随 SDK 0.5.1 附带） | 跑 [`calibrate.py`](calibration.md#41) 或[直接读](#check-versions) |
 | 每台 leader 的编码器标定 | 零点 + 行程上限已写入 flash | [夹爪标定](calibration.md#41) |
+| Pico OS（头显系统） | **≥ 5.15.8** | 头显 设置 → 通用 → 关于；见 [Pico4 头显与追踪器](../common/pico4.md) |
+| XTac UMI XR（头显应用） | **≥ 0.4.6** | 在头显应用库查看；见[安装 XTac UMI XR](../common/pico4.md#pico-app) |
 | XenseVR PC Service | ≥ v0.2.0，装机直接用 v0.2.1 | `dpkg -s xensevr-pc-service` 的 `Version` |
 
 顺序（升级不产生标定值，标定放最后）：
@@ -122,7 +124,7 @@ python -c "import xensevr_pc_service_sdk as xrt; print('pico camera API:', hasat
 - 从夹爪（`--robot.role=follower`）可以录制：开口度改为读电机状态并按设备自己的行程标定换算，与 SDK 的 `g.position()` 一致；只读，不使能电机。
 - 1920×1080 腕部相机可以打开：先请求 MJPEG 再设分辨率与帧率，`--robot.wrist_camera_width=1920 --robot.wrist_camera_height=1080` 不再报 `failed to set fps=30`。
 - 新型号视触觉模组（序列号带角色后缀，如 `GSPS01A29Z0023m`）和序列号末位为大写 `S` 的腕部相机能被识别。
-- 从夹爪固件 1.2.17 在收发重叠时会把上行帧重发一次；在已改进控制串口硬件的从夹爪上两份都完整到达，旧 SDK 两份都收下，控制器会被多推一步。0.4.6 丢弃这份重复帧，推送模式下状态帧回到 100 Hz。
+- 从夹爪固件 1.2.17 在收发重叠时会把上行帧重发一次；在已改进控制串口硬件的从夹爪上两份都完整到达，旧 SDK 两份都收下，控制器会被多推一步。0.4.6 丢弃这份重复帧，推送模式下状态帧回到 100Hz。
 
 ### 0.1.5 {#whats-new-015}
 
@@ -131,7 +133,7 @@ python -c "import xensevr_pc_service_sdk as xrt; print('pico camera API:', hasat
 ### 0.1.4 {#whats-new-014}
 
 - 夹爪 SDK 升到 0.4.5，附带固件升到主夹爪 **1.2.7** / 从夹爪 **1.2.17**，请[刷固件](#ota)。
-- 新固件把 IMU / 编码器的设备时间戳改为 1 MHz 时基，旧的主机软件不认。先升级到数采 0.1.4（SDK 0.4.5）再刷固件；录制只用主机时间，数据格式不变。
+- 新固件把 IMU / 编码器的设备时间戳改为 1MHz 时基，旧的主机软件不认。先升级到数采 0.1.4（SDK 0.4.5）再刷固件；录制只用主机时间，数据格式不变。
 
 ### 0.1.3 {#whats-new-013}
 
@@ -198,7 +200,7 @@ git submodule status         # 子模块应对应 v0.5.1
 
 !!! warning "先升级 SDK，再刷固件"
     - 镜像随 SDK 走：先把子模块升到 SDK 0.5.1，用它刷写与校验，才能刷到 1.3.1；绝不要用低于 0.1.7 的 SDK 刷。
-    - 先安装配套 SDK 再更新固件。主夹爪固件 1.2.7 起，IMU 与编码器设备时间戳改用 1 MHz 时基，约 71 分钟回绕。字段格式不变，但语义改变。自行解析设备时间戳的程序也要更新。
+    - 先安装配套 SDK 再更新固件。主夹爪固件 1.2.7 起，IMU 与编码器设备时间戳改用 1MHz 时基，约 71 分钟回绕。字段格式不变，但语义改变。自行解析设备时间戳的程序也要更新。
     - 镜像版本以 `firmware/manifest.json` 里的 `version` 为准，不要从 SDK 版本号推。
 
 镜像在 `third_party/taccap-gripper/firmware/`，只留当前发布版，文件名带版本号，各镜像与版本见同目录 `manifest.json`：
