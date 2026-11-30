@@ -1064,6 +1064,67 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="MCAP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mcap-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcap-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcap-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata records
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcap-vs-raw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compared with the raw recording
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcap-zip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZIP layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -2239,11 +2300,171 @@
 <li><strong>Pose origin</strong>: the headset and left / right TCP poses in state and action are relative to the headset at the start of each episode, see <a href="../../common/coordinates/#episode-origin">Coordinate frames · Origin of exported data</a>.</li>
 <li><strong>6-D rotation <code>r1..r6</code></strong>: same convention as the PC Edition — the <strong>first two columns</strong> of the rotation matrix R (world ← body), taken by column: <code>r1..r3</code> is the body X axis, <code>r4..r6</code> the body Y axis, and the third column is their cross product, see <a href="../../pc/recording/#53">What each frame records</a>. Here "world" is the episode-start headset frame from the bullet above (the recording-time world frame in Dual gripper mode). Under <code>mirrored-v1</code> the left-hand TCP is turned 180° about its own X axis, so compared with the same-axes convention <code>r4..r6</code> flip sign and <code>r1..r3</code> stay the same.</li>
 <li><strong>Dataset-level declarations</strong>: <code>meta/info.json</code> states <code>tcp_frame_convention</code> (currently <code>mirrored-v1</code>: the left-hand TCP is the right-hand convention rotated 180° about its own X axis) and <code>headset_mount</code> (<code>head</code> / <code>neck</code>). A dataset can only have one mount; exporting a mix is an error.</li>
-<li><strong>Do not mix with exports from 0.4.3 or earlier</strong>: the pose origin and the left-hand TCP convention both changed, so tell old and new data apart by the two fields above before merging.</li>
+<li>
+<p><strong>Tracker confidence <code>observation.tracker_confidence</code></strong>: 2 values per frame (<code>left_tracker.confidence</code>, <code>right_tracker.confidence</code>), taken from the same tracker sample that the frame's pose comes from. It is not part of state or action. The export does not rewrite or drop any trajectory because of it; whether to mask unreliable frames is up to training.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>In the headset's view and still; position reliable</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Tracking normally</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Out of the headset's view: orientation only, no position, so the TCP pose for this frame is unreliable</td>
+</tr>
+<tr>
+<td>3, 4</td>
+<td>The device reports a tracking fault</td>
+</tr>
+<tr>
+<td><code>-1</code></td>
+<td>Unknown: the headset app did not report confidence during recording</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Do not mix with exports from 0.4.3 or earlier</strong>: the pose origin and the left-hand TCP convention both changed, so tell old and new data apart by the two fields above before merging.</p>
+</li>
 </ul>
 <h3 id="mcap">MCAP<a class="headerlink" href="#mcap" title="锚点链接">¶</a></h3>
-<p>The export is a training MCAP: one <code>.train.mcap</code> file per recording, built from the same data as the LeRobot dataset in a different container. It holds the state and action aligned to 30Hz, every video stream and the sensor data, and opens directly in Foxglove and similar tools.</p>
-<p>This table compares legacy V1 source recordings with Training MCAP. In Collector 0.5.0, Training MCAP images retain their original frame numbers, with improvements to data organization and storage efficiency:</p>
+<p>For V1 projects, choose "V1 training MCAP" in the export dialog (or set it as the default export format when creating the project). It exports each recording on the training timeline, using the left wrist camera as the reference. Each recording becomes one <code>&lt;episode ID&gt;.train.mcap</code>, built from the same data as the <a href="#lerobot">LeRobot dataset</a> in a different container, and opens directly in Foxglove. XHE projects do not use this path, see <a href="../xhe-format/">XHE data format</a>.</p>
+<h4 id="mcap-timeline">Timeline<a class="headerlink" href="#mcap-timeline" title="锚点链接">¶</a></h4>
+<ul>
+<li><strong>Training grid</strong>: the real time of every left wrist fisheye frame (nominally 30fps), limited to the span that every stream covers, with the first frame dropped. The grid is not strictly evenly spaced.</li>
+<li><strong>Training rows and images</strong>: one per grid point; <code>log_time</code> and <code>publish_time</code> both equal the grid time.</li>
+<li><strong>Sensors</strong>: gripper encoders, IMU, headset and tracker poses and so on are copied from the raw recording at their native rates with their original timestamps, without resampling.</li>
+<li><strong>Grid → source frames</strong>: which frame of each stream every grid point picked (including the original frame number) is recorded in the <code>episode</code> metadata under <code>training_alignment_v1</code> and <code>training_alignment_selection_v1</code>.</li>
+</ul>
+<h4 id="mcap-topics">Topics<a class="headerlink" href="#mcap-topics" title="锚点链接">¶</a></h4>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Message type</th>
+<th>Encoding</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/train/state</code></td>
+<td><code>taccap.train.State</code></td>
+<td>JSON</td>
+<td>Observed state per grid point, element for element the same as LeRobot's <code>observation.state</code></td>
+</tr>
+<tr>
+<td><code>/train/action</code></td>
+<td><code>taccap.train.Action</code></td>
+<td>JSON</td>
+<td>Action, the same as LeRobot's <code>action</code> (<code>action[i]</code> = <code>state[i+1]</code>)</td>
+</tr>
+<tr>
+<td><code>/train/tracker_confidence</code></td>
+<td><code>taccap.train.TrackerConfidence</code></td>
+<td>JSON</td>
+<td>Left and right tracker confidence, same values as <a href="#lerobot">LeRobot's <code>observation.tracker_confidence</code></a></td>
+</tr>
+<tr>
+<td><code>/camera/{left,right}/{fisheye,tactile_1,tactile_2}/&lt;codec&gt;</code></td>
+<td><code>foxglove.CompressedVideo</code> (H.264 / H.265) or <code>foxglove.CompressedImage</code> (MJPEG)</td>
+<td>protobuf</td>
+<td>Wrist fisheye and left-finger / right-finger visuotactile, one frame per grid point</td>
+</tr>
+<tr>
+<td><code>/camera/head/{left,right}/&lt;codec&gt;</code></td>
+<td>Same as above</td>
+<td>protobuf</td>
+<td>Headset video: both eyes in Dual gripper + stereo headset, <code>right</code> only in Dual gripper + headset right eye</td>
+</tr>
+<tr>
+<td><code>/mcu/{left,right}/encoder</code></td>
+<td><code>taccap.mcu.Encoder</code></td>
+<td>JSON</td>
+<td>Gripper opening: <code>position_rad</code> (rad), <code>velocity_rad_s</code> (rad/s), <code>opening</code> (normalized 0–1), <code>timestamp_us</code> (device clock, µs)</td>
+</tr>
+<tr>
+<td><code>/mcu/{left,right}/imu</code></td>
+<td><code>taccap.mcu.Imu</code></td>
+<td>JSON</td>
+<td>Gripper IMU: <code>accel_mg</code> (mg), <code>gyro_cdps</code> (0.01°/s), <code>mag_cut</code> (0.01µT), <code>temp_cc</code> (0.01°C)</td>
+</tr>
+<tr>
+<td><code>/pico/pose</code></td>
+<td><code>taccap.pico.Pose</code></td>
+<td>JSON</td>
+<td>Raw headset and tracker poses</td>
+</tr>
+<tr>
+<td><code>/pico/head/pose</code>, <code>/pico/{left,right}/ee/pose</code></td>
+<td><code>foxglove.PoseInFrame</code></td>
+<td>JSON</td>
+<td>Headset and left / right end-effector poses for display in Foxglove</td>
+</tr>
+<tr>
+<td><code>/tf</code></td>
+<td><code>foxglove.FrameTransforms</code></td>
+<td>JSON</td>
+<td>Frame transforms for display in Foxglove</td>
+</tr>
+<tr>
+<td><code>/events/device_status</code>, <code>/events/device_connection</code></td>
+<td>—</td>
+<td>JSON</td>
+<td>Device status and connection events</td>
+</tr>
+<tr>
+<td><code>/events/operator_tag</code>, <code>/events/subtask_state</code></td>
+<td>—</td>
+<td>JSON</td>
+<td>Button tags and subtask events</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>&lt;codec&gt;</code> is <code>h264</code>, <code>h265</code> or <code>mjpeg</code>, set by the project's export video codec; video reuses the transcoded stream and is not encoded a second time.</li>
+<li>The camera count matches LeRobot: 6 in Dual gripper, 8 in Dual gripper + stereo headset, 7 in Dual gripper + headset right eye.</li>
+<li>Every state and action message carries two forms: nested by part (<code>left_tcp{x,y,z,r1..r6}</code>, <code>left_gripper.pos</code>, <code>right_tcp</code>, <code>right_gripper.pos</code>, plus <code>head{…}</code> in headset modes) and the flat array <code>values[]</code> (same order as LeRobot). The pose origin and 6-D rotation convention are the same as the <a href="#lerobot">LeRobot dataset</a>.</li>
+<li>The file is uncompressed, with no <code>/tf_static</code> and no attachments.</li>
+</ul>
+<h4 id="mcap-metadata">Metadata records<a class="headerlink" href="#mcap-metadata" title="锚点链接">¶</a></h4>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Main content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xense_train_mcap</code></td>
+<td><code>format_version</code> (<code>1</code>), <code>nominal_encoder_fps</code> (<code>30</code>), <code>timing</code> (<code>reference_camera_timestamps</code>), <code>rows</code>, <code>state_dim</code>, <code>robot_type</code>, <code>tcp_frame_convention</code>, <code>headset_mount</code>, <code>dimension_names</code> (comma-separated dimension names), <code>state_action_mapping</code></td>
+</tr>
+<tr>
+<td><code>episode</code></td>
+<td>The recording itself: <code>episode_id</code>, <code>project_id</code>, <code>task_id</code>, <code>task_name</code>, <code>prompt</code> (language instruction), <code>capture_mode</code>, <code>started_at_ms</code>, left / right gripper travel calibration, camera calibration, capture devices and versions, grid alignment tables and more</td>
+</tr>
+<tr>
+<td><code>xumi_lerobot_episode</code></td>
+<td><code>xumi_collection_devices</code> (capture devices) and <code>taccap_extrinsics</code> (tracker extrinsics), the same as LeRobot's <code>meta/</code> side files</td>
+</tr>
+<tr>
+<td><code>xense_lerobot_video_stats</code></td>
+<td>Per-stream video frame counts (when present)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="mcap-vs-raw">Compared with the raw recording<a class="headerlink" href="#mcap-vs-raw" title="锚点链接">¶</a></h4>
 <table>
 <thead>
 <tr>
@@ -2261,7 +2482,7 @@
 <tr>
 <td>Rate</td>
 <td>Each stream at its device's native rate: visuotactile 120fps, wrist fisheye 30fps, gripper opening and IMU 100Hz</td>
-<td>All aligned to 30Hz</td>
+<td>Images and state / action aligned to the left wrist fisheye frame times (nominally 30fps); sensors keep their native rates</td>
 </tr>
 <tr>
 <td>Images</td>
@@ -2270,6 +2491,8 @@
 </tr>
 </tbody>
 </table>
+<h4 id="mcap-zip">ZIP layout<a class="headerlink" href="#mcap-zip" title="锚点链接">¶</a></h4>
+<p>The downloaded ZIP is stored without compression, with paths <code>&lt;project name&gt;/&lt;prefix&gt;-&lt;task name&gt;-&lt;YYMMDD&gt;/&lt;episode ID&gt;.train.mcap</code>. The prefix is <code>taccap-g1</code> for Dual gripper and <code>xtac-umi-g1</code> for both headset modes; the date is the recording start date in Beijing time, and a task that spans several days is split into several folders.</p>
 <h2 id="raw-mcap">Downloading raw recordings<a class="headerlink" href="#raw-mcap" title="锚点链接">¶</a></h2>
 <p>For XHE projects, use <a href="#export">task export</a> to download a ZIP or upload the original <code>.xhe.mcap</code> files; their content and how to read them are in <a href="../xhe-format/">XHE data format</a>. The engineering-mode procedure below applies to individual legacy V1 source recordings for technical support or data analysis.</p>
 <ol>
