@@ -89,7 +89,7 @@ Collector 0.5.0 新增的头显图像规格为 **30 fps**，见[项目设置](..
 
     1. 头显连接线（Pico → Pack，双 Type-C）从头显侧面 Type-C 口接到背包 `PICO` 口；适配器与充电宝供电都这样接，见[开箱、接线与供电](../backpack/unbox-connect.md#order)。
     2. 背包开机，内置于 XTac UMI Collector 的位姿服务随之自启。
-    3. 打开 XTac UMI XR，连接方式选「XTac」（首次启动默认已选中，地址固定为背包 `192.168.100.1`），点「连接」。
+    3. 打开 XTac UMI XR，应用会自动连接背包（连接方式默认「XTac」，地址固定为 `192.168.100.1`）。
 
 === "PC 版"
 

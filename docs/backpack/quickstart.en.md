@@ -26,9 +26,7 @@ If the hotspot does not show up or the console does not open, see [Troubleshooti
 ## 3. Connect the headset {#headset}
 
 1. **Put on the headset**, facing the work area.
-2. **Start the app**: open XTac UMI XR.
-3. **Network settings**: choose "XTac" as the connection (selected by default on first launch; it connects to the backpack at `192.168.100.1`).
-4. **Connect**: tap "Connect"; you are done when Status shows "Connected".
+2. **Start the app**: open XTac UMI XR; it connects to the backpack automatically, and you are done when Status shows "Connected".
 
 ![XTac UMI XR console: XTac selected, Connected](../assets/pico4/xr-console-xtac-en.webp){ width="560" }
 

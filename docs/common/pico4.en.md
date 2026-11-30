@@ -89,7 +89,7 @@ On both editions, set up USB and networking on the headset first:
 
     1. Run the headset cable (Pico → Pack, Type-C to Type-C) from the headset's side Type-C port to the backpack's `PICO` port; see [Unboxing, cabling and power](../backpack/unbox-connect.md#order). The connection is the same whether the backpack runs on the adapter or a power bank.
     2. Power on the backpack; the pose service built into XTac UMI Collector starts with it.
-    3. Open XTac UMI XR, choose "XTac" as the connection (selected by default on first launch; the address is fixed to the backpack at `192.168.100.1`), then tap "Connect".
+    3. Open XTac UMI XR; it connects to the backpack automatically (connection "XTac" by default, address fixed at `192.168.100.1`).
 
 === "Developer Kit"
 

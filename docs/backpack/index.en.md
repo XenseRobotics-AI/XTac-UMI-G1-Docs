@@ -20,7 +20,7 @@ Read [Safety and compliance](../product/safety.md) before operating. For a first
 | 1. Headset setup | Update Pico OS, turn on developer mode, set screen-off and sleep to "Never", pair the two trackers (odd left, even right), install XTac UMI XR | [Pico4 headset and tracker setup](../common/pico4.md) |
 | 2. Wiring and power | Grippers → headset → power the backpack on; adapter or power-bank power | [Unboxing, cabling and power](unbox-connect.md) |
 | 3. Open the console | Connect the tablet to the backpack hotspot and browse to `http://192.168.44.1` | [Network and console access](network.md) |
-| 4. Connect the headset to the backpack | In XTac UMI XR choose "XTac" as the connection and tap "Connect" | [Connecting the headset to the backpack](unbox-connect.md#pico-link) |
+| 4. Connect the headset to the backpack | Open XTac UMI XR; it connects to the backpack automatically | [Connecting the headset to the backpack](unbox-connect.md#pico-link) |
 | 5. Gripper calibration | Calibrate each leader gripper's closed zero and maximum travel once | [Gripper configuration](system.md#gripper) |
 | 6. Create a project and task | Choose the capture mode when you create the project; it cannot be changed afterwards | [Picking a project and task](monitor-record.md#project-task) |
 | 7. Upload configuration (optional) | Save the remote account and bind it when you create a project | [Upload configurations](system.md#upload) |
