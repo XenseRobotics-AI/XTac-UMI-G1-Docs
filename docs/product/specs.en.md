@@ -12,7 +12,7 @@ Wiring is in [Gripper connection and serial numbers](../common/gripper.md); choo
 | Payload | 2.5kg maximum |
 | Opening travel | 0–150mm (each unit's calibrated value applies) |
 | Visuotactile sensors | 2 (one per finger), see [Visuotactile sensor](#sensor) |
-| Wrist fisheye camera | 190° field of view, 640×480 and 1920×1080, both at 30 fps |
+| Wrist fisheye camera | 190° field of view, 640×480 and 1920×1080, both at 30fps |
 | IMU | 9-axis: accelerometer and gyroscope (6 axes) up to 1125Hz, magnetometer 100Hz (firmware 1.3.1). See the [SDK](../sdk/index.md#migrate) |
 | Opening encoder | 100Hz |
 | Connector and power | USB Type-C (locking), DC 5V / 500mA bus power, no internal battery |
@@ -28,7 +28,7 @@ The fingertip sensor is Xense's GS-PS visuotactile sensor; see the [product page
 | Sensing area | 623mm² |
 | Elastomer thickness | 2–5mm |
 | Image resolution | 640 × 480 |
-| Sampling rate | 60 Hz |
+| Sampling rate | 60Hz |
 | Range | 0–25N |
 | Force accuracy | 0.2N |
 | Deformation accuracy | 0.1mm |
@@ -59,7 +59,7 @@ How to use it is in [Follower gripper](../follower/index.md); the flange interfa
 |---|---|
 | Pose source | Pico4 Ultra Enterprise headset + trackers, 6-DoF |
 | Pose streaming | [XTac UMI XR 0.4.6](../common/pico4.md#pico-app) sends headset and tracker poses to the collection unit |
-| Collector 0.5.0 headset video specifications | Stereo (per eye): 1280×960 @ 30 fps<br>Right eye only: 1920×1440 @ 30 fps |
+| Collector 0.5.0 headset video specifications | Stereo (per eye): 1280×960 @ 30fps<br>Right eye only: 1920×1440 @ 30fps |
 | Positioning accuracy | < 3mm |
 | Multi-device time sync | 5ms |
 | Coordinate frame | X forward, Y left, Z up, see [Coordinate frames](../common/coordinates.md) |

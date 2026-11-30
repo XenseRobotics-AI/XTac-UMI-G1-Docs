@@ -82,7 +82,7 @@ Every device plugs into the backpack, which stores the raw recordings; datasets 
     "tact": {
       "title": "Visuotactile ×2",
       "sub": "One per finger",
-      "desc": "One visuotactile sensor per finger. Collector 0.5.0 XHE recordings store 640×480 tactile images at 60 fps."
+      "desc": "One visuotactile sensor per finger. Collector 0.5.0 XHE recordings store 640×480 tactile images at 60fps."
     },
     "wrist": {
       "title": "Wrist camera",
@@ -106,7 +106,7 @@ Every device plugs into the backpack, which stores the raw recordings; datasets 
     },
     "tcam": {
       "title": "Tactile capture",
-      "sub": "XHE · 60 fps",
+      "sub": "XHE · 60fps",
       "desc": "Captured and saved as raw frames; rectified at export with the sensor's own calibration, in the orientation chosen for the project (700 × 400 by default)."
     },
     "fcam": {

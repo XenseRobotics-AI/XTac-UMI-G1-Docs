@@ -9,7 +9,7 @@ The `[fw]` line of the [self-check](setup.md#self-check) output is the gripper f
 | Gripper firmware version | Notes |
 |---|---|
 | 1.3.1 | Bundled with SDK 0.5.0 / 0.5.1 and uses command set V2.11. Stores separate fisheye calibration for 640×480 and 1920×1080.<br>Adds IMU calibration and magnetometer capture, and improves initialization and homing. |
-| 1.2.17 | Bundled with SDK 0.4.5 / 0.4.6; upgrade to 1.3.1; device timestamps use a 1 MHz timebase, so the host needs SDK 0.4.5 or newer |
+| 1.2.17 | Bundled with SDK 0.4.5 / 0.4.6; upgrade to 1.3.1; device timestamps use a 1MHz timebase, so the host needs SDK 0.4.5 or newer |
 | 1.2.16 | Bundled with SDK 0.4.3 / 0.4.4, fine to use |
 | 1.2.11 – 1.2.15 | Usable, upgrade recommended |
 | 1.2.5 – 1.2.10 | Opens, but the SDK prompts you to upgrade: after an occasional overflow on the control serial port, the gripper stops receiving commands and the grip force drops. **Upgrade required** |

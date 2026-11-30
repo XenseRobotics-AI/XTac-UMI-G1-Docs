@@ -61,7 +61,7 @@
     python -m lerobot.robots.taccap_gripper.check_tracker --side right
     ```
 
-    以 10 Hz 打印 `raw`（追踪器自身位姿）与 `ee`（末端位姿）。**支点检查**：两指中点抵住一个固定点转动握柄，`ee xyz` 应基本不动、`raw xyz` 大幅变化；否则追踪器装错了。见[追踪器自检](../pc/calibration.md)。
+    以 10Hz 打印 `raw`（追踪器自身位姿）与 `ee`（末端位姿）。**支点检查**：两指中点抵住一个固定点转动握柄，`ee xyz` 应基本不动、`raw xyz` 大幅变化；否则追踪器装错了。见[追踪器自检](../pc/calibration.md)。
 
 ??? question "导出数据里带了哪些外参？"
     背包版导出的 LeRobot 数据集附带 `meta/taccap_extrinsics.json`，**逐集**记录：
@@ -91,7 +91,7 @@
     | 多设备时间同步 | 5ms |
     | 视触觉合力精度 / 变形场精度 | 0.2N / 0.1mm |
     | 头显位姿上报 | 由 [XTac UMI XR](../common/pico4.md#pico-app) 发送至采集单元 |
-    | 触觉与夹爪 IMU | XHE 触觉图像 60 fps；夹爪固件 1.3.1 的 IMU 加速度与角速度上报上限为 1125Hz，磁力计 100Hz |
+    | 触觉与夹爪 IMU | XHE 触觉图像 60fps；夹爪固件 1.3.1 的 IMU 加速度与角速度上报上限为 1125Hz，磁力计 100Hz |
 
     出处：[技术参数](specs.md#tracking)。这些是系统规格，不是逐台出厂报告；实际精度受追踪器视野、安装和现场光照影响，下面几条是能自己跑的验证。
 
@@ -118,7 +118,7 @@
 ## 导出与上传 {#export}
 
 ??? question "背包版能导出什么格式？"
-    XHE 项目可按任务下载 ZIP 或上传原始 `.xhe.mcap`。V1 项目可导出 **LeRobotDataset v3.0**（`meta/` + `data/` + `videos/`，30 fps）和 **Training MCAP**（`.train.mcap`，按 30 Hz 对齐）。新建项目默认 XHE。下游需要 Training MCAP 或 LeRobot 时，创建项目请选择 V1。见[导出格式](../backpack/projects-export.md#formats)。
+    XHE 项目可按任务下载 ZIP 或上传原始 `.xhe.mcap`。V1 项目可导出 **LeRobotDataset v3.0**（`meta/` + `data/` + `videos/`，30fps）和 **Training MCAP**（`.train.mcap`，按 30Hz 对齐）。新建项目默认 XHE。下游需要 Training MCAP 或 LeRobot 时，创建项目请选择 V1。见[导出格式](../backpack/projects-export.md#formats)。
 
 ??? question "能传到哪些地方？"
     下载压缩包到平板 / 电脑，或上传到：ModelScope、S3、腾讯云 COS、FTP / FTPS、NFS；STS 仅支持 MCAP。上传前列出文件清单，确认后才开始。见[上传到远端](../backpack/projects-export.md#upload)。
@@ -133,7 +133,7 @@
     可以，两边都是 LeRobotDataset v3，同一套工具都能读。但相机键名与字段布局不同，合并前对照各自的 `meta/info.json`；背包版还要用 `tcp_frame_convention`（当前 `mirrored-v1`）区分左右手约定。见[两种配置的差别](editions.md)。
 
 ??? question "一份数据集有多大？"
-    背包版导出的 LeRobot 数据集约 **0.5 GB / 小时**，主要由项目的「导出质量」决定（高质量 / 标准 / 紧凑，建项目时选定、之后不能改）。见[LeRobot 数据集体积](../backpack/troubleshooting.md#export)。PC 版另有[存储规划](../pc/dataset.md#storage-planning)。
+    背包版导出的 LeRobot 数据集约 **0.5GB / 小时**，主要由项目的「导出质量」决定（高质量 / 标准 / 紧凑，建项目时选定、之后不能改）。见[LeRobot 数据集体积](../backpack/troubleshooting.md#export)。PC 版另有[存储规划](../pc/dataset.md#storage-planning)。
 
 ??? question "PC 版怎么交付数据？"
     本地录在 `$HF_LEROBOT_HOME` 下，上传即异地备份加交付：
@@ -147,7 +147,7 @@
     可选 `--private`、`--upload-large-folder`、`--no-videos`；上传前先 `hf auth login`，并跑一遍 `lerobot-check-dataset`。见[上传与备份](../pc/dataset.md#64)。
 
 ??? question "原始录制和导出的 MCAP 有什么区别？"
-    XHE 直接写入 `.xhe.mcap`，保留原生采集频率与传感器读数，可用 Foxglove 打开。V1 导出的 `.train.mcap` 按 30 Hz 对齐，图像按项目设置矫正。旧版 V1 的工程模式还支持下载单条原始录制用于分析。见[MCAP](../backpack/projects-export.md#mcap)。
+    XHE 直接写入 `.xhe.mcap`，保留原生采集频率与传感器读数，可用 Foxglove 打开。V1 导出的 `.train.mcap` 按 30Hz 对齐，图像按项目设置矫正。旧版 V1 的工程模式还支持下载单条原始录制用于分析。见[MCAP](../backpack/projects-export.md#mcap)。
 
 ## 回放 {#replay}
 

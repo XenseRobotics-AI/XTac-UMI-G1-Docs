@@ -121,7 +121,7 @@ lerobot-push-dataset-to-hub \
 
 ## Planning and estimating disk usage {#storage-planning}
 
-- A bimanual multi-camera setup can produce around **280 MB/s** of raw video; that is not the encoded write rate, so do not estimate on-disk size from it.
+- A bimanual multi-camera setup can produce around **280MB/s** of raw video; that is not the encoded write rate, so do not estimate on-disk size from it.
 - Per episode ≈ average bitrate of each encoded video stream × duration + Parquet and metadata; camera count, resolution, scene content, `fps`, encoder, bitrate and `episode_time_s` all affect it.
 - Before a large run, record 2–3 representative episodes and run the integrity check, then extrapolate from the measured size to the planned episode count; during collection, watch the target disk with `df -h` so a run does not fill it mid-session:
 

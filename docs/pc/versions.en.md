@@ -122,7 +122,7 @@ Released 2026-11-25. The corresponding `lerobot-xense` version is 0.5.1. Both co
 - Follower grippers (`--robot.role=follower`) can be recorded: the opening is now read from motor status and converted with the device's own travel calibration, matching the SDK's `g.position()`; read-only, the motor is never enabled.
 - 1920×1080 wrist cameras open: MJPEG is requested before resolution and frame rate, so `--robot.wrist_camera_width=1920 --robot.wrist_camera_height=1080` no longer fails with `failed to set fps=30`.
 - New visuotactile modules (serials with a role suffix, such as `GSPS01A29Z0023m`) and wrist cameras whose serial ends in an upper-case `S` are recognized.
-- Follower firmware 1.2.17 resends an uplink frame when host and gripper transmit at the same time; on followers with the improved control-UART hardware both copies arrive, the old SDK kept both and the controller took one extra step. 0.4.6 drops the duplicate, so motor status in push mode is back to 100 Hz.
+- Follower firmware 1.2.17 resends an uplink frame when host and gripper transmit at the same time; on followers with the improved control-UART hardware both copies arrive, the old SDK kept both and the controller took one extra step. 0.4.6 drops the duplicate, so motor status in push mode is back to 100Hz.
 
 ### 0.1.5 {#whats-new-015}
 
@@ -131,7 +131,7 @@ Released 2026-11-25. The corresponding `lerobot-xense` version is 0.5.1. Both co
 ### 0.1.4 {#whats-new-014}
 
 - The gripper SDK moves to 0.4.5 and the bundled firmware to leader **1.2.7** / follower **1.2.17**; [flash it](#ota).
-- The new firmware moves the IMU / encoder device timestamps to a 1 MHz timebase that older host software does not understand. Upgrade to collection 0.1.4 (SDK 0.4.5) before flashing; recording uses host time only, so the data format is unchanged.
+- The new firmware moves the IMU / encoder device timestamps to a 1MHz timebase that older host software does not understand. Upgrade to collection 0.1.4 (SDK 0.4.5) before flashing; recording uses host time only, so the data format is unchanged.
 
 ### 0.1.3 {#whats-new-013}
 
@@ -198,7 +198,7 @@ Unless the board is replaced or the firmware erased, once is enough.
 
 !!! warning "Upgrade the SDK first, then flash the firmware"
     - Images follow the SDK: bring the submodule to SDK 0.5.1 and flash and verify with it to reach 1.3.1; never flash with an SDK older than 0.1.7.
-    - Install the matching SDK before updating the firmware. Starting with leader firmware 1.2.7, IMU and encoder device timestamps use a 1 MHz timer and wrap after about 71 minutes. The field format is unchanged, but its semantics have changed. Update any application that parses device timestamps.
+    - Install the matching SDK before updating the firmware. Starting with leader firmware 1.2.7, IMU and encoder device timestamps use a 1MHz timer and wrap after about 71 minutes. The field format is unchanged, but its semantics have changed. Update any application that parses device timestamps.
     - The `version` field in `firmware/manifest.json` is the authority on the image version; do not infer it from the SDK version.
 
 The images live in `third_party/taccap-gripper/firmware/`, current release only, with the version in the file name; each image and its version is in the `manifest.json` there:
