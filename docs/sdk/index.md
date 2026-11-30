@@ -190,28 +190,7 @@ python python/examples/rerun_viewer.py left --save rig.rrd --duration 20   # 存
 
 ## 从旧版本迁移 {#migrate}
 
-完整变更见 SDK 的 [CHANGELOG](https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.0/CHANGELOG.md)。
-
-**0.1.x / 0.2.x → 0.4.x**
-
-- 从夹爪改用控制器：`ImpedanceController` 或 `ForcePositionController`，配置用 `for_spec()` 生成。旧的 `ControlLoop`、`set_position()` 等接口已删除。
-- 速度和力矩统一为正值 = 往闭合方向。
-- 从夹爪固件需要 1.2.5 或以上，低于 1.2.11 时会提示升级。
-- 示例脚本改用位置参数 `left` / `right` / 序列号选择夹爪，旧的控制类示例脚本已删除。
-- 夹爪对象给出的腕部相机画面默认改为 RGB。
-
-**0.3.x → 0.4.x**
-
-- 力位控制改为单一力矩受限控制律，夹住时更稳；`snapshot().holding` 比以前晚约 150ms 变为真，依赖它的程序请复核。
-- 闭合到 0 时，最终状态可能是 `HOLDING_FORCE` 也可能是 `HOLDING_POSITION`，两者都是正常的。
-- 运行中 `set_target(开度, 夹持力)` 的夹持力超过 1.1N·m 时直接报错，不再静默接受。
-- 新增 `g.motor.motor_version()` 读电机固件版本（夹爪固件 1.2.14 起不受电机通信模式限制）。
-
-**0.4.1 → 0.4.3**（接口不变）
-
-- `ForcePositionController` 跟随连续发送的目标时不再走走停停，代价是跟踪延迟多约 10–15ms。
-- 目标仍在移动时被挡住，进入 `HOLDING_FORCE` 比以前晚约 150ms；依赖它判断夹住的程序请复核。
-- 附带的从夹爪固件升到 1.2.16，请[升级固件](../follower/firmware.md#mcu-ota)。
+完整变更见 SDK 的 [CHANGELOG](https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.0/CHANGELOG.md)。文档从 SDK 0.4.3 起记录迁移要点。
 
 **0.4.3 → 0.4.4**（接口不变）
 

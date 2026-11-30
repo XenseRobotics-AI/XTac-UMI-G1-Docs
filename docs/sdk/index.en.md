@@ -190,28 +190,7 @@ python python/examples/rerun_viewer.py left --save rig.rrd --duration 20   # sav
 
 ## Migrating from older versions {#migrate}
 
-The full list of changes is in the SDK's [CHANGELOG](https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.0/CHANGELOG.md).
-
-**0.1.x / 0.2.x → 0.4.x**
-
-- The follower gripper now uses controllers: `ImpedanceController` or `ForcePositionController`, configured with `for_spec()`. The old `ControlLoop`, `set_position()` and similar interfaces have been removed.
-- Positive velocity and torque now consistently mean the closing direction.
-- Follower gripper firmware must be 1.2.5 or later; below 1.2.11 you are prompted to upgrade.
-- The example scripts now select a gripper with a positional argument `left` / `right` / serial number, and the old control-type example scripts have been removed.
-- The wrist camera frames delivered by gripper objects are now RGB by default.
-
-**0.3.x → 0.4.x**
-
-- Force-position control now uses a single torque-limited control law, which holds more steadily when grasping; `snapshot().holding` becomes true about 150ms later than before, so revalidate any program that relies on it.
-- When closing to 0, the final state may be either `HOLDING_FORCE` or `HOLDING_POSITION`; both are normal.
-- During operation, `set_target(opening, grip_force)` with a grip force above 1.1N·m now raises an error instead of being silently accepted.
-- New `g.motor.motor_version()` reads the motor firmware version (from gripper firmware 1.2.14 on, this works regardless of the motor's communication mode).
-
-**0.4.1 → 0.4.3** (no API changes)
-
-- `ForcePositionController` no longer stutters when following a streamed target, at the cost of about 10–15ms more tracking lag.
-- A stall short of a target that is still moving enters `HOLDING_FORCE` about 150ms later than before; review programs that rely on it to detect a grasp.
-- The bundled follower firmware moves to 1.2.16; [upgrade the firmware](../follower/firmware.md#mcu-ota).
+The full list of changes is in the SDK's [CHANGELOG](https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.0/CHANGELOG.md). These notes start from SDK 0.4.3.
 
 **0.4.3 → 0.4.4** (no API changes)
 
