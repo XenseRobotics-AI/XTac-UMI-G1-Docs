@@ -314,7 +314,7 @@ In an exported LeRobot dataset, each row is the **observation** from frame t-1 p
 
 ## Known limitations {#faq}
 
-- Do not restart XTac UMI XR during collection: a restart resets the world origin, see [Startup and frame alignment](../common/pico4.md#pico-frame).
+- Each time you press start recording, the headset resets the world frame from that frame's gravity direction; face the work area when you start, see [Startup and frame alignment](../common/pico4.md#pico-frame).
 - In Collector 0.4.7, playback and live preview cannot run at the same time. See [Playback](projects-export.md#playback).
 - The backpack only joins 5GHz Wi-Fi; with 2.4GHz only on site, use a cable or the backpack hotspot.
 - Some phones and Windows cannot open the `.local` device name; use the IP address instead.

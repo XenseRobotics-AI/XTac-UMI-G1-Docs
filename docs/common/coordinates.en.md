@@ -4,18 +4,21 @@ Both configurations take their poses from the same Pico4U headset and trackers, 
 
 ## The world frame {#world}
 
-The world frame is established and frozen by XTac UMI XR on the headset at the moment it starts. It is right-handed and gravity-aligned:
+The world frame is established by the headset. It is right-handed and gravity-aligned:
 
 | Axis | Direction |
 |---|---|
-| Origin | Where the headset was at the moment XTac UMI XR first started |
+| Origin | Where the headset was when the frame was established (or reset) |
 | X axis (red) | The device's forward direction, along the normal of the headset's front camera mounting face |
 | Y axis (green) | The device's left |
 | Z axis (blue) | The device's up |
 
-![The world frame frozen at start-up](../assets/pico4/world-frame-origin.webp){ width="420" }
+![The world frame](../assets/pico4/world-frame-origin.webp){ width="420" }
 
-- Once frozen the frame is fixed in space, and turning your head or walking around does not carry it along. Restarting XTac UMI XR establishes a new frame, changing both the origin and the orientation. So face the robot's front when you start it and do not restart it while collecting one dataset; see [Startup and frame alignment](pico4.md#pico-frame).
+When it is established differs by kit; see [Startup and frame alignment](pico4.md#pico-frame):
+
+- **Backpack Kit**: each time you press start recording, the backpack has the headset reset the world frame from that frame's gravity direction. Every recording has its own world frame, so restarting XTac UMI XR during collection does not affect the data; face straight ahead at the work area when you start recording.
+- **Developer Kit**: established and frozen the moment XTac UMI XR starts; turning your head or walking around does not carry it along. A restart establishes a new frame, changing both the origin and the orientation, so face the robot's front when you start it and do not restart it while collecting one dataset.
 - Every pose in a dataset is referenced to it: the Developer Kit writes the end-effector TCP pose `tcp.x/y/z` plus the 6-D rotation `r1..r6` (the first two columns of the rotation matrix, with the convention in [What each frame records](../pc/recording.md#53)); the Backpack Kit records the headset's and the trackers' poses in the MCAP, and its exported data has its own origin, described in the next section.
 
 ## Origin of exported data (Backpack Kit) {#episode-origin}

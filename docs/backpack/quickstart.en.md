@@ -30,8 +30,8 @@ If the hotspot does not show up or the console does not open, see [Troubleshooti
 
 ![XTac UMI XR console: XTac selected, Connected](../assets/pico4/xr-console-xtac-en.webp){ width="560" }
 
-!!! warning "Do not restart the XR app during collection"
-    Restarting resets the world origin, so poses within one dataset stop lining up.
+!!! tip "Face the work area when you start recording"
+    Each time you press start recording, the headset resets the world frame from that frame's gravity direction, so every recording has its own world frame; restarting the XR app during collection does not affect the data.
 
 ## 4. Pick a project and task {#project}
 

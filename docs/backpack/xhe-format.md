@@ -102,7 +102,7 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 
 | 坐标系 | 含义 |
 |---|---|
-| `world` | 每条录制自己的世界系，Z 轴向上、右手系；即追踪系统的会话世界系（XTac UMI XR 启动时冻结，见[坐标系](../common/coordinates.md)）。不同录制的 `world` 不保证相同 |
+| `world` | 每条录制自己的世界系，Z 轴向上、右手系：按下开始录制时，头显以这一帧为准按重力方向重置（见[坐标系](../common/coordinates.md#world)）。不同录制的 `world` 不保证相同 |
 | `head` | 头显位姿的子系 |
 | `{left,right}_tracker` | 夹爪上追踪器的本体系 |
 | `{left,right}_tcp` | 夹爪末端（TCP） |

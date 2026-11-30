@@ -102,7 +102,7 @@ Velocities and accelerations are recorded as read; zeros while a device is still
 
 | Frame | Meaning |
 |---|---|
-| `world` | each recording's own world frame, Z up, right-handed; the tracking system's session world frame (frozen when XTac UMI XR starts, see [Coordinate frames](../common/coordinates.md)). Different recordings' `world` frames are not guaranteed to match |
+| `world` | each recording's own world frame, Z up, right-handed: reset by the headset from the frame at which you press start recording (see [Coordinate frames](../common/coordinates.md#world)). Different recordings' `world` frames are not guaranteed to match |
 | `head` | child frame of the headset pose |
 | `{left,right}_tracker` | body frame of the tracker on the gripper |
 | `{left,right}_tcp` | gripper tool center point (TCP) |

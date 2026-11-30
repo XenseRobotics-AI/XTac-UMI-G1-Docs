@@ -87,7 +87,7 @@ The backpack draws about 20W and runs about 3–3.5 hours on the power bank; see
 
 1. **Start and connect**: the headset and the backpack connect by cable only. Put on the headset and open XTac UMI XR; it connects to the backpack automatically (connection "XTac" by default, address `192.168.100.1`).
 2. **Status icons**: the fold button is at the top right of XR. When tracking accuracy degrades or the link to the backpack drops, both XR and the console's Live monitoring page show an icon; the interface is described in [The app's screen](../common/pico4.md#pico-toolkit-ui).
-3. **Get in position**: stand at the work position facing the working direction before you open XR; where XR first starts becomes the [world-frame origin](../common/pico4.md#pico-frame). **Do not restart XR during collection.**
+3. **Get in position**: stand at the work position. Each time you press start recording, the headset resets the [world frame](../common/pico4.md#pico-frame) from that frame; face the working direction when you start.
 
 !!! danger "Leave the headset cable alone while recording"
     Pulling it or letting it work loose makes the device stop and fail the current recording at once; see [Headset disconnects while recording](monitor-record.md#pico-disconnect).

@@ -314,7 +314,7 @@
 
 ## 已知限制 {#faq}
 
-- 采集全程不要重启 XTac UMI XR：重启会重设世界坐标系原点，见[启动与坐标系对齐](../common/pico4.md#pico-frame)。
+- 每次按下开始录制，头显按这一帧的重力方向重置世界坐标系，开录时面朝作业方向，见[启动与坐标系对齐](../common/pico4.md#pico-frame)。
 - Collector 0.4.7 的回放与实时预览不能同时进行，见[回放](projects-export.md#playback)。
 - 背包只连 5GHz WiFi；现场只有 2.4GHz 时用网线或背包热点。
 - 部分手机与 Windows 打不开设备名（`.local`），改用 IP 地址访问。

@@ -37,7 +37,7 @@ The standalone tracker that ships with the Pico4 Ultra Enterprise mounts on top 
 !!! warning "Sleep first, screen-off second; the order cannot be reversed"
     Screen-off ("Turn Off Screen After") is bounded by system sleep ("System Goes to Sleep After"): while sleep is still at its default, screen-off's "Never" is clamped back to a finite value, so it looks set but is not in effect. Leave Settings and come back to confirm both read "Never".
 
-Otherwise, screen-off or sleep between episodes (also triggered by taking the headset off and setting it down) suspends or kills XTac UMI XR, and restarting it resets the world frame (see [Frame alignment](#pico-frame)).
+Otherwise, screen-off or sleep between episodes (also triggered by taking the headset off and setting it down) suspends or kills XTac UMI XR: on the Backpack Kit the recording in progress is interrupted, and on the Developer Kit a restart resets the world frame (see [Frame alignment](#pico-frame)).
 
 ## Installing XTac UMI XR {#pico-app}
 
@@ -196,8 +196,19 @@ From then on XR reconnects automatically with the last connection each time it o
 
 ## Startup and frame alignment {#pico-frame}
 
-Face the robot's front when you launch XTac UMI XR, then [connect in the app](#pico-toolkit-ui). The world frame's origin and orientation freeze at launch and every pose is referenced to it; the definition and diagram are in [Coordinate frames](coordinates.md).
+Every pose is referenced to the world frame; the definition and diagram are in [Coordinate frames](coordinates.md). The two kits establish it at different times:
 
-!!! danger "Face the same direction as the robot at launch; do not restart XTac UMI XR between episodes"
-    - **Same direction**: this aligns world X with the robot's forward direction; only your heading matters, not where you stand.
-    - **Do not restart**: a restart changes the origin and orientation, leaving poses inside one dataset in different frames, with nothing in the data to show it.
+=== "Backpack Kit"
+
+    Each time you press start recording, the backpack has the headset reset the world frame from that frame's gravity direction; recording is refused if the reset fails. Every recording has its own world frame, so restarting XTac UMI XR during collection does not affect the data.
+
+    - **Face straight ahead at the work area when you start recording**: the headset's heading at that moment is the recording's forward direction.
+    - For the origin of exported data, see [Coordinate frames · Origin of exported data](coordinates.md#episode-origin).
+
+=== "Developer Kit"
+
+    Face the robot's front when you launch XTac UMI XR, then [connect in the app](#pico-toolkit-ui). The world frame's origin and orientation freeze at launch.
+
+    !!! danger "Face the same direction as the robot at launch; do not restart XTac UMI XR between episodes"
+        - **Same direction**: this aligns world X with the robot's forward direction; only your heading matters, not where you stand.
+        - **Do not restart**: a restart changes the origin and orientation, leaving poses inside one dataset in different frames, with nothing in the data to show it.

@@ -7,16 +7,19 @@ Both configurations ([Backpack Kit](../backpack/index.md) / [Developer Kit](../p
 ## Coordinate frames {#frames}
 
 ??? question "How is the world frame defined, and where is its origin?"
-    Right-handed and gravity-aligned, established and frozen by XTac UMI XR on the headset at **the moment it starts**:
+    Right-handed and gravity-aligned, established by the headset:
 
     | Axis | Direction |
     |---|---|
-    | Origin | Where the headset was when XTac UMI XR started |
+    | Origin | Where the headset was when the frame was established (or reset) |
     | X | Forward, along the normal of the headset's front camera mounting face |
     | Y | Left |
     | Z | Up |
 
-    Once frozen, turning your head or walking around does not carry it along; **restarting XR establishes a new frame**, changing both the origin and the orientation. So do not restart XR while collecting one dataset. See [The world frame](../common/coordinates.md#world).
+    - **Backpack Kit**: each time you press start recording, the headset resets it from that frame's gravity direction; every recording has its own world frame, and restarting XR does not affect the data.
+    - **Developer Kit**: established and frozen when XR starts; **restarting XR establishes a new frame**, changing both the origin and the orientation, so do not restart it while collecting one dataset.
+
+    See [The world frame](../common/coordinates.md#world).
 
 ??? question "Why do the pose values of two recordings not line up?"
     The reason differs between the two:
@@ -163,4 +166,4 @@ Both configurations ([Backpack Kit](../backpack/index.md) / [Developer Kit](../p
     To execute recorded actions on real hardware, implement a `send_action()` adapter on **your own robot** (or a follower gripper with your own control mapping), then point `lerobot-replay` at that robot type.
 
 ??? question "The 3D trajectory does not match the video on replay?"
-    First confirm that the video and the data are from the same episode (switch episodes in the viewer), then that the dataset has not been edited (`lerobot-edit-dataset` re-encodes the video). Pose jumps usually mean XR was restarted, or a tracker was lost, during recording; see [Pose anomalies on the monitor page](../backpack/troubleshooting.md#tracker).
+    First confirm that the video and the data are from the same episode (switch episodes in the viewer), then that the dataset has not been edited (`lerobot-edit-dataset` re-encodes the video). Pose jumps usually mean a tracker was lost (on the Developer Kit, also that XR was restarted) during recording; see [Pose anomalies on the monitor page](../backpack/troubleshooting.md#tracker).

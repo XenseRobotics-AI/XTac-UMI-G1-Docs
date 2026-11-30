@@ -54,8 +54,8 @@ Before fitting the follower gripper, stop the robot in a safe pose, and run the 
 
 ## Headset and trackers {#headset}
 
-!!! danger "Never restart XTac UMI XR during a collection run"
-    A restart resets the world frame, so earlier and later episodes of one dataset no longer share a reference frame, and nothing in the data reveals it; see [Startup and frame alignment](../common/pico4.md#pico-frame). Do not restart between episodes either; screen-off or sleep suspends the app the same way.
+!!! danger "Developer Kit: never restart XTac UMI XR during a collection run"
+    On the Developer Kit the world frame is established when XR starts, so a restart resets it: earlier and later episodes of one dataset no longer share a reference frame, and nothing in the data reveals it; screen-off or sleep suspends the app the same way. The Backpack Kit resets the world frame at every recording start, so restarting XR does not affect the data. See [Startup and frame alignment](../common/pico4.md#pico-frame).
 
 !!! warning "Set both the headset's system sleep and its screen timeout to \"Never\""
     System sleep first, screen timeout second; the other way round, the screen timeout's "Never" is clamped back to a finite value. Steps: [Pico4 headset and tracker setup](../common/pico4.md#pico-system).
