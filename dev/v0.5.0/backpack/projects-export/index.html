@@ -2157,6 +2157,12 @@
 </ol>
 <h3 id="download">下载到设备<a class="headerlink" href="#download" title="锚点链接">¶</a></h3>
 <p>完成后通过浏览器下载压缩包。XHE 项目可按任务选择多条录制，下载包含原始 <code>.xhe.mcap</code> 的 ZIP。也可从历史项目中多选 XHE 录制。</p>
+<p>勾选「下载完成后自动删除背包上的数据」可在下载后腾出空间，「删除范围」二选一：</p>
+<ul>
+<li><strong>原始录制和导出包</strong>（默认）：删掉这批录制的原始文件和刚下载的压缩包。</li>
+<li><strong>仅原始录制</strong>：保留压缩包，之后还能再次下载。</li>
+</ul>
+<p>只有压缩包完整下载到本机后才删除；下载中断不删，重复下载也不会再删一次。删除方式与<a href="#archive">归档</a>相同，保留记录，之后这批录制不能再回放或重新导出。</p>
 <h3 id="upload">上传到远端<a class="headerlink" href="#upload" title="锚点链接">¶</a></h3>
 <p>选一个<a href="../system/#upload">上传后端</a>（或就地新建），可勾选「上传完成后自动归档」。</p>
 <ul>
@@ -2212,22 +2218,23 @@
 <td>双爪</td>
 <td><code>bi_taccap_gripper</code></td>
 <td>6</td>
-<td>20</td>
+<td>20（带末端速度 32）</td>
 </tr>
 <tr>
 <td>双爪 + 头显双目</td>
 <td><code>xtac_umi_g1</code></td>
 <td>8</td>
-<td>29</td>
+<td>29（带末端速度 41）</td>
 </tr>
 <tr>
 <td>双爪 + 头显右单目</td>
 <td><code>xtac_umi_g1</code></td>
 <td>7</td>
-<td>29</td>
+<td>29（带末端速度 41）</td>
 </tr>
 </tbody>
 </table>
+<p><strong>末端速度</strong>：录制时头显应用上报了追踪器速度，状态与动作末尾再追加 12 维 <code>left_tcp.vx/vy/vz/wx/wy/wz</code>、<code>right_tcp.vx/vy/vz/wx/wy/wz</code>，即左右 TCP 的线速度（m/s）与角速度（rad/s），所在坐标系与位姿相同；前 20 / 29 维的顺序不变。带不带这 12 维按数据集里第一条录制决定，同一数据集不能混入带与不带速度的录制，混在一起导出会报维度冲突。</p>
 <p>另附 <code>meta/taccap_extrinsics.json</code>（追踪器外参）与 <code>meta/xumi_collection_devices.json</code>（每条数据由哪套设备采集、由哪个版本导出）。</p>
 <ul>
 <li><strong>位姿原点</strong>：状态与动作里的头显、左右 TCP 位姿以每条开录时的头显为原点，见<a href="../../common/coordinates/#episode-origin">坐标系 · 导出数据的原点</a>。</li>

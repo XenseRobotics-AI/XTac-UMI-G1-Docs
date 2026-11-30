@@ -2157,6 +2157,12 @@
 </ol>
 <h3 id="download">Download to device<a class="headerlink" href="#download" title="锚点链接">¶</a></h3>
 <p>Download the archive in the browser when it is ready. For XHE, select recordings by task to download a ZIP containing the original <code>.xhe.mcap</code> files. Multiple XHE recordings can also be selected from earlier projects.</p>
+<p>Tick "Delete data from the backpack after the download completes" to free space after downloading, and pick one "What to delete" option:</p>
+<ul>
+<li><strong>Recordings and export package</strong> (default): delete the original files of these recordings and the package you just downloaded.</li>
+<li><strong>Recordings only</strong>: keep the package so you can download it again.</li>
+</ul>
+<p>Nothing is deleted until the package has fully reached your computer; an interrupted download deletes nothing, and downloading again does not delete a second time. Deletion works like <a href="#archive">archiving</a>: the records stay, but these recordings can no longer be played back or exported again.</p>
 <h3 id="upload">Upload to remote<a class="headerlink" href="#upload" title="锚点链接">¶</a></h3>
 <p>Pick an <a href="../system/#upload">upload backend</a> (or create one on the spot); optionally tick "Automatically archive after upload (delete local source files; keep metadata only)".</p>
 <ul>
@@ -2212,22 +2218,23 @@
 <td>Dual gripper</td>
 <td><code>bi_taccap_gripper</code></td>
 <td>6</td>
-<td>20</td>
+<td>20 (32 with TCP velocity)</td>
 </tr>
 <tr>
 <td>Dual gripper + stereo headset</td>
 <td><code>xtac_umi_g1</code></td>
 <td>8</td>
-<td>29</td>
+<td>29 (41 with TCP velocity)</td>
 </tr>
 <tr>
 <td>Dual gripper + headset right eye</td>
 <td><code>xtac_umi_g1</code></td>
 <td>7</td>
-<td>29</td>
+<td>29 (41 with TCP velocity)</td>
 </tr>
 </tbody>
 </table>
+<p><strong>TCP velocity</strong>: when the headset app reported tracker velocity during recording, 12 more dims are appended to state and action: <code>left_tcp.vx/vy/vz/wx/wy/wz</code> and <code>right_tcp.vx/vy/vz/wx/wy/wz</code>, the linear (m/s) and angular (rad/s) velocity of the left and right TCP, in the same frame as the poses. The first 20 / 29 dims keep their order. Whether a dataset has these 12 dims is decided by its first recording; a dataset cannot mix recordings with and without velocity, and exporting such a mix reports a dimension conflict.</p>
 <p>It also includes <code>meta/taccap_extrinsics.json</code> (tracker extrinsics) and <code>meta/xumi_collection_devices.json</code> (which devices recorded each episode and which version exported it).</p>
 <ul>
 <li><strong>Pose origin</strong>: the headset and left / right TCP poses in state and action are relative to the headset at the start of each episode, see <a href="../../common/coordinates/#episode-origin">Coordinate frames · Origin of exported data</a>.</li>

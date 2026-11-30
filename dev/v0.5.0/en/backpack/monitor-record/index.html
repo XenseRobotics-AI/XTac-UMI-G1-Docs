@@ -2046,7 +2046,7 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/monitor-live-en.webp" data-desc-position="bottom"><img alt="Earlier Live monitoring screen. Collector 0.5.0 distinguishes the left and right grippers" src="../../../assets/backpack/monitor-live-en.webp"></a></p>
 <ul>
 <li><strong>Top bar</strong>: device status (bandwidth, CPU, memory, disk, cameras, live time, recording time, system).</li>
-<li><strong>Middle</strong>: the side columns each hold one gripper's fisheye view plus its left-finger / right-finger visuotactile feeds; the center column holds the headset's stereo pair, the "Arm / headset pose" 3D view (with a trail of about 1.5 seconds behind each end effector) and, below it, the left and right gripper opening-angle cards.</li>
+<li><strong>Middle</strong>: the side columns each hold one gripper's fisheye view plus its left-finger / right-finger visuotactile feeds; the center column holds the headset's stereo pair, the "Arm / headset pose" 3D view (with a trail of about 1.5 seconds behind each end effector; "Reset view" turns the view to face the direction the wearer is facing) and, below it, the left and right gripper opening-angle cards.</li>
 <li><strong>Bottom</strong>: from the left, the "Current task episodes" card, the project / task selectors with the record button, and the "Live monitoring" connection card ("Stop streaming", "Refresh devices").</li>
 </ul>
 <h2 id="checks">Confirm in the console before recording<a class="headerlink" href="#checks" title="锚点链接">¶</a></h2>
@@ -2207,7 +2207,7 @@
 </tbody>
 </table>
 <p>With the head range, the hands sit roughly 10–50 cm in front of the headset, 5–40 cm either side of the body's midline and 30–70 cm below the headset: arms hanging naturally, forearms forward, hands apart.</p>
-<p>The pose view's "Start box" toggle can show this range: green is inside, orange is out of range, gray means that hand has no pose.</p>
+<p>The pose view's "Start box" toggle can show this range: green is inside, orange is out of range, gray means that hand has no pose. The box and its toggle are hidden while recording.</p>
 <p>The two refusal messages:</p>
 <ul>
 <li><strong>Out of range</strong>: "Your hands are outside the starting pose range, so recording was blocked: left hand 5 cm too high, right hand 2 cm too far left. Adjust as indicated, hold still, and retry." Move the stated distance the opposite way. The device also announces "Gripper start position outside the valid range".</li>
