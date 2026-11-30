@@ -2158,23 +2158,19 @@
 </table>
 <p>新建项目与任务的字段见<a href="../monitor-record/#project-task">选项目与任务</a>。</p>
 <h2 id="playback">回放<a class="headerlink" href="#playback" title="锚点链接">¶</a></h2>
-<p>用平板或电脑打开背包控制台，进入「项目」，在对应任务下找到录制条目，点击行尾的「回放」。回放读取设备上的源文件，无需下载。已归档的录制无法在控制台回放，可到之前保存副本的位置查看。</p>
-<p><strong>Collector 0.5.0 的 XHE 项目</strong>：停录后等待条目通过<a href="../monitor-record/#record-stop">封存检查</a>，然后从「项目」页打开回放。回放无需先导出 Training MCAP 或 LeRobot 数据集。</p>
-<p><strong>Collector 0.4.7 的播放操作</strong></p>
-<p>手机版界面没有回放入口，请使用平板或电脑。</p>
+<p>用平板或电脑打开背包控制台，进入「项目」，在对应任务下找到录制条目，点击行尾的「回放」。回放读取设备上的源文件，无需下载，也无需先导出 Training MCAP 或 LeRobot 数据集。XHE 项目停录后，等条目通过<a href="../monitor-record/#record-stop">封存检查</a>再回放。已归档的录制无法在控制台回放，可到之前保存副本的位置查看。手机版界面没有回放入口。</p>
 <ol>
 <li>点击「在线播放」。相机画面、位姿和夹爪开合度同步播放，可拖动进度条定位。</li>
-<li>点击「录制信息」查看录制时长和通道信息。</li>
+<li>点击「录制信息」查看录制时长、帧数、数据量和通道信息。</li>
 <li>点击「返回项目」回到项目页。</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/playback-live.webp" data-desc-position="bottom"><img alt="旧版控制台回放界面，底部显示播放进度条和录制信息入口" src="../../assets/backpack/playback-live.webp"></a></p>
 <div class="admonition warning">
-<p class="admonition-title">Collector 0.4.7 的回放限制</p>
-<p>有设备正在使用实时预览，或有导出正在转码时，回放会被拒绝。请在实时监控页点击「关闭推流」，或等待导出转码结束后重试。</p>
+<p class="admonition-title">回放与预览、导出不能同时进行</p>
+<p>回放、实时预览和导出共用背包的硬件编解码器。有设备正在使用实时预览，或有导出正在运行时，回放会被拒绝，并提示占用方；相机断开后最多 15 秒内仍视为占用。反过来，回放进行中发起导出也会被拒绝。请在实时监控页点击「关闭推流」，或等待导出结束后重试。</p>
 </div>
 <h3 id="quality">质量标记<a class="headerlink" href="#quality" title="锚点链接">¶</a></h3>
-<p>Collector 0.5.0 的 XHE 项目在停录时逐路检查相机。跳帧超限时，控制台会显示异常相机及其帧数。见<a href="../monitor-record/#record-stop">停录后的封存检查</a>。</p>
-<p>以下是 Collector 0.4.7 项目页「质量」列的标记：</p>
+<p>XHE 项目停录时逐路检查相机，跳帧超限时控制台会显示异常相机及其帧数，见<a href="../monitor-record/#record-stop">停录后的封存检查</a>。项目页「质量」列汇总每条录制的情况：</p>
 <table>
 <thead>
 <tr>
@@ -2188,16 +2184,32 @@
 <td>这条是干净的</td>
 </tr>
 <tr>
-<td>滞后 N / 断 N / 坏 N</td>
-<td>丢帧、设备掉线或坏帧次数</td>
-</tr>
-<tr>
 <td>统计中</td>
 <td>还在录制</td>
 </tr>
 <tr>
 <td>未完成统计 / 暂无统计</td>
 <td>录制失败或较早的录制，没有完整统计</td>
+</tr>
+<tr>
+<td>录制失败 / 录制异常 / Pico 录制故障</td>
+<td>录制中途出错，或头显在录制中出了故障</td>
+</tr>
+<tr>
+<td>滞后 N / 断 N / 坏 N</td>
+<td>丢帧、设备掉线或坏帧次数</td>
+</tr>
+<tr>
+<td>帧率偏低 …</td>
+<td>列出帧率偏低的相机</td>
+</tr>
+<tr>
+<td>缺少 N 路相机 / N 路相机无帧 / 缺少 N 路传感器</td>
+<td>本该有的数据路缺失或一帧都没有</td>
+</tr>
+<tr>
+<td>追踪丢失 N 次 / 追踪失效 N ms</td>
+<td>追踪器丢失追踪的次数和累计时长</td>
 </tr>
 </tbody>
 </table>

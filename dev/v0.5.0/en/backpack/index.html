@@ -2006,7 +2006,7 @@
     "wrist": {
       "title": "Wrist camera",
       "sub": "Wrist-view fisheye",
-      "desc": "Choose 640×480 or 1920×1080 wrist capture in the project. 1080p requires firmware 1.3.1 and matching calibration."
+      "desc": "Choose 640×480 or 1920×1080 wrist capture in the project. 1080p requires matching calibration; gripper firmware must be 1.3.1 or later."
     },
     "tracker": {
       "title": "Tracker ×2",
@@ -2233,7 +2233,7 @@
 <h2 id="faq">Known limitations<a class="headerlink" href="#faq" title="锚点链接">¶</a></h2>
 <ul>
 <li>Each time you press start recording, the headset resets the world frame from that frame's gravity direction; face the work area when you start, see <a href="../common/pico4/#pico-frame">Startup and frame alignment</a>.</li>
-<li>In Collector 0.4.7, playback and live preview cannot run at the same time. See <a href="projects-export/#playback">Playback</a>.</li>
+<li>Playback cannot run alongside live preview, and playback and export exclude each other. See <a href="projects-export/#playback">Playback</a>.</li>
 <li>The backpack only joins 5GHz Wi-Fi; with 2.4GHz only on site, use a cable or the backpack hotspot.</li>
 <li>Some phones and Windows cannot open the <code>.local</code> device name; use the IP address instead.</li>
 <li>While a recording is in progress, switching project / task, gripper calibration, firmware upgrades and system updates are all refused; stop recording first.</li>

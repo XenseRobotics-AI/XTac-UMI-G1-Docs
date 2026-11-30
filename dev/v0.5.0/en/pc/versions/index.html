@@ -2119,7 +2119,7 @@
 </tr>
 <tr>
 <td>Gripper firmware</td>
-<td><strong>command set V2.1</strong>, i.e. leader ≥ 1.2.0 / follower ≥ 1.1.0; with a follower gripper (<code>--robot.role=follower</code>) the follower needs ≥ 1.2.5 (below 1.2.11 it warns to upgrade)</td>
+<td>Leader and follower <strong>≥ 1.3.1</strong> (bundled with SDK 0.5.0)</td>
 <td>Run <a href="../calibration/#41"><code>calibrate.py</code></a> or <a href="#check-versions">read it directly</a></td>
 </tr>
 <tr>
@@ -2215,7 +2215,7 @@
 </tr>
 <tr>
 <td>Gripper firmware</td>
-<td>Command set V2.1 (wire framing V1.8), leader ≥ 1.2.0 / follower ≥ 1.1.0</td>
+<td>Leader and follower ≥ 1.3.1</td>
 <td>Leader and follower 1.3.1, command set V2.11, bundled with SDK 0.5.0, with <code>firmware/manifest.json</code> as the authority</td>
 </tr>
 <tr>
@@ -2372,7 +2372,7 @@
 <ul>
 <li><a href="../calibration/#41"><code>calibrate.py</code></a> reports <code>needs command set &gt;= V2.1</code> and exits;</li>
 <li>the leader will not connect and the error says to do an OTA first;</li>
-<li>the firmware is below the leader 1.3.1 / follower 1.3.1 bundled with SDK 0.5.0 (see the <a href="../../follower/firmware/#check-version">follower firmware version table</a>): V2.1 is only the floor, and older firmware has known defects.</li>
+<li>the firmware is below 1.3.1 (see the <a href="../../follower/firmware/#check-version">follower firmware version table</a>): leader and follower must be 1.3.1 or later, and older firmware has known defects.</li>
 </ul>
 <p>Unless the board is replaced or the firmware erased, once is enough.</p>
 <h3 id="how-to-flash">How to flash<a class="headerlink" href="#how-to-flash" title="锚点链接">¶</a></h3>

@@ -2158,23 +2158,19 @@
 </table>
 <p>The fields for new projects and tasks are in <a href="../monitor-record/#project-task">Picking a project and task</a>.</p>
 <h2 id="playback">Playback<a class="headerlink" href="#playback" title="锚点链接">¶</a></h2>
-<p>Open the backpack console on a tablet or computer. Go to Project, find the recording under its task, and click Playback at the end of the row. The console plays the source file from the backpack without a download. Archived recordings cannot be played in the console. To review one, use a copy you saved elsewhere.</p>
-<p><strong>XHE projects in Collector 0.5.0</strong>. After stopping the recording, wait for it to pass the <a href="../monitor-record/#record-stop">finalization checks</a>. Then open playback from the Project page. Playback requires no Training MCAP or LeRobot export.</p>
-<p><strong>Playback controls in Collector 0.4.7</strong></p>
-<p>Use a tablet or computer. The phone layout has no playback entry.</p>
+<p>Open the backpack console on a tablet or computer. Go to Project, find the recording under its task, and click Playback at the end of the row. The console plays the source file from the backpack without a download, and needs no Training MCAP or LeRobot export first. For XHE projects, wait until the recording passes the <a href="../monitor-record/#record-stop">finalization checks</a> after stopping. Archived recordings cannot be played in the console; to review one, use a copy you saved elsewhere. The phone layout has no playback entry.</p>
 <ol>
 <li>Click "Stream playback". The camera views, poses, and gripper opening play in sync. Drag the progress bar to seek.</li>
-<li>Click "Recording information" to view the duration and channel details.</li>
+<li>Click "Recording information" to view the duration, frame count, data size and channel details.</li>
 <li>Click "Back to projects" to return to the Project page.</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/playback-live-en.webp" data-desc-position="bottom"><img alt="Earlier console playback screen with the progress bar and recording information control at the bottom" src="../../../assets/backpack/playback-live-en.webp"></a></p>
 <div class="admonition warning">
-<p class="admonition-title">Playback restrictions in Collector 0.4.7</p>
-<p>Playback is blocked while a device is using live preview or an export is transcoding. Click "Stop streaming" on the Live monitoring page or wait for transcoding to finish, then try again.</p>
+<p class="admonition-title">Playback cannot run alongside preview or export</p>
+<p>Playback, live preview and export share the backpack's hardware codec. Playback is refused, naming what holds it, while a device is using live preview or an export is running; a camera still counts as busy for up to 15 seconds after it disconnects. Likewise, starting an export during playback is refused. Click "Stop streaming" on the Live monitoring page or wait for the export to finish, then try again.</p>
 </div>
 <h3 id="quality">Quality flags<a class="headerlink" href="#quality" title="锚点链接">¶</a></h3>
-<p>In Collector 0.5.0, XHE projects check each camera after recording. If a camera exceeds the skipped-frame limit, the console identifies it and reports its frame counts. See <a href="../monitor-record/#record-stop">finalization checks after recording</a>.</p>
-<p>The Project page in Collector 0.4.7 shows these flags in the Quality column:</p>
+<p>XHE projects check each camera when recording stops; if a camera exceeds the skipped-frame limit, the console names it and reports its frame counts, see <a href="../monitor-record/#record-stop">finalization checks after recording</a>. The Quality column on the Project page sums up each recording:</p>
 <table>
 <thead>
 <tr>
@@ -2188,16 +2184,32 @@
 <td>The episode is clean</td>
 </tr>
 <tr>
-<td>Lag N / Drop N / Bad N</td>
-<td>Dropped frames, device dropouts or bad frames</td>
-</tr>
-<tr>
 <td>Collecting statistics</td>
 <td>Still recording</td>
 </tr>
 <tr>
 <td>Incomplete statistics / No statistics</td>
 <td>A failed or older recording without complete statistics</td>
+</tr>
+<tr>
+<td>Recording failed / Recording error / Pico recording incident</td>
+<td>The recording failed partway, or the headset had a fault during recording</td>
+</tr>
+<tr>
+<td>Lagged N / Disconnected N / Bad N</td>
+<td>Dropped frames, device dropouts or bad frames</td>
+</tr>
+<tr>
+<td>Low frame rate …</td>
+<td>Lists cameras that ran at a low frame rate</td>
+</tr>
+<tr>
+<td>Missing camera channels: N / Camera channels without frames: N / Missing sensor channels: N</td>
+<td>Expected streams are missing or have no frames</td>
+</tr>
+<tr>
+<td>Tracking lost: N events / Tracking unavailable: N ms</td>
+<td>How often and for how long the trackers lost tracking</td>
 </tr>
 </tbody>
 </table>

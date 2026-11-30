@@ -2120,17 +2120,17 @@
 </tr>
 <tr>
 <td>Leader gripper firmware</td>
-<td>Minimum 1.2.7, latest 1.3.1</td>
+<td><strong>1.3.1</strong> or later</td>
 <td>Console System → <a href="../system/#device-info">Device information</a>. See <a href="#gripper-firmware">Gripper firmware</a></td>
 </tr>
 <tr>
 <td>Follower gripper firmware</td>
-<td>Minimum 1.2.17, latest 1.3.1</td>
+<td><strong>1.3.1</strong> or later</td>
 <td>See <a href="../../follower/firmware/#check-version">Follower firmware</a></td>
 </tr>
 </tbody>
 </table>
-<p>Recording is blocked when a gripper is below the minimum for its role. 1920×1080 wrist capture requires gripper firmware <strong>1.3.1</strong> and fisheye calibration at that resolution. Collector and backpack system versions are managed separately. For the Developer Kit, see <a href="../../pc/versions/#required">its own requirements</a>.</p>
+<p>Leader and follower grippers need firmware <strong>1.3.1 or later</strong>; below 1.3.1, upgrade first as in <a href="#gripper-firmware">Gripper firmware</a>. 1920×1080 wrist capture also needs fisheye calibration at that resolution. Collector and backpack system versions are managed separately. For the Developer Kit, see <a href="../../pc/versions/#required">its own requirements</a>.</p>
 <h2 id="upgrade">Upgrades<a class="headerlink" href="#upgrade" title="锚点链接">¶</a></h2>
 <p>These three file types are not interchangeable:</p>
 <table>
@@ -2219,12 +2219,12 @@
 </ol>
 <p>Before upgrading, upload or export all recordings off the device and verify that the copies are readable. See <a href="#bundle">Importing an upgrade bundle</a>.</p>
 </div>
-<p><strong>Firmware requirements for recording</strong>. Leader grippers require firmware <strong>1.2.7 or later</strong>, and follower grippers require <strong>1.2.17 or later</strong>. A gripper below the minimum for its role prevents recording from starting. See the <a href="#baseline">version baseline</a>.</p>
+<p><strong>Firmware requirements</strong>. Leader and follower grippers require firmware <strong>1.3.1 or later</strong>; flash it before upgrading Collector. See the <a href="#baseline">version baseline</a>.</p>
 <ul>
 <li><strong>Recording and playback</strong>. New projects default to XHE, dual grippers with stereo headset fisheye, and High export quality. XHE writes H.264 video into <code>.xhe.mcap</code> during recording. Once finalized, recordings can be played on the Project page. You can also download or upload the original XHE files in batches by task. Existing projects keep their settings. See <a href="../projects-export/#playback">playback and export</a>.</li>
-<li><strong>Training data delivery</strong>. Choose V1 when creating a project that needs LeRobot or Training MCAP. V1 exports offer H.265 and MJPEG. Streaming encoding is off by default and can be enabled in advanced settings. LeRobot batch exports run more efficiently and use fewer resources, and export compatibility with NFSv4.1 has improved. Training MCAP retains original image frame numbers and improves data organization and storage. See <a href="../projects-export/#formats">export formats</a>.</li>
+<li><strong>Training data delivery</strong>. Choose V1 when creating a project that needs LeRobot or Training MCAP. V1 exports offer H.265 and MJPEG. Streaming encoding is off by default and can be enabled in advanced settings. LeRobot batch exports run more efficiently and use fewer resources, and export compatibility with NFSv4.1 has improved. Training MCAP records the original frame number behind each frame and improves data organization and storage. See <a href="../projects-export/#formats">export formats</a>.</li>
 <li><strong>Automatic upload and networking</strong>. Once automatic upload is configured and Ethernet is connected, the device uploads while idle and retries failures. S3 uploads can resume after an interruption, and multiple recordings can be exported and uploaded concurrently. Wi-Fi reconnects automatically. The hotspot starts enabled during initial setup, with improved channel management. See <a href="../system/#upload">upload configuration</a>.</li>
-<li><strong>Camera options</strong>. New projects can use 640×480 or 1920×1080 wrist video. Capture at 1080p requires gripper firmware 1.3.1 and matching fisheye calibration. The device checks camera settings and restores presets when a wrist camera connects. The capture mode sets the headset resolution for new projects. These headset features require a compatible newer app. See <a href="../monitor-record/#project-task">project capture settings</a>.</li>
+<li><strong>Camera options</strong>. New projects can use 640×480 or 1920×1080 wrist video. Capture at 1080p requires matching fisheye calibration. The device checks camera settings and restores presets when a wrist camera connects. The capture mode sets the headset resolution for new projects. These headset features require a compatible newer app. See <a href="../monitor-record/#project-task">project capture settings</a>.</li>
 <li><strong>Capture checks</strong>. Live monitoring distinguishes the left and right grippers. For projects that record headset video, the device blocks recording when the headset capture rate is below <strong>28 fps</strong>. After recording, XHE passes the skipped-frame check only if each camera skipped <strong>2% or less</strong> of the frames it captured. If any camera exceeds the limit, the device reports the camera and its frame counts. The device blocks new recordings when the recording disk reaches 70% usage to reserve space for export. See <a href="../monitor-record/#record-gates">recording prerequisites</a> and <a href="../monitor-record/#record-stop">finalization checks</a>.</li>
 <li><strong>Recorded data</strong>. A compatible newer headset app enables recording the headset PUI version. This release improves left end-effector pose conversion and tactile image color correction.</li>
 </ul>

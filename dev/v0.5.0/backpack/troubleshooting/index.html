@@ -2110,8 +2110,8 @@
 </details>
 <details class="failure">
 <summary>开录被拒：「…夹爪固件版本 … 过旧，本版本采集端要求 1.2.7 及以上」</summary>
-<p><strong>原因</strong>：Collector 0.5.0 要求主夹爪固件至少 1.2.7、从夹爪至少 1.2.17。1080p 腕部项目要求 1.3.1 和对应鱼眼标定。</p>
-<p><strong>解决</strong>：按<a href="../versions/#gripper-firmware">夹爪固件</a>升级。主夹爪重新拔插 USB，从夹爪重新拔插 24V 电源（无需拔插 USB）。在设备信息中复查版本后再开录。</p>
+<p><strong>原因</strong>：夹爪固件过旧。配套要求主、从夹爪固件为 1.3.1 或更高版本，见<a href="../versions/#baseline">版本基线</a>。</p>
+<p><strong>解决</strong>：按<a href="../versions/#gripper-firmware">夹爪固件</a>升级到 1.3.1。主夹爪重新拔插 USB，从夹爪重新拔插 24V 电源（无需拔插 USB）。在设备信息中复查版本后再开录。</p>
 </details>
 <details class="failure">
 <summary>开录被拒：「任务「…」已达到累计采集目标（N/M）」</summary>
@@ -2230,9 +2230,9 @@
 </details>
 <h2 id="export">回放、导出与数据<a class="headerlink" href="#export" title="锚点链接">¶</a></h2>
 <details class="failure">
-<summary>Collector 0.4.7 点击「回放」被拒绝，提示被相机预览占用</summary>
-<p><strong>原因</strong>：回放与实时预览共用背包的硬件编码器。其他标签页或设备开着实时监控时回放被拒绝，相机断开后最多 15 秒内仍视为占用。</p>
-<p><strong>解决</strong>：关闭其他标签页与设备上的监控页，等待几秒后再点击回放。</p>
+<summary>点击「回放」被拒绝，提示资源被相机预览或导出占用</summary>
+<p><strong>原因</strong>：回放、实时预览和导出共用背包的硬件编解码器。其他标签页或设备开着实时监控，或有导出正在运行时，回放被拒绝；相机断开后最多 15 秒内仍视为占用。反过来，回放进行中发起导出也会被拒绝。</p>
+<p><strong>解决</strong>：在实时监控页点击「关闭推流」，并关闭其他标签页与设备上的监控页；有导出在跑时等它结束。等待几秒后再点击回放。</p>
 </details>
 <details class="failure">
 <summary>归档后的录制无法回放或再次导出</summary>
