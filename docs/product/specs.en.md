@@ -13,7 +13,7 @@ Wiring is in [Gripper connection and serial numbers](../common/gripper.md); choo
 | Opening travel | 0–150mm (each unit's calibrated value applies) |
 | Visuotactile sensors | 2 (one per finger), see [Visuotactile sensor](#sensor) |
 | Wrist fisheye camera | 190° field of view, 640×480 and 1920×1080, both at 30 fps |
-| IMU | 9-axis. Firmware 1.3.1 supports reporting at up to 1125 Hz. See the [SDK](../sdk/index.md#migrate) |
+| IMU | 9-axis: accelerometer and gyroscope (6 axes) up to 1125Hz, magnetometer 100Hz (firmware 1.3.1). See the [SDK](../sdk/index.md#migrate) |
 | Opening encoder | 100Hz |
 | Connector and power | USB Type-C (locking), DC 5V / 500mA bus power, no internal battery |
 | Operating temperature | 0–50°C |
