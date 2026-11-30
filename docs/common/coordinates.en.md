@@ -19,7 +19,7 @@ When it is established differs by kit; see [Startup and frame alignment](pico4.m
 
 - **Backpack Kit**: each time you press start recording, the backpack has the headset reset the world frame from that frame's gravity direction. Every recording has its own world frame, so restarting XTac UMI XR during collection does not affect the data; face straight ahead at the work area when you start recording.
 - **Developer Kit**: established and frozen the moment XTac UMI XR starts; turning your head or walking around does not carry it along. A restart establishes a new frame, changing both the origin and the orientation, so face the robot's front when you start it and do not restart it while collecting one dataset.
-- Every pose in a dataset is referenced to it: the Developer Kit writes the end-effector TCP pose `tcp.x/y/z` plus the 6-D rotation `r1..r6` (the first two columns of the rotation matrix, with the convention in [What each frame records](../pc/recording.md#53)); the Backpack Kit records the headset's and the trackers' poses in the MCAP, and its exported data has its own origin, described in the next section.
+- Every pose in a dataset is referenced to it: the Developer Kit writes the end-effector TCP pose `tcp.x/y/z` plus the 6-D rotation `r1..r6` (the first two columns of the rotation matrix, with the convention in [What each frame records](../pc/recording.md#53)); Backpack Kit XHE files record the headset and tracker body poses in this world frame (`world`), with the tracker-to-TCP extrinsics in `/tf_static`, see [XHE data format · Frames](../backpack/xhe-format.md#frames); the origin of V1 exported data is described in the next section.
 
 ## Origin of exported data (Backpack Kit) {#episode-origin}
 
@@ -35,7 +35,7 @@ From XTac UMI Collector 0.4.6, the poses in state and action in the Backpack Kit
 - **Why**: when the headset resets its world frame before every recording, Pico only zeroes the heading and height; the horizontal position can still be off by a few centimetres to tens of centimetres. This gives every episode in a dataset the same starting point, independent of that residual and of restarts of XTac UMI XR.
 - **The transform**: translate to the frame-0 headset position, then rotate about the vertical axis to the headset's horizontal heading at that moment. Only translation and yaw are removed; the headset's pitch and roll are kept. It is a rigid transform, so the distance and relative orientation between the hands are unchanged.
 - **Face straight towards the work area when you start**: the headset's horizontal heading at that moment is the episode's X axis. The [starting-pose check](../backpack/monitor-record.md#initial-pose) uses the same frame.
-- **Scope**: only exported state and action. Raw recordings on the backpack, playback and the live view still use the world frame from recording time; `meta/xumi_collection_devices.json` stores each episode's anchor (its position, yaw and time in the recording frame), so you can convert back.
+- **Scope**: only state and action exported from V1 projects. XHE files, raw recordings on the backpack, playback and the live view still use the world frame from recording time; `meta/xumi_collection_devices.json` stores each episode's anchor (its position, yaw and time in the recording frame), so you can convert back.
 - **Not applied**: "Dual gripper" mode records no headset pose, so exports skip this transform; the Developer Kit is unaffected and still uses the world frame above.
 
 ## The pose view during collection {#world-view}
