@@ -14,7 +14,8 @@ From Collector 0.5.0, new projects record in XHE by default: each recording is w
 | Message encoding | protobuf throughout; the message definitions are stored in the file (MCAP schema records), so no separate `.proto` files are needed to read it |
 | Message types | [Foxglove standard types](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction) where one exists, `xhe.*` custom types otherwise |
 | Compression | the file is not compressed; the video is already H.264 |
-| Layer | every channel's metadata carries `layer`; in an XHE recording all channels are `raw` |
+| Layer | every channel's metadata carries `layer`; in an XHE recording all channels are `raw` (the raw layer: the data as the devices gave it, not processed or derived) |
+| Attachments | the vendor calibration files, unchanged, under `calibration/…`; the structured intrinsics are the `…/calibration` topic of each camera |
 
 ## Capture modes and topics {#topics}
 
@@ -36,8 +37,12 @@ In the tables below, `{left,right}` means one topic per side; `{side}` likewise.
 | `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | 30 fps | headset stereo fisheye, 1280×960 per eye (stereo mode only) |
 | `/camera/head/video` | `foxglove.CompressedVideo` | 30 fps | headset right camera, 1920×1440 (right mono mode only) |
 | `/tactile/{left,right}/{finger_left,finger_right}/video` | `foxglove.CompressedVideo` | 60 fps | visuotactile image, geometrically rectified and color-corrected, 700×400 by default |
-| `…/calibration` for every camera and visuotactile stream | `foxglove.CameraCalibration` | 1 per recording | intrinsics, `kannala_brandt` model (OpenCV fisheye: fx, fy, cx, cy, k1–k4), for that stream's capture resolution |
-| `…/timing` for every camera and visuotactile stream | `xhe.CameraTiming` | one per video frame | per-frame source frame index, capture time, host receive time and device timestamp |
+| `…/calibration` for every camera | `foxglove.CameraCalibration` | 1 per recording | intrinsics, `kannala_brandt` model (OpenCV fisheye: fx, fy, cx, cy, k1–k4), for that camera's capture resolution; see the notes below |
+| `…/timing` for every camera and visuotactile stream | `xhe.CameraTiming` | one per video frame | per-frame source frame index; wrist cameras and visuotactile sensors also carry the capture time, host receive time and device timestamp (UVC PTS), headset cameras the frame index only |
+
+- **Wrist intrinsics**: the calibration stored in the gripper for the capture resolution (640×480 and 1920×1080 are stored separately). When the gripper has none for that resolution, that side has no `…/calibration`, and `xhe.devices` notes it.
+- **Headset intrinsics**: the headset reports PICO's equiDis62 model; Collector refits it to `kannala_brandt`. The reported model and coefficients and the fit error stay in the channel metadata.
+- Visuotactile images are already rectified and have no `…/calibration`.
 
 **Poses**
 
@@ -90,7 +95,7 @@ MCAP metadata records hold strings only; structured values are stored as JSON st
 | World frame `world` | Z up, right-handed: the world frame frozen when XTac UMI XR starts, see [Coordinate frames](../common/coordinates.md). Unlike V1 exports, XHE does not move the origin to the headset at the start of each recording |
 | Transforms | `T_parent_child` is the child frame's pose in the parent frame, p_parent = T · p_child |
 | Camera optical frames | `<camera>_optical`: X right, Y down, Z forward, such as `left_wrist_optical`, `head_left_optical` |
-| Video | H.264, one frame per message; the first frame is an IDR with parameter sets, no B-frames, GOP at most 2 seconds, decodable from the start of the file |
+| Video | H.264, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, decodable from the start of the file. One keyframe every 2 seconds: every 60 frames for 30 fps cameras, every 120 frames for 60 fps visuotactile |
 | Missing values | fields the device did not report are left unset, and a missing sample has no message; no 0, -1 or NaN placeholders |
 
 Fixed extrinsics in `/tf_static`:

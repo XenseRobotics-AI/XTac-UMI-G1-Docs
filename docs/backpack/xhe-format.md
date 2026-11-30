@@ -14,7 +14,8 @@ Collector 0.5.0 起，新建项目默认用 XHE 录制：每条录制直接写�
 | 消息编码 | 全部 protobuf，消息定义随文件一起存（MCAP schema 记录），读取时不需要另外的 `.proto` |
 | 消息类型 | 有 [Foxglove 标准类型](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction)的用标准类型，其余是 `xhe.*` 自定义类型 |
 | 压缩 | 文件整体不压缩，视频本身已是 H.264 |
-| 层 | 每个通道的元数据都有 `layer`，XHE 录制里全部是 `raw`（原始层） |
+| 层 | 每个通道的元数据都有 `layer`，XHE 录制里全部是 `raw`（原始层：如实记录设备给出的数据，不加工、不推算） |
+| 附件 | 原厂标定文件原样附在 `calibration/…` 下；结构化的内参以各相机的 `…/calibration` 话题为准 |
 
 ## 采集模式与话题 {#topics}
 
@@ -36,8 +37,12 @@ Collector 0.5.0 起，新建项目默认用 XHE 录制：每条录制直接写�
 | `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | 30 fps | 头显双目鱼眼，每眼 1280×960（仅双目模式） |
 | `/camera/head/video` | `foxglove.CompressedVideo` | 30 fps | 头显右目，1920×1440（仅右单目模式） |
 | `/tactile/{left,right}/{finger_left,finger_right}/video` | `foxglove.CompressedVideo` | 60 fps | 视触觉图像，已几何矫正与校色，默认 700×400 |
-| 每路相机、视触觉的 `…/calibration` | `foxglove.CameraCalibration` | 每条录制 1 条 | 内参，`kannala_brandt` 模型（即 OpenCV fisheye：fx、fy、cx、cy、k1–k4），与该路采集分辨率对应 |
-| 每路相机、视触觉的 `…/timing` | `xhe.CameraTiming` | 与该路视频一一对应 | 逐帧原始帧号、采集时刻、主机接收时刻、设备时间戳 |
+| 每路相机的 `…/calibration` | `foxglove.CameraCalibration` | 每条录制 1 条 | 内参，`kannala_brandt` 模型（即 OpenCV fisheye：fx、fy、cx、cy、k1–k4），与该路采集分辨率对应，见下方说明 |
+| 每路相机、视触觉的 `…/timing` | `xhe.CameraTiming` | 与该路视频一一对应 | 逐帧原始帧号；腕部相机与视触觉另有采集时刻、主机接收时刻和设备时间戳（UVC PTS），头显相机只有帧号 |
+
+- **腕部内参**：取自夹爪内存的、与采集分辨率对应的标定（640×480 与 1920×1080 分开存）。夹爪没有该分辨率的标定时，这一侧不写 `…/calibration`，并在 `xhe.devices` 里注明。
+- **头显内参**：头显上报的是 PICO 的 equiDis62 模型，Collector 拟合成 `kannala_brandt` 写入；上报的原始模型与系数、拟合误差保留在该通道的元数据里。
+- 视触觉图像已经矫正，没有 `…/calibration`。
 
 **位姿**
 
@@ -90,7 +95,7 @@ MCAP 的 Metadata 记录只能存字符串，结构化的值存成 JSON 字符�
 | 世界系 `world` | Z 轴向上、右手系，即 XTac UMI XR 启动时冻结的世界系，见[坐标系](../common/coordinates.md)。与 V1 导出不同，XHE 不把原点移到每条录制开始时的头显 |
 | 变换 | `T_parent_child` 表示子系在父系中的位姿，p_parent = T · p_child |
 | 相机光学系 | `<相机>_optical`：X 右、Y 下、Z 前，如 `left_wrist_optical`、`head_left_optical` |
-| 视频 | H.264，每条消息一帧；首帧是带参数集的 IDR，无 B 帧，GOP 不超过 2 秒，从文件开头即可解码 |
+| 视频 | H.264，每条消息一帧，无 B 帧；每路首帧是带参数集的关键帧（IDR），从文件开头即可解码。关键帧每 2 秒一个：30 fps 的相机每 60 帧，60 fps 的视触觉每 120 帧 |
 | 缺失值 | 设备没报的字段不设，整条样本缺失就没有那条消息；不用 0、-1、NaN 占位 |
 
 `/tf_static` 里的固定外参：
