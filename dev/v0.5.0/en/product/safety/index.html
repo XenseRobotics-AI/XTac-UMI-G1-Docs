@@ -2090,8 +2090,8 @@
 </ul>
 <h2 id="headset">Headset and trackers<a class="headerlink" href="#headset" title="锚点链接">¶</a></h2>
 <div class="admonition danger">
-<p class="admonition-title">Never restart XTac UMI XR during a collection run</p>
-<p>A restart resets the world frame, so earlier and later episodes of one dataset no longer share a reference frame, and nothing in the data reveals it; see <a href="../../common/pico4/#pico-frame">Startup and frame alignment</a>. Do not restart between episodes either; screen-off or sleep suspends the app the same way.</p>
+<p class="admonition-title">Developer Kit: never restart XTac UMI XR during a collection run</p>
+<p>On the Developer Kit the world frame is established when XR starts, so a restart resets it: earlier and later episodes of one dataset no longer share a reference frame, and nothing in the data reveals it; screen-off or sleep suspends the app the same way. The Backpack Kit resets the world frame at every recording start, so restarting XR does not affect the data. See <a href="../../common/pico4/#pico-frame">Startup and frame alignment</a>.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Set both the headset's system sleep and its screen timeout to \"Never\"</p>

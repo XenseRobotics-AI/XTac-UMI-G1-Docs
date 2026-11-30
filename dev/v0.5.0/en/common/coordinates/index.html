@@ -1961,7 +1961,7 @@
 <h1 id="coordinate-frames">Coordinate frames<a class="headerlink" href="#coordinate-frames" title="锚点链接">¶</a></h1>
 <p>Both configurations take their poses from the same Pico4U headset and trackers, so the frame definition is identical; only the interface for looking at poses is split into "Backpack Kit" / "Developer Kit" tabs.</p>
 <h2 id="world">The world frame<a class="headerlink" href="#world" title="锚点链接">¶</a></h2>
-<p>The world frame is established and frozen by XTac UMI XR on the headset at the moment it starts. It is right-handed and gravity-aligned:</p>
+<p>The world frame is established by the headset. It is right-handed and gravity-aligned:</p>
 <table>
 <thead>
 <tr>
@@ -1972,7 +1972,7 @@
 <tbody>
 <tr>
 <td>Origin</td>
-<td>Where the headset was at the moment XTac UMI XR first started</td>
+<td>Where the headset was when the frame was established (or reset)</td>
 </tr>
 <tr>
 <td>X axis (red)</td>
@@ -1988,9 +1988,11 @@
 </tr>
 </tbody>
 </table>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/world-frame-origin.webp" data-desc-position="bottom"><img alt="The world frame frozen at start-up" src="../../../assets/pico4/world-frame-origin.webp" width="420"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/world-frame-origin.webp" data-desc-position="bottom"><img alt="The world frame" src="../../../assets/pico4/world-frame-origin.webp" width="420"></a></p>
+<p>When it is established differs by kit; see <a href="../pico4/#pico-frame">Startup and frame alignment</a>:</p>
 <ul>
-<li>Once frozen the frame is fixed in space, and turning your head or walking around does not carry it along. Restarting XTac UMI XR establishes a new frame, changing both the origin and the orientation. So face the robot's front when you start it and do not restart it while collecting one dataset; see <a href="../pico4/#pico-frame">Startup and frame alignment</a>.</li>
+<li><strong>Backpack Kit</strong>: each time you press start recording, the backpack has the headset reset the world frame from that frame's gravity direction. Every recording has its own world frame, so restarting XTac UMI XR during collection does not affect the data; face straight ahead at the work area when you start recording.</li>
+<li><strong>Developer Kit</strong>: established and frozen the moment XTac UMI XR starts; turning your head or walking around does not carry it along. A restart establishes a new frame, changing both the origin and the orientation, so face the robot's front when you start it and do not restart it while collecting one dataset.</li>
 <li>Every pose in a dataset is referenced to it: the Developer Kit writes the end-effector TCP pose <code>tcp.x/y/z</code> plus the 6-D rotation <code>r1..r6</code> (the first two columns of the rotation matrix, with the convention in <a href="../../pc/recording/#53">What each frame records</a>); the Backpack Kit records the headset's and the trackers' poses in the MCAP, and its exported data has its own origin, described in the next section.</li>
 </ul>
 <h2 id="episode-origin">Origin of exported data (Backpack Kit)<a class="headerlink" href="#episode-origin" title="锚点链接">¶</a></h2>

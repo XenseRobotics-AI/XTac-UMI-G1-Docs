@@ -1961,7 +1961,7 @@
 <h1 id="坐标系">坐标系<a class="headerlink" href="#坐标系" title="锚点链接">¶</a></h1>
 <p>两种形态的位姿都来自同一套 Pico4 头显与追踪器，坐标系定义相同；只有查看位姿的界面分「背包版 / PC 版」标签页写。</p>
 <h2 id="world">世界坐标系<a class="headerlink" href="#world" title="锚点链接">¶</a></h2>
-<p>世界坐标系由头显上的 XTac UMI XR 在启动瞬间建立并冻结，是右手系，重力对齐：</p>
+<p>世界坐标系由头显建立，是右手系，重力对齐：</p>
 <table>
 <thead>
 <tr>
@@ -1972,7 +1972,7 @@
 <tbody>
 <tr>
 <td>原点</td>
-<td>首次启动 XTac UMI XR 那一刻头显所在的位置</td>
+<td>建立（或重置）那一刻头显所在的位置</td>
 </tr>
 <tr>
 <td>X 轴（红）</td>
@@ -1988,9 +1988,11 @@
 </tr>
 </tbody>
 </table>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/pico4/world-frame-origin.webp" data-desc-position="bottom"><img alt="启动瞬间冻结的世界坐标系" src="../../assets/pico4/world-frame-origin.webp" width="420"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/pico4/world-frame-origin.webp" data-desc-position="bottom"><img alt="世界坐标系" src="../../assets/pico4/world-frame-origin.webp" width="420"></a></p>
+<p>建立的时机两种形态不同，见<a href="../pico4/#pico-frame">启动与坐标系对齐</a>：</p>
 <ul>
-<li>冻结后坐标系固定在空间中，转头、走动都不会带动它；重启 XTac UMI XR 会重新建系，原点和方向都会变。所以要朝机器人正前方启动、同一数据集采集期间不重启，见<a href="../pico4/#pico-frame">启动与坐标系对齐</a>。</li>
+<li><strong>背包版</strong>：每次按下开始录制，背包让头显以这一帧为准，按重力方向重置世界坐标系。每条录制各有自己的世界系，采集期间重启 XTac UMI XR 不影响数据；开录时面朝作业区正前方。</li>
+<li><strong>PC 版</strong>：XTac UMI XR 启动瞬间建立并冻结，之后转头、走动都不会带动它；重启会重新建系，原点和方向都会变。所以要朝机器人正前方启动，同一数据集采集期间不重启。</li>
 <li>数据集里所有位姿都以它为参考：PC 版落盘末端 TCP 位姿 <code>tcp.x/y/z</code> 加 6D 旋转 <code>r1..r6</code>（旋转矩阵前两列，约定见<a href="../../pc/recording/#53">每帧记录内容</a>）；背包版 MCAP 记录头显与追踪器的位姿，导出数据的原点见下一节。</li>
 </ul>
 <h2 id="episode-origin">导出数据的原点（背包版）<a class="headerlink" href="#episode-origin" title="锚点链接">¶</a></h2>

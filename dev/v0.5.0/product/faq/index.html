@@ -1975,7 +1975,7 @@
 <h2 id="frames">坐标系<a class="headerlink" href="#frames" title="锚点链接">¶</a></h2>
 <details class="question">
 <summary>世界坐标系怎么定义的？原点在哪？</summary>
-<p>右手系、重力对齐，由头显上的 XTac UMI XR 在<strong>启动那一刻</strong>建立并冻结：</p>
+<p>右手系、重力对齐，由头显建立：</p>
 <table>
 <thead>
 <tr>
@@ -1986,7 +1986,7 @@
 <tbody>
 <tr>
 <td>原点</td>
-<td>启动 XTac UMI XR 时头显所在的位置</td>
+<td>建立（或重置）那一刻头显所在的位置</td>
 </tr>
 <tr>
 <td>X</td>
@@ -2002,7 +2002,11 @@
 </tr>
 </tbody>
 </table>
-<p>冻结后转头、走动都不会带走它；<strong>重启 XR 会重新建系</strong>，原点和方向都变。所以同一数据集采集期间不要重启 XR。详见<a href="../../common/coordinates/#world">世界坐标系</a>。</p>
+<ul>
+<li><strong>背包版</strong>：每次按下开始录制，头显以这一帧为准按重力方向重置，每条录制各有自己的世界系，重启 XR 不影响数据。</li>
+<li><strong>PC 版</strong>：XR 启动那一刻建立并冻结；<strong>重启 XR 会重新建系</strong>，原点和方向都变，同一数据集采集期间不要重启。</li>
+</ul>
+<p>详见<a href="../../common/coordinates/#world">世界坐标系</a>。</p>
 </details>
 <details class="question">
 <summary>为什么两条录制的位姿数值对不上？</summary>
@@ -2192,7 +2196,7 @@
 </details>
 <details class="question">
 <summary>回放的 3D 轨迹和视频对不上？</summary>
-<p>先确认用的是同一集的视频与数据（viewer 里按集切换）；再确认数据集没有被编辑过（<code>lerobot-edit-dataset</code> 会重新编码视频）。位姿跳变多半是采集时重启过 XR 或追踪器丢失，见<a href="../../backpack/troubleshooting/#tracker">监控页位姿异常</a>。</p>
+<p>先确认用的是同一集的视频与数据（viewer 里按集切换）；再确认数据集没有被编辑过（<code>lerobot-edit-dataset</code> 会重新编码视频）。位姿跳变多半是追踪器丢失（PC 版还可能是采集中重启过 XR），见<a href="../../backpack/troubleshooting/#tracker">监控页位姿异常</a>。</p>
 </details>
 
 

@@ -2059,7 +2059,7 @@
 <p class="admonition-title">Sleep first, screen-off second; the order cannot be reversed</p>
 <p>Screen-off ("Turn Off Screen After") is bounded by system sleep ("System Goes to Sleep After"): while sleep is still at its default, screen-off's "Never" is clamped back to a finite value, so it looks set but is not in effect. Leave Settings and come back to confirm both read "Never".</p>
 </div>
-<p>Otherwise, screen-off or sleep between episodes (also triggered by taking the headset off and setting it down) suspends or kills XTac UMI XR, and restarting it resets the world frame (see <a href="#pico-frame">Frame alignment</a>).</p>
+<p>Otherwise, screen-off or sleep between episodes (also triggered by taking the headset off and setting it down) suspends or kills XTac UMI XR: on the Backpack Kit the recording in progress is interrupted, and on the Developer Kit a restart resets the world frame (see <a href="#pico-frame">Frame alignment</a>).</p>
 <h2 id="pico-app">Installing XTac UMI XR<a class="headerlink" href="#pico-app" title="锚点链接">¶</a></h2>
 <p>XTac UMI XR <strong>0.4.6</strong> is the latest release. Obtain the 0.4.6 APK from <a href="../reference/#support">technical support</a> and use the headset's file manager to install or upgrade it. Update the headset app separately.</p>
 <p>The new Collector 0.5.0 headset video modes run at <strong>30 fps</strong>. See <a href="../../backpack/monitor-record/#project-task">project settings</a>. Install the latest XTac UMI XR 0.4.6 to use these features.</p>
@@ -2252,13 +2252,27 @@
 </div>
 </div>
 <h2 id="pico-frame">Startup and frame alignment<a class="headerlink" href="#pico-frame" title="锚点链接">¶</a></h2>
-<p>Face the robot's front when you launch XTac UMI XR, then <a href="#pico-toolkit-ui">connect in the app</a>. The world frame's origin and orientation freeze at launch and every pose is referenced to it; the definition and diagram are in <a href="../coordinates/">Coordinate frames</a>.</p>
+<p>Every pose is referenced to the world frame; the definition and diagram are in <a href="../coordinates/">Coordinate frames</a>. The two kits establish it at different times:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Backpack Kit</label><label for="__tabbed_4_2">Developer Kit</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Each time you press start recording, the backpack has the headset reset the world frame from that frame's gravity direction; recording is refused if the reset fails. Every recording has its own world frame, so restarting XTac UMI XR during collection does not affect the data.</p>
+<ul>
+<li><strong>Face straight ahead at the work area when you start recording</strong>: the headset's heading at that moment is the recording's forward direction.</li>
+<li>For the origin of exported data, see <a href="../coordinates/#episode-origin">Coordinate frames · Origin of exported data</a>.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Face the robot's front when you launch XTac UMI XR, then <a href="#pico-toolkit-ui">connect in the app</a>. The world frame's origin and orientation freeze at launch.</p>
 <div class="admonition danger">
 <p class="admonition-title">Face the same direction as the robot at launch; do not restart XTac UMI XR between episodes</p>
 <ul>
 <li><strong>Same direction</strong>: this aligns world X with the robot's forward direction; only your heading matters, not where you stand.</li>
 <li><strong>Do not restart</strong>: a restart changes the origin and orientation, leaving poses inside one dataset in different frames, with nothing in the data to show it.</li>
 </ul>
+</div>
+</div>
+</div>
 </div>
 
 
