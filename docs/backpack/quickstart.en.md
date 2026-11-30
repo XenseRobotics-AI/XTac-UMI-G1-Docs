@@ -57,8 +57,8 @@ If the record button is unavailable, the page states why; see [Recording gates](
 | Action | Button | Feedback |
 |---|---|---|
 | Start recording | Long-press right | LED breathes green |
-| Stop recording | Long-press left | One white flash: saved |
-| Delete the last episode | Double-click left, then double-click again to confirm | Purple LED |
+| Stop recording | Long-press left | One white flash: saved; three yellow pulses if the data is suspect |
+| Delete the last episode | Double-click left, then double-click again to confirm | Purple blinks after the first double-click while waiting for confirmation; solid purple for 3 seconds after deleting |
 
 All gestures, LED patterns and voice prompts are in [Gripper buttons, LEDs and voice](gripper.md).
 

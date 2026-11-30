@@ -34,6 +34,7 @@ Which gripper does what (right starts / left stops), the timings and the LED pat
 | <span class="tc-lamp purple solid"></span> | Purple · Steady | The 3-second cool-down just after deleting; double-clicks are ignored |
 | <span class="tc-lamp red solid"></span> | Red · Steady | System problem (e.g. a gripper dropped out, lit by the backpack) |
 | <span class="tc-lamp red burst"></span> | Red · Burst flashing | Gripper-side problem (lit by the gripper itself, not via the backpack) |
+| <span class="tc-lamp cyan ota"></span> | Cyan · Blinking | Gripper firmware is being flashed; overrides every other pattern |
 
 Red only ever means a fault. Rapid flashing and pulse are both yellow: rapid flashing is dense, the pulse sparse; the System → [Capture settings](system.md#capture-settings) page has a legend that plays each pattern at its real rhythm.
 

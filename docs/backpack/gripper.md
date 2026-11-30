@@ -34,6 +34,7 @@
 | <span class="tc-lamp purple solid"></span> | 紫 常亮 | 刚删完的 3 秒冷却期，期间双击不响应 |
 | <span class="tc-lamp red solid"></span> | 红 常亮 | 系统问题（如夹爪掉线，由背包侧点亮） |
 | <span class="tc-lamp red burst"></span> | 红 爆闪 | 夹爪端问题（夹爪自己点亮，不经过背包） |
+| <span class="tc-lamp cyan ota"></span> | 青 闪 | 正在刷写夹爪固件，优先于其他所有灯语 |
 
 红色只代表故障。「快闪」和「脉冲」都是黄色，快闪密集、脉冲稀疏；系统 → [采集设置](system.md#capture-settings) 页有按实际节奏演示的对照表。
 
