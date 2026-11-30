@@ -882,15 +882,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tablet" class="md-nav__link">
+  <a href="#softap" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Recommended: the tablet over USB
+        Recommended: the backpack hotspot
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Recommended: the tablet over USB">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tablet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternative: the tablet over USB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Alternative: the tablet over USB">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -906,17 +917,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#softap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The backpack hotspot
-      
-    </span>
-  </a>
   
 </li>
       
@@ -2048,7 +2048,7 @@
 
 
 <h1 id="network-and-console-access">Network and console access<a class="headerlink" href="#network-and-console-access" title="锚点链接">¶</a></h1>
-<p>This page explains how to open the XTac UMI Collector console (below, "the console"). The recommended way is the bundled tablet over USB, which can also put the backpack and the tablet on the site Wi-Fi together.</p>
+<p>This page explains how to open the XTac UMI Collector console (below, "the console"). The recommended way is to connect the bundled tablet to the backpack hotspot; you can also cable the tablet to the backpack, which can put the backpack and the tablet on the site Wi-Fi together.</p>
 <h2 id="label">Identifying the unit: by its label, not by IP<a class="headerlink" href="#label" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/product/backpack-label.webp" data-desc-position="bottom"><img alt="The body label: SN, Wi-Fi name, password, IP and mDNS address" src="../../../assets/product/backpack-label.webp" width="420"></a></p>
 <p>The body label shows the device's SN, hotspot name and password, IP and mDNS address. Keep in mind:</p>
@@ -2057,19 +2057,10 @@
 <li><strong>Site network IP</strong>: once on a site network, every unit's IP differs and changes; never write it into a fixed procedure or configuration file.</li>
 <li><strong>Identifying a unit</strong>: always by SN (see System → <a href="../system/#device-info">Device information</a>) and hotspot name.</li>
 </ul>
-<h2 id="tablet">Recommended: the tablet over USB<a class="headerlink" href="#tablet" title="锚点链接">¶</a></h2>
-<p>Cable the tablet to the backpack's front <code>HOST1</code> or <code>HOST2</code> port and unlock the tablet. Once connected, the backpack opens System → Network / Setup on the tablet by itself, with no Wi-Fi to join and no address to type.</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/tablet-usb-network-settings-en.webp" data-desc-position="bottom"><img alt="The Network / Setup page the tablet opens over USB" src="../../../assets/backpack/tablet-usb-network-settings-en.webp"></a></p>
-<ul>
-<li><strong>Plug and play</strong>: the bundled tablet is authorized on the production line and works as soon as USB is plugged in.</li>
-<li><strong>Re-authorizing</strong>: after a factory reset of the tablet or revoked USB debugging authorization it no longer opens; re-authorize it as in <a href="../troubleshooting/#tablet-adb">Troubleshooting</a>.</li>
-</ul>
-<h3 id="tablet-wifi">Putting the backpack on Wi-Fi from the tablet<a class="headerlink" href="#tablet-wifi" title="锚点链接">¶</a></h3>
-<p>Pick the site's 5GHz Wi-Fi on this page and enter its password: the backpack and the tablet <strong>join that network together</strong>. Once the backpack is confirmed on the same network, the tablet switches to the backpack's Wi-Fi address automatically and you can unplug the USB cable.</p>
-<h2 id="softap">The backpack hotspot<a class="headerlink" href="#softap" title="锚点链接">¶</a></h2>
-<p>Without a tablet, reach the backpack over its hotspot:</p>
+<h2 id="softap">Recommended: the backpack hotspot<a class="headerlink" href="#softap" title="锚点链接">¶</a></h2>
+<p>Connect the bundled tablet (or a phone or computer) to the backpack hotspot:</p>
 <ol>
-<li>Join the backpack hotspot from a phone, tablet or computer (name and password on the body label).</li>
+<li>Join the backpack hotspot; its name and password are on the body label.</li>
 <li>Open <code>http://192.168.44.1</code> in a browser.</li>
 </ol>
 <div class="admonition note">
@@ -2081,6 +2072,15 @@
 <li><strong>Several backpacks</strong>: check the hotspot name against the body label before joining.</li>
 <li><strong>No network hopping</strong>: turn off auto-join for other saved networks so the device does not switch away mid-collection.</li>
 </ul>
+<h2 id="tablet">Alternative: the tablet over USB<a class="headerlink" href="#tablet" title="锚点链接">¶</a></h2>
+<p>Cable the tablet to the backpack's front <code>HOST1</code> or <code>HOST2</code> port and unlock the tablet. Once connected, the backpack opens System → Network / Setup on the tablet by itself, with no Wi-Fi to join and no address to type.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/tablet-usb-network-settings-en.webp" data-desc-position="bottom"><img alt="The Network / Setup page the tablet opens over USB" src="../../../assets/backpack/tablet-usb-network-settings-en.webp"></a></p>
+<ul>
+<li><strong>Plug and play</strong>: the bundled tablet is authorized on the production line and works as soon as USB is plugged in.</li>
+<li><strong>Re-authorizing</strong>: after a factory reset of the tablet or revoked USB debugging authorization it no longer opens; re-authorize it as in <a href="../troubleshooting/#tablet-adb">Troubleshooting</a>.</li>
+</ul>
+<h3 id="tablet-wifi">Putting the backpack on Wi-Fi from the tablet<a class="headerlink" href="#tablet-wifi" title="锚点链接">¶</a></h3>
+<p>Pick the site's 5GHz Wi-Fi on this page and enter its password: the backpack and the tablet <strong>join that network together</strong>. Once the backpack is confirmed on the same network, the tablet switches to the backpack's Wi-Fi address automatically and you can unplug the USB cable.</p>
 <h2 id="mdns">Device name<a class="headerlink" href="#mdns" title="锚点链接">¶</a></h2>
 <p>On the same network, use the <code>http://xense-xxxxxx.local</code> on the label's last line instead of remembering an IP. Rename or turn it off in System → <a href="../system/#wifi">Network / Setup</a>.</p>
 <div class="admonition note">
