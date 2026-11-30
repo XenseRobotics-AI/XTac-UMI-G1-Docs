@@ -78,7 +78,7 @@ Plug the 12V 3A adapter into the backpack's `DC` port, then into the mains.
 
 Connect the power bank in the box to the backpack's `DC` port with the 0.3m 12V PD power cable.
 
-The backpack draws about 20W and runs about 3.5–4 hours on the power bank; see [Technical specifications](../product/specs.md#backpack).
+The backpack draws about 20W and runs about 3–3.5 hours on the power bank; see [Technical specifications](../product/specs.md#backpack).
 
 !!! warning "Do not add devices to a power bank during collection"
     Some power banks shut down an existing output port when a second device is plugged in, and the backpack loses power on the spot. Connect every cable before you start recording.

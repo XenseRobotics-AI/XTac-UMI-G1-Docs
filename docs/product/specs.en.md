@@ -76,7 +76,7 @@ The Backpack Kit's collection unit; see [The XTac UMI Backpack](../backpack/inde
 | Exported data size | About 0.5GB per hour of exported LeRobot dataset |
 | Power | 12V 3A power adapter, or a 20000mAh power bank through a 12V PD power cable |
 | Power draw | About 20W |
-| Power-bank runtime | About 3.5–4 hours |
+| Power-bank runtime | About 3–3.5 hours |
 | Network | Ethernet; Wi-Fi (5GHz); built-in 5GHz hotspot |
 | Ports | `UMI-L` / `UMI-R` for the leader grippers, `PICO` for the headset, `DC IN` for power, `HOST1` / `HOST2` USB host ports, plus Ethernet, TF slot, `HDMI` and headphone jack, see [Connectors](../backpack/unbox-connect.md#ports) |
 | Operating temperature | 0–40°C |
