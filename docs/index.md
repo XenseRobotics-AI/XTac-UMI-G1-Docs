@@ -72,7 +72,7 @@ hide:
 - **精确同步**：多设备时间同步 5ms，空间定位 < 3mm
 - **开放格式**：输出 LeRobot / MCAP 格式，兼容主流数据生态
 
-[了解产品亮点](product/highlights.md){ .md-button .md-button--primary }
+[了解产品亮点](product/g1.md#highlights){ .md-button .md-button--primary }
 
 </div>
 
@@ -80,7 +80,7 @@ hide:
 
 ## 两种配置，按场景选择
 
-两种配置使用同一套夹爪与头显，录出的数据定义一致。背包版是整机交付、开箱即用，采集软件不开源；PC 版的采集软件与夹爪 SDK 开源，可以自由二次开发。
+两种配置使用同一套夹爪与头显，录出的数据定义一致。背包版整机交付、采集软件不开源；PC 版的采集软件与夹爪 SDK 以 Apache-2.0 开源，仓库清单见 [PC 版开源仓库](pc/index.md#repos)。
 
 <div class="grid cards xu-cards" markdown>
 
@@ -101,7 +101,7 @@ hide:
     { .xu-card__fit }
 
     [快速开始](backpack/quickstart.md){ .md-button .md-button--primary }
-    [了解背包](product/backpack.md){ .md-button }
+    [了解背包](backpack/index.md){ .md-button }
     { .xu-card__actions }
 
 -   ![XTac UMI G1 视触觉夹爪](assets/product/g1-card.webp){ .xu-card__img }
@@ -155,19 +155,17 @@ hide:
 
 <div class="tc-feature__text" markdown>
 
-用 XTac UMI G1 双夹爪采集的视触觉操作数据，以 LeRobotDataset v3 格式按 CC BY-SA 4.0 协议开放，可直接下载训练。
+用 XTac UMI G1 双夹爪采集的视触觉操作数据，以 LeRobotDataset v3 格式按 CC BY-SA 4.0 协议开放，分批持续发布，可直接下载训练。
 
-- **122 个任务**：覆盖办公、家庭、工作台三类场景
-- **17,690 条人类示范**：共 370 小时、约 4,000 万帧
-- **双手视触觉**：每帧四路触觉、两路腕部画面与夹爪位姿
+- **150+ 个任务**：办公、家庭、工作台三类场景，共 20 个任务族
+- **75,000+ 条人类示范**：共 1,400+ 小时、1.5 亿+ 帧
+- **双手视触觉**：每帧四路触觉、两路腕部画面与夹爪位姿；部分任务另含头显画面与头部位姿
 
-[Hugging Face](https://huggingface.co/TacVerse){ .md-button .md-button--primary }
+下载前在 Hugging Face 提交一次访问申请，自动通过；另有 13 个免申请的[样例](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7)可先预览。
+
+[Hugging Face](https://huggingface.co/datasets/TacVerse/TacVerse){ .md-button .md-button--primary }
 [ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse-Opendata){ .md-button }
 
 </div>
 
 </div>
-
-## PC 版开源仓库
-
-PC 版的数采主仓库、夹爪 SDK、追踪器服务与可视化工具均以 Apache-2.0 许可开源，清单见 [PC 版开源仓库](pc/index.md#repos)；背包版采集软件不开源。

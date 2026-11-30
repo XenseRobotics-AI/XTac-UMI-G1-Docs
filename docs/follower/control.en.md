@@ -1,13 +1,13 @@
 # Motion control
 
-Before you start, make sure you have completed the four steps in [Setup and self-check](setup.md), **especially the step 4 motion check**.
+Before you start, complete [Setup and self-check](setup.md), including the [motion check](setup.md#motion-check).
 
 !!! danger "This drives a real motor"
     Before running, clear the fingers' range of motion, keep your hands away from the gripper, and make sure you can cut the 24V at any moment. For a follower gripper on a robot, test first with the robot stationary.
 
 ## Keyboard control {#first-motion}
 
-For the first motion, the keyboard console is recommended:
+Use the keyboard console for the first motion.
 
 ```bash
 python python/examples/gripper_console.py left
@@ -41,7 +41,7 @@ python python/examples/gripper_console.py left --mode force-position --rerun
 | Visuotactile image, marker flow, resultant force | Respond when grasping an object and fall back after release |
 
 Before putting the gripper into service or starting collection, grasp an object and check each of these. The cameras and the viewer open before the motor is enabled; **do not touch the gel at startup**.
-The other options (`--no-wrist`, `--save` and so on) are the same as `rerun_viewer.py`; see [SDK examples → Full-chain check](../sdk/examples.md#full-chain).
+The other options (`--no-wrist`, `--save` and so on) are the same as `rerun_viewer.py`; see [SDK examples → Full-chain check](../sdk/index.md#full-chain).
 
 ## Two control modes {#choose}
 
@@ -54,7 +54,9 @@ The opening is expressed from 0 to 1: **0 = closed, 1 = open**.
 
 ## Control from a program {#basic}
 
-Impedance control:
+<span id="impedance"></span>
+
+**Impedance control**
 
 ```python
 import time
@@ -75,7 +77,11 @@ with t.ImpedanceController(g, cfg) as c:   # stops and releases the motor automa
 
 For teleoperation or running a policy, just call `c.set_target(opening)` once per cycle in your control loop; there is no need to wait.
 
-Force-position control uses a different config and controller; everything else is the same:
+<span id="force-position"></span>
+
+**Force-position control**
+
+A different config and controller; everything else is the same:
 
 ```python
 cfg = t.ForcePositionConfig.for_spec(g.motor.get_spec())
@@ -91,22 +97,17 @@ with t.ForcePositionController(g, cfg) as c:
     time.sleep(2)
 ```
 
-Key points:
-
-- **Always generate the config with `for_spec(g.motor.get_spec())`**, and change only the grip force as needed.
-- **Start the controller first, then `g.motor.enable()`**; the code above already follows this order.
-- **Run only one controller per gripper at a time.**
-- Force-position control follows a streamed target about one send interval behind (about 20ms at 50Hz), in exchange for smooth motion.
-- While controlling, read opening, velocity, torque and temperature from `c.snapshot().observation`; do not read the motor state separately.
-- Interface details and example scripts are in [API and examples](api.md).
+In SDK 0.5.0, `c.set_target(opening, grip=True)` marks the target opening as the expected contact position for thin-object grasping. The release also supports configurable acceleration at startup and braking for smoother motion near endpoints.
 
 !!! danger "The gripper releases when control stops or the link drops"
     When the controller stops (leaving the `with` block, program exit), when you press `d` / `q` in the console, or when USB disconnects, the gripper releases, and **whatever it is holding will drop**.
     When the robot is holding an object, put the object somewhere safe before stopping control.
 
 !!! warning "Holding for a long time reduces the grip force"
-    As the motor heats up, the firmware automatically reduces output. In testing, holding at 1.1N·m for 10 minutes brought the motor to about 70°C; at 0.6N·m it settled at about 49°C.
+    The firmware reduces output as the motor heats up.
     If you need to hold continuously for tens of minutes, lower the grip force to around 0.6N·m.
+
+For method signatures and state fields, see [API and examples](api.md).
 
 ## Faults and recovery {#fault}
 

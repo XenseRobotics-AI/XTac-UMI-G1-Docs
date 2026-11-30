@@ -10,9 +10,9 @@ Open "System" from the console's top bar; the items are listed down the left. A 
 | [Upload configurations](#upload) | Remote upload accounts | Before uploading data |
 | [Network / Setup](#wifi) | Hotspot switch, site Wi-Fi, wired IP | Changing venue, giving several people access |
 | [Camera parameter packages](#camera-profiles) | Import or restore camera parameters | Technical support has sent a new pack |
-| [System update](#update) | Upgrade and rollback | When there is a new version |
+| [System update](#update) | Upgrade | When there is a new version |
 
-The interface language is also switched here; by default it follows the browser.
+**Interface language**{#language}: the console shows Chinese or English according to the browser language (any other language falls back to English). You can switch it temporarily in the System page sidebar or in the mobile settings; reloading the page returns it to "Follow browser". The voice prompt language follows the interface language by default.
 
 !!! warning "Stop recording first"
     While recording, switching project, gripper calibration, gripper firmware upgrades, camera parameter package imports and system updates are all refused with "Recording in progress". Stop the recording on the Live monitoring page first.
@@ -28,14 +28,9 @@ A read-only page; "Refresh" at the top right reloads it.
 - **Grippers**: SN and firmware version of each gripper.
 - **Cameras**: the camera list, with offline ones marked "(Offline)".
 
-When to look here:
+When reporting a fault, note the device SN and headset serial number, not the IP (it changes).
 
-- Repairs, identifying a unit: note the device SN and headset serial number, not the IP (it changes).
-- After an upgrade: check that the version and build time changed.
-- Wrong camera count on the monitor page: see which feed is "(Offline)".
-- Before upgrading the Collector: confirm both leader grippers meet the firmware requirement in the [version baseline](versions.md#baseline) (≥ 1.2.7 for 0.4.7).
-
-**Export diagnostics**: click "Export diagnostics" on this page, wait for packaging, then confirm that the encrypted ZIP has finished downloading in your browser's download list. The package contains application logs, the kernel log (dmesg) and version information; send it to technical support without extracting it yourself. If the download fails, follow the message on the page and retry. See [Support and feedback](../common/reference.md#support) for the other information to include.
+**Export diagnostics**: click "Export diagnostics" to download an encrypted ZIP (application logs, the kernel log dmesg and version information) and send it to technical support as is; the other information to include is in [Support and feedback](../common/reference.md#support).
 
 **Clean up leftover data**: click "Scan data" to list leftover files and empty folders that belong to no valid recording, grouped as "Recording files", "H264 archives" and "Export files". Tick what to remove and click "Delete selected"; the result shows how many were deleted, skipped and failed.
 
@@ -59,7 +54,7 @@ One gripper at a time, without skipping steps:
 !!! danger "Writing overwrites, and both grippers must be finished"
     Written values cannot be undone. A zero without a travel leaves the opening unusable; calibrating only one gripper puts left and right on different scales, with nothing in the data to show it.
 
-"Gripper firmware update" is further down the same page; see [Gripper firmware](update.md#gripper-firmware).
+"Gripper firmware update" is further down the same page; see [Gripper firmware](versions.md#gripper-firmware).
 
 ## Capture settings {#capture-settings}
 
@@ -75,25 +70,15 @@ Shows the current project's capture config, read-only. These are chosen when you
 | Dual gripper + stereo headset | 2 grippers | PICO stereo pair | 8 |
 | Dual gripper + headset right eye | 2 grippers | PICO right eye | 7 |
 
-The other six:
+What the other items mean (PICO resolution and image source, headset mount, export quality, wrist fisheye rectification, tactile rectified-image export orientation) is in [Picking a project and task](monitor-record.md#project-task). For projects created before 0.4.6, the headset mount shows "On head (not specified, legacy project)".
 
-- **PICO resolution**: `640x480` or `1024x768` per eye, headset modes only.
-- **PICO image source**: raw fisheye or undistorted.
-- **Headset mount**: On head or Around neck, headset modes only; it decides which range the [starting-pose check](monitor-record.md#initial-pose) uses. Projects created before 0.4.6 show "On head (not specified, legacy project)".
-- **Export quality**: High quality, Standard or Compact.
-- **Wrist fisheye rectification**: see [below](#undistort).
-- **Tactile rectified-image export orientation**: "Current orientation · 700 × 400 (landscape)" or "Additional 90° counterclockwise · 400 × 700 (aligned with SDK)".
-
-When a project is selected, the headset syncs to its settings automatically.
-
-!!! warning "Picked wrong? Create a new project"
-    The config freezes at creation. An empty project with nothing recorded can simply be deleted and recreated.
+After you select a project, the headset automatically syncs to its settings. The new headset modes and status checks in Collector 0.5.0 require a compatible newer [headset app](../common/pico4.md#pico-app).
 
 ### Wrist fisheye rectification {#undistort}
 
 With it on, the wrist view in the exported dataset is rectified to a straight-line perspective. Recordings always keep the raw fisheye image; rectification happens only at export.
 
-Each gripper shows its rectification status. "Not calibrated · rectified with default intrinsics" means the lens model's generic parameters are used: capture and export work normally, slightly less precisely than per-unit calibration.
+1080p projects require device-specific 1920×1080 fisheye calibration (gripper firmware 1.3.1 or later). The default-intrinsics message below describes legacy settings. Complete the 1080p calibration before use. Each gripper shows its rectification status. "Not calibrated · rectified with default intrinsics" means the lens model's generic parameters are used: capture and export work normally, slightly less precisely than per-unit calibration.
 
 ### Recording shortcut {#keybinding}
 
@@ -147,6 +132,8 @@ To set one up:
 2. Click "Validate" or "Test read/write" to confirm the account and directory work.
 3. Select it under "Upload backend" when creating a project; for an existing project, bind it on the project's row.
 
+Collector 0.5.0 supports automatic upload settings at both device and project levels. When connected over Ethernet, the device can upload while idle. Failed uploads retry automatically, and S3 transfers can resume.
+
 Credentials are not shown again after saving; leaving a field blank when editing keeps the stored value. Uploading is covered in [Export](projects-export.md#export).
 
 !!! warning "Binding the wrong account cannot be undone"
@@ -172,7 +159,7 @@ Set this up when the site has 5GHz Wi-Fi and several computers or tablets need t
 
 1. Open the console from the tablet (USB) or the [backpack hotspot](network.md#softap) and go to System → Network / Setup.
 2. "Scan again", click the target network, enter the password and connect.
-3. The backpack remembers the network and reconnects after a reboot.
+3. The backpack saves the network and reconnects after a restart. Collector 0.5.0 also attempts to restore a dropped Wi-Fi connection automatically and improves hotspot channel management.
 
 Only 5GHz networks are listed (2.4GHz would disrupt the backpack hotspot). If the site has only 2.4GHz, use wired or the hotspot.
 
@@ -201,4 +188,4 @@ If an import fails, the device keeps its previous parameters.
 
 ## System update {#update}
 
-Upgrade and rollback are covered in [Upgrades and OTA](update.md).
+See [Versions and upgrades](versions.md#upgrade).

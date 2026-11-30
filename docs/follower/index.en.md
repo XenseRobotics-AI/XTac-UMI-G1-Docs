@@ -1,13 +1,8 @@
 # Follower gripper overview
 
-The follower gripper mounts on the robot's end effector and opens and closes under motor drive. You hold the leader gripper to capture the motion; the follower gripper performs it on the robot.
-This chapter shows how to control the follower gripper with the `xense.taccap` SDK.
+The follower gripper mounts on the robot's end effector, opens and closes under motor drive, and performs the motion captured with the leader gripper. This chapter shows how to control it with the `xense.taccap` SDK. It is written against [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper) **v0.5.1** and applies to both the Backpack Kit and the Developer Kit; features marked “0.4.4 and later” need 0.4.4 or newer.
 
 ![XTac UMI G1 follower gripper](../assets/product/follower-scene-front.webp){ width="720" }
-
-!!! note "This chapter is written for SDK 0.4.6 and applies to both kits"
-    This chapter is written against [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper) **v0.4.6**; features marked “0.4.4 and later” need 0.4.4 or newer.
-    Whichever kit you have, the computer that runs the SDK must first install it and complete host setup per [Setup and self-check · Install the SDK and set up the host](setup.md#install).
 
 ## How it differs from the leader gripper {#vs-leader}
 
@@ -16,12 +11,13 @@ This chapter shows how to control the follower gripper with the `xense.taccap` S
 | Purpose | Handheld capture | Mounted on the robot's end effector to open, close and grasp |
 | Motor | None | RobStride EL05 |
 | Power | USB Type-C | USB Type-C + **24V** |
-| IMU / encoder / buttons | Yes | No |
+| IMU | Yes | Yes (firmware 1.2.17 / SDK 0.4.5 and later) |
+| Encoder / buttons | Yes | No |
 | Travel calibration | Manual | Automatic at power-on |
 | Last letter of the serial number | `m` | `s` |
-| Firmware bundled with SDK 0.4.6 | 1.2.7 | 1.2.17 |
+| Firmware bundled with SDK 0.5.1 | 1.3.1 | 1.3.1 |
 
-Leader and follower firmware are numbered separately, so it is normal for their version numbers to differ.
+- Leader and follower grippers use separate firmware images under a shared version numbering scheme. The current version for both is **1.3.1**.
 
 ![Follower gripper, five views](../assets/product/follower-five-views.webp){ width="720" }
 
@@ -30,7 +26,7 @@ Leader and follower firmware are numbered separately, so it is normal for their 
 Taking `TCGU01A24A0001s` as an example:
 
 - The **last letter** is the role: `m` = leader gripper, `s` = follower gripper. Use it to pick the image when flashing firmware.
-- Whether the **last digit of the running number**, just before the role letter (`1` here), is odd or even gives the side: odd = left, even = right. The follower gripper is mechanically not side-specific, but the software uses this to tell two follower grippers apart.
+- The **last digit of the running number**, just before the role letter (`1` here), gives the side: odd = left, even = right. The follower gripper is mechanically not side-specific; the software uses this to tell two follower grippers apart.
 
 ## Motor {#motor-model}
 
@@ -42,12 +38,13 @@ The **continuous stall rating** is the torque the fingers can hold indefinitely 
 
 ## Safety notes {#safety-model}
 
-- The gripper firmware has a built-in **motion safety envelope** (torque limit, thermal derating) that no program can bypass; it is active automatically from firmware 1.2.12.
-  **Older firmware lacks this protection**: pressing against something hard can pull the 24V supply voltage down and make the gripper let go, so [upgrade](firmware.md#mcu-ota) to the firmware bundled with the SDK before use.
+- The gripper firmware has a built-in **motion safety envelope** (torque limit, thermal derating) that no program can bypass; it is active automatically from firmware 1.2.12. **Older firmware lacks this protection**: pressing against something hard can pull the 24V supply voltage down and make the gripper let go, so [upgrade](firmware.md#mcu-ota) to the firmware bundled with the SDK before use.
 - When control stops, the program exits or USB disconnects, the gripper releases and whatever it is holding will drop.
 - After power-on the gripper opens and closes once by itself to calibrate (about 10 seconds). During that time do not put anything in it and do not send commands.
 
 ## Next steps {#next}
+
+<span id="install"></span><span id="miniforge"></span><span id="apt"></span><span id="clone"></span><span id="env"></span><span id="build"></span><span id="host"></span><span id="discover"></span><span id="self-check"></span><span id="motion-check"></span>
 
 1. Mounting and wiring: [Gripper connection and serial numbers → Follower gripper mounting and connection](../common/gripper.md#follower-install)
 2. Install the SDK and run the self-check: [Setup and self-check](setup.md)

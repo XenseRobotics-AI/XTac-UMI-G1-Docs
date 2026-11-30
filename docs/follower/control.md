@@ -1,13 +1,13 @@
 # 运动控制
 
-开始前确认已按 [准备与自检](setup.md) 做完四步，**尤其是第 4 步运动自检**。
+开始前请完成[准备与自检](setup.md)，包括[运动自检](setup.md#motion-check)。
 
 !!! danger "会驱动真实电机"
     运行前清空爪子的运动范围，手指远离夹爪，确认可以随时断开 24V。机器人上的从夹爪先在机器人静止时测试。
 
 ## 用键盘控制 {#first-motion}
 
-第一次运动建议用键盘控制台：
+第一次运动建议用键盘控制台。
 
 ```bash
 python python/examples/gripper_console.py left
@@ -41,7 +41,7 @@ python python/examples/gripper_console.py left --mode force-position --rerun
 | 视触觉图像、标记点位移、合力 | 夹住物体时有响应，松开后回落 |
 
 投入使用或开始采集前，建议夹一个物体把这几项都看一遍。相机与查看器在电机使能前打开，**启动时不要碰凝胶**。
-其余参数（`--no-wrist`、`--save` 等）与 `rerun_viewer.py` 相同，见 [SDK 示例 → 全链路检查](../sdk/examples.md#full-chain)。
+其余参数（`--no-wrist`、`--save` 等）与 `rerun_viewer.py` 相同，见 [SDK 示例 → 全链路检查](../sdk/index.md#full-chain)。
 
 ## 两种控制方式 {#choose}
 
@@ -54,7 +54,9 @@ python python/examples/gripper_console.py left --mode force-position --rerun
 
 ## 在程序里控制 {#basic}
 
-阻抗控制：
+<span id="impedance"></span>
+
+**阻抗控制**
 
 ```python
 import time
@@ -75,7 +77,11 @@ with t.ImpedanceController(g, cfg) as c:   # 退出 with 时自动停止并松�
 
 遥操作或执行策略时，在控制循环里每个周期调用一次 `c.set_target(开度)` 即可，不需要等待。
 
-力位控制，换一个配置和控制器，其余相同：
+<span id="force-position"></span>
+
+**力位控制**
+
+换一个配置和控制器，其余相同：
 
 ```python
 cfg = t.ForcePositionConfig.for_spec(g.motor.get_spec())
@@ -91,25 +97,20 @@ with t.ForcePositionController(g, cfg) as c:
     time.sleep(2)
 ```
 
-使用要点：
-
-- **配置一律用 `for_spec(g.motor.get_spec())` 生成**，只按需要改夹持力。
-- **先启动控制器，再 `g.motor.enable()`**，上面的写法已经是这个顺序。
-- **一只夹爪同时只运行一个控制器。**
-- 力位控制跟随连续目标时，比目标晚约一个发送周期（50Hz 下约 20ms），换来平顺的运动。
-- 控制过程中读开度、速度、力矩、温度，用 `c.snapshot().observation`，不要另外去读电机状态。
-- 接口细节与示例脚本见 [API 与示例](api.md)。
+SDK 0.5.0 支持使用 `c.set_target(开度, grip=True)` 将目标开度标记为预期接触位置，可用于薄物体夹持。新版还支持配置起步与制动加速度，以改善端点运动平顺性。
 
 !!! danger "停止控制或断链时夹爪会松开"
     控制器停止（退出 `with`、程序结束）、控制台按 `d` / `q`，或 USB 断开，夹爪会松开，**夹持物会掉落**。
     机器人夹持物体时，先将物体放到安全位置再停止控制。
 
 !!! warning "长时间夹持会降低夹持力"
-    电机发热后固件自动降低输出。实测 1.1N·m 持续夹 10 分钟，电机升到约 70°C；0.6N·m 稳定在约 49°C。
+    电机发热后固件自动降低输出。
     需持续夹持数十分钟时，将夹持力降至约 0.6N·m。
+
+接口用法与状态字段见[API 与示例](api.md)。
 
 ## 故障与恢复 {#fault}
 
 控制器检测到异常会停下并卸力，`c.snapshot().state` 变为 `FAULT`，原因在 `c.snapshot().fault_reason`。
 排除原因后依次调用 `g.motor.clear_fault()` 和 `c.reset()` 即可继续；不能恢复时断电重启夹爪。
-常见原因见 [故障排查](troubleshooting.md#fault)。
+常见原因见[故障排查](troubleshooting.md#fault)。

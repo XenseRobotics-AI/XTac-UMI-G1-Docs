@@ -73,7 +73,7 @@ hide:
 - **Precise sync**: 5ms multi-device time sync, < 3mm positioning
 - **Open formats**: LeRobot / MCAP output, compatible with mainstream data ecosystems
 
-[More highlights](product/highlights.md){ .md-button .md-button--primary }
+[More highlights](product/g1.md#highlights){ .md-button .md-button--primary }
 
 </div>
 
@@ -81,7 +81,7 @@ hide:
 
 ## Two editions for different settings
 
-Both editions use the same grippers and headset and produce the same data. The Backpack Kit is a turnkey unit whose collection software is not open source; the Developer Kit's collection software and gripper SDK are open source and free to customize.
+Both editions use the same grippers and headset and produce the same data. The Backpack Kit is a turnkey unit whose collection software is not open source; the Developer Kit's collection software and gripper SDK are open source under Apache-2.0, with the repositories listed in [Developer Kit open-source repositories](pc/index.md#repos).
 
 <div class="grid cards xu-cards" markdown>
 
@@ -102,7 +102,7 @@ Both editions use the same grippers and headset and produce the same data. The B
     { .xu-card__fit }
 
     [Quickstart](backpack/quickstart.md){ .md-button .md-button--primary }
-    [About the backpack](product/backpack.md){ .md-button }
+    [About the backpack](backpack/index.md){ .md-button }
     { .xu-card__actions }
 
 -   ![XTac UMI G1 visuotactile gripper](assets/product/g1-card.webp){ .xu-card__img }
@@ -156,19 +156,17 @@ Both editions use the same grippers and headset and produce the same data. The B
 
 <div class="tc-feature__text" markdown>
 
-Visuotactile manipulation data collected with XTac UMI G1 grippers, released as LeRobotDataset v3 under CC BY-SA 4.0 and ready to download and train on.
+Visuotactile manipulation data collected with XTac UMI G1 grippers, released as LeRobotDataset v3 under CC BY-SA 4.0 in ongoing batches, ready to download and train on.
 
-- **122 tasks** across office, home and workbench scenes
-- **17,690 demonstrations**: 370 hours, about 40 million frames
-- **Two-handed touch**: four tactile streams, two wrist views and gripper poses per frame
+- **150+ tasks** in 20 task families across office, home and workbench scenes
+- **75,000+ demonstrations**: 1,400+ hours, 150M+ frames
+- **Two-handed touch**: four tactile streams, two wrist views and gripper poses per frame; a subset adds the headset stereo views and head pose
 
-[Hugging Face](https://huggingface.co/TacVerse){ .md-button .md-button--primary }
+Downloads need one access request on the Hugging Face dataset page, approved automatically; 13 ungated [samples](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7) are available for a first look.
+
+[Hugging Face](https://huggingface.co/datasets/TacVerse/TacVerse){ .md-button .md-button--primary }
 [ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse-Opendata){ .md-button }
 
 </div>
 
 </div>
-
-## Developer Kit open-source repositories
-
-The Developer Kit's collection repo, gripper SDK, tracker service and viewer are open source under Apache-2.0, see [the list](pc/index.md#repos); the Backpack Kit's software is closed.

@@ -1,31 +1,22 @@
 # API 与示例
 
-示例为 Python，C++ 接口同名，详见 `help(t.FollowerGripper)`；安装见[准备与自检](setup.md#install)，运动见[运动控制](control.md)。
+<span id="first-motion"></span><span id="full-chain"></span><span id="basic"></span><span id="impedance"></span><span id="force-position"></span><span id="fault"></span>
 
-```python
-import xense.taccap as t
-```
+安装见[准备与自检](setup.md#install)，键盘与程序控制见[运动控制](control.md)。示例使用 Python，C++ 接口同名，详见 `help(t.FollowerGripper)`。
 
 ## 打开从夹爪 {#open}
 
-只接一只：
-
 ```python
-g = t.FollowerGripper(t.find_follower().mcu_device)
-```
+import xense.taccap as t
 
-多只按左右与主从挑：
+g = t.FollowerGripper(t.find_follower().mcu_device)        # 只接一只
 
-```python
-ep = next(e for e in t.scan_grippers()
+ep = next(e for e in t.scan_grippers()                     # 多只按左右与主从挑
           if e.side == t.Side.Left and e.role == t.Role.Follower)
 g = t.FollowerGripper(ep.mcu_device)
 ```
 
-从夹爪序列号以 `s` 结尾，见[序列号](index.md#sn)。
-
-!!! danger "扫描会中断其他程序"
-    会停掉其他程序的夹爪数据流，夹持中的从夹爪卸力；只在启动时扫一次。
+从夹爪序列号以 `s` 结尾，见[序列号](index.md#sn)。扫描会中断其他程序（见[找到设备](setup.md#discover)），只在启动时扫一次。
 
 ## 控制器 {#controllers}
 
@@ -36,11 +27,13 @@ g = t.FollowerGripper(ep.mcu_device)
 | 可调 | 一般不调 | `grasp_torque_nm`（夹持力，≤ 1.1N·m） |
 | 常用 | `set_target(开度)` | `set_target(开度)`、`release()`、`hold_position()` |
 
-两种都有 `start()` / `stop()`（或 `with`）、`snapshot()`、`reset()`，顺序：
+- 开度用 0 到 1 表示：**0 = 闭合，1 = 张开**。
+- 两种都有 `start()` / `stop()`（或 `with`）、`snapshot()`、`reset()`。
+- 顺序：`g.motor.clear_fault()` → 启动控制器 → `g.motor.enable()` → `set_target()` → 停止控制器。
+- 配置一律用 `for_spec(g.motor.get_spec())` 生成，只按需要改夹持力。
+- 一只夹爪同时只运行一个控制器。
 
-`g.motor.clear_fault()` → 启动控制器 → `g.motor.enable()` → `set_target()` → 停止控制器
-
-写法见[在程序里控制](control.md#basic)。
+完整的控制示例见[在程序里控制](control.md#basic)。
 
 ## 读取状态 {#state}
 
@@ -63,33 +56,28 @@ g = t.FollowerGripper(ep.mcu_device)
 
 ## 腕部相机 {#camera}
 
-默认关，开法同主夹爪，见[腕部相机与鱼眼矫正](../sdk/api.md#camera)。
+默认关，开法同主夹爪，见[腕部相机与鱼眼矫正](../sdk/index.md#camera)。
 
 ## 示例脚本 {#examples}
 
-- 脚本在 `python/examples/`，从 SDK 源码目录运行（数采仓库 `third_party/taccap-gripper` 或单独安装的 `TacCap-Gripper`）。
-- 夹爪用 `left`、`right` 或完整序列号指定，只接一只可省；参数见 `--help`。
+脚本在 `python/examples/`，从 SDK 源码目录运行（数采仓库 `third_party/taccap-gripper` 或单独安装的 `TacCap-Gripper`）；夹爪用 `left`、`right` 或完整序列号指定，只接一只可省；参数见 `--help`。
+
+!!! warning "运行示例前"
+    首次使用请完成[准备与自检](setup.md)，并查看[运动控制](control.md)的安全要求。脚本启动时会扫描设备。请先停止运行中的控制或数采程序。
 
 | 脚本 | 用途 | 影响 |
 |---|---|---|
-| `follower_status.py` | 自检 | 只读 |
+| `follower_status.py` | [自检](setup.md#self-check) | 只读 |
 | `gripper_console.py` | 键盘控制；`--rerun` 为[全链路检查](control.md#full-chain)（SDK 0.4.4 起） | **动电机** |
 | `impedance_control.py` | 阻抗测试；查看 / 写运动安全包络 | **动电机**；`--set-envelope` 改写夹爪 |
-| `force_position_control.py` | 力位夹持测试 | **动电机** |
+| `force_position_control.py` | 力位夹持测试，如 `--grasp-torque 0.6` | **动电机** |
 | `control_and_read.py` | 边控制边读状态 | **动电机** |
 | `control_ripple.py` | 测运动平稳度 | **动电机** |
-| `ota_update.py` | 夹爪固件升级 | **刷固件** |
-| `motor_ota_update.py` | 电机固件升级 | **刷固件** |
+| `ota_update.py` | [夹爪固件升级](firmware.md#mcu-ota) | **刷固件** |
+| `motor_ota_update.py` | [电机固件升级](firmware.md#motor-ota) | **刷固件** |
 
 ```bash
-python python/examples/follower_status.py left
-python python/examples/gripper_console.py left
 python python/examples/impedance_control.py left
 python python/examples/force_position_control.py left --grasp-torque 0.6
 python python/examples/control_and_read.py left
 ```
-
-!!! warning "运行示例前"
-    - 首次先[自检](setup.md)。
-    - 脚本启动时会扫描设备，控制或数采运行时不要运行脚本。
-    - 升级见[固件与电机升级](firmware.md)。

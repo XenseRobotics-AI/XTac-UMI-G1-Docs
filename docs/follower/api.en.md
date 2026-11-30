@@ -1,31 +1,22 @@
 # API and examples
 
-Examples are in Python; the C++ interfaces share the names, and `help(t.FollowerGripper)` has the full reference. Installation: [Setup and self-check](setup.md#install); motion: [Motion control](control.md).
+<span id="first-motion"></span><span id="full-chain"></span><span id="basic"></span><span id="impedance"></span><span id="force-position"></span><span id="fault"></span>
 
-```python
-import xense.taccap as t
-```
+For installation, see [Setup and self-check](setup.md#install). For keyboard and programmatic control, see [Motion control](control.md). The examples use Python. C++ interfaces share the names, and `help(t.FollowerGripper)` provides the full reference.
 
 ## Opening the follower gripper {#open}
 
-With one connected:
-
 ```python
-g = t.FollowerGripper(t.find_follower().mcu_device)
-```
+import xense.taccap as t
 
-With several, pick by side and role:
+g = t.FollowerGripper(t.find_follower().mcu_device)        # one connected
 
-```python
-ep = next(e for e in t.scan_grippers()
+ep = next(e for e in t.scan_grippers()                     # several: pick by side and role
           if e.side == t.Side.Left and e.role == t.Role.Follower)
 g = t.FollowerGripper(ep.mcu_device)
 ```
 
-Follower serials end in `s`; see [Serial number](index.md#sn).
-
-!!! danger "Scanning interrupts other programs"
-    It stops other programs' gripper data streams, and a holding follower releases its torque; scan only once, at start-up.
+Follower serials end in `s`; see [Serial number](index.md#sn). Scanning interrupts other programs (see [Find the device](setup.md#discover)); scan only once, at start-up.
 
 ## Controllers {#controllers}
 
@@ -36,11 +27,13 @@ Follower serials end in `s`; see [Serial number](index.md#sn).
 | Tunable | Usually left alone | `grasp_torque_nm` (grip force, ≤ 1.1N·m) |
 | Common | `set_target(opening)` | `set_target(opening)`, `release()`, `hold_position()` |
 
-Both have `start()` / `stop()` (or `with`), `snapshot()` and `reset()`. Order:
+- The opening is expressed from 0 to 1: **0 = closed, 1 = open**.
+- Both have `start()` / `stop()` (or `with`), `snapshot()` and `reset()`.
+- Order: `g.motor.clear_fault()` → start the controller → `g.motor.enable()` → `set_target()` → stop the controller.
+- Always generate the config with `for_spec(g.motor.get_spec())`, and change only the grip force as needed.
+- Run only one controller per gripper at a time.
 
-`g.motor.clear_fault()` → start the controller → `g.motor.enable()` → `set_target()` → stop the controller
-
-Code: [Control from a program](control.md#basic).
+See [Control from a program](control.md#basic) for worked examples.
 
 ## Reading state {#state}
 
@@ -63,33 +56,28 @@ These rewrite gripper or motor configuration; **only under technical support's g
 
 ## Wrist camera {#camera}
 
-Off by default; enable it the same way as on the leader gripper, see [Wrist camera and fisheye undistortion](../sdk/api.md#camera).
+Off by default; enable it the same way as on the leader gripper, see [Wrist camera and fisheye undistortion](../sdk/index.md#camera).
 
 ## Example scripts {#examples}
 
-- Scripts are in `python/examples/`; run them from the SDK source directory (the collection repository's `third_party/taccap-gripper`, or a standalone `TacCap-Gripper`).
-- Pick the gripper with `left`, `right` or the full serial, optional with only one connected; options via `--help`.
+Scripts are in `python/examples/`; run them from the SDK source directory (the collection repository's `third_party/taccap-gripper`, or a standalone `TacCap-Gripper`). Pick the gripper with `left`, `right` or the full serial, optional with only one connected; options via `--help`.
+
+!!! warning "Before running the examples"
+    Complete [Setup and self-check](setup.md) before the first run and review the safety requirements in [Motion control](control.md). Scripts scan for devices at start-up. Stop any active control or data collection program first.
 
 | Script | Purpose | Effect |
 |---|---|---|
-| `follower_status.py` | Self-check | Read-only |
+| `follower_status.py` | [Self-check](setup.md#self-check) | Read-only |
 | `gripper_console.py` | Keyboard control; `--rerun` for the [full-chain check](control.md#full-chain) (SDK 0.4.4 and later) | **Moves motor** |
 | `impedance_control.py` | Impedance test; view / write the motion safety envelope | **Moves motor**; `--set-envelope` rewrites the gripper |
-| `force_position_control.py` | Force-position grasp test | **Moves motor** |
+| `force_position_control.py` | Force-position grasp test, e.g. `--grasp-torque 0.6` | **Moves motor** |
 | `control_and_read.py` | Read state while controlling | **Moves motor** |
 | `control_ripple.py` | Measure motion smoothness | **Moves motor** |
-| `ota_update.py` | Gripper firmware upgrade | **Flashes** |
-| `motor_ota_update.py` | Motor firmware upgrade | **Flashes** |
+| `ota_update.py` | [Gripper firmware upgrade](firmware.md#mcu-ota) | **Flashes** |
+| `motor_ota_update.py` | [Motor firmware upgrade](firmware.md#motor-ota) | **Flashes** |
 
 ```bash
-python python/examples/follower_status.py left
-python python/examples/gripper_console.py left
 python python/examples/impedance_control.py left
 python python/examples/force_position_control.py left --grasp-torque 0.6
 python python/examples/control_and_read.py left
 ```
-
-!!! warning "Before running the examples"
-    - First time: run the [self-check](setup.md).
-    - A script scans at start-up; do not run one while control or collection is running.
-    - Upgrades: [Firmware and motor upgrades](firmware.md).
