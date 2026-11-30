@@ -18,10 +18,10 @@ This page takes you from powering on to your first exported dataset; follow the 
 
 ## 2. Open the console {#console}
 
-1. **Connect the tablet**: cable the tablet to the backpack's `HOST1` or `HOST2` port.
-2. **Wait for it to open**: once connected, the console opens on the tablet automatically.
+1. **Join the hotspot**: connect the tablet to the backpack's hotspot; the name and password are on the body label (the hotspot is 5GHz only).
+2. **Open the console**: browse to `http://192.168.44.1` on the tablet.
 
-If the console does not open, see [Troubleshooting](troubleshooting.md#tablet-adb).
+If the hotspot does not show up or the console does not open, see [Troubleshooting](troubleshooting.md#connect).
 
 ## 3. Connect the headset {#headset}
 
