@@ -2169,7 +2169,7 @@
 </ul>
 <h2 id="storage-planning">磁盘规划与估算<a class="headerlink" href="#storage-planning" title="锚点链接">¶</a></h2>
 <ul>
-<li>双夹爪多相机的原始视频吞吐可达约 <strong>280 MB/s</strong>，不是编码后的写盘速度，不能据此推算落盘量。</li>
+<li>双夹爪多相机的原始视频吞吐可达约 <strong>280MB/s</strong>，不是编码后的写盘速度，不能据此推算落盘量。</li>
 <li>单条 episode 体积 ≈ 各编码视频流平均码率 × 时长 + Parquet 与元数据；相机数、分辨率、画面内容、<code>fps</code>、编码器、码率、<code>episode_time_s</code> 都影响体积。</li>
 <li>大批量采集前先录 2–3 条代表性 episode 并跑完整性检查，按实测体积和计划集数估算；采集期间定期用 <code>df -h</code> 盯住目标盘，免得中途写满：</li>
 </ul>

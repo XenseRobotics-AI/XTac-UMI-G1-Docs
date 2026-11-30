@@ -2105,7 +2105,7 @@
 </tr>
 <tr>
 <td>Tactile video and gripper IMU</td>
-<td>XHE tactile video: 60 fps. Gripper firmware 1.3.1 IMU: accelerometer and gyroscope up to 1125Hz, magnetometer 100Hz</td>
+<td>XHE records tactile video at 60fps and the gripper IMU at 100Hz. Through the SDK, gripper firmware 1.3.1 can report accelerometer and gyroscope at up to 1125Hz, magnetometer up to 100Hz</td>
 </tr>
 </tbody>
 </table>
@@ -2140,7 +2140,7 @@
 <h2 id="export">Export and upload<a class="headerlink" href="#export" title="锚点链接">¶</a></h2>
 <details class="question">
 <summary>What formats can the Backpack Kit export?</summary>
-<p>XHE projects can download a ZIP or upload original <code>.xhe.mcap</code> files by task. V1 projects can export <strong>LeRobotDataset v3.0</strong> (<code>meta/</code> + <code>data/</code> + <code>videos/</code>, 30 fps) and <strong>Training MCAP</strong> (<code>.train.mcap</code>, aligned to 30 Hz). New projects default to XHE. Choose V1 when creating a project that feeds a Training MCAP or LeRobot workflow. See <a href="../../backpack/projects-export/#formats">Export formats</a>.</p>
+<p>XHE projects can download a ZIP or upload original <code>.xhe.mcap</code> files by task. V1 projects can export <strong>LeRobotDataset v3.0</strong> (<code>meta/</code> + <code>data/</code> + <code>videos/</code>, 30fps) and <strong>Training MCAP</strong> (<code>.train.mcap</code>, aligned to 30Hz). New projects default to XHE. Choose V1 when creating a project that feeds a Training MCAP or LeRobot workflow. See <a href="../../backpack/projects-export/#formats">Export formats</a>.</p>
 </details>
 <details class="question">
 <summary>Where can data be uploaded to?</summary>
@@ -2160,7 +2160,7 @@
 </details>
 <details class="question">
 <summary>How large is one dataset?</summary>
-<p>An exported Backpack Kit LeRobot dataset is about <strong>0.5 GB per hour</strong>, set mainly by the project's "Export quality" (High quality / Standard / Compact, chosen when the project is created and not changeable afterwards). See <a href="../../backpack/troubleshooting/#export">LeRobot dataset size</a>. The Developer Kit has separate <a href="../../pc/dataset/#storage-planning">storage planning</a>.</p>
+<p>An exported Backpack Kit LeRobot dataset is about <strong>0.5GB per hour</strong>, set mainly by the project's "Export quality" (High quality / Standard / Compact, chosen when the project is created and not changeable afterwards). See <a href="../../backpack/troubleshooting/#export">LeRobot dataset size</a>. The Developer Kit has separate <a href="../../pc/dataset/#storage-planning">storage planning</a>.</p>
 </details>
 <details class="question">
 <summary>How is data delivered on the Developer Kit?</summary>
@@ -2173,7 +2173,7 @@
 </details>
 <details class="question">
 <summary>How does a raw recording differ from an exported MCAP?</summary>
-<p>XHE writes <code>.xhe.mcap</code> directly, retains native stream rates and sensor readings, and opens in Foxglove. V1 exports <code>.train.mcap</code> aligned to 30 Hz, with images corrected according to project settings. Legacy V1 engineering mode also supports downloading individual source recordings for analysis. See <a href="../../backpack/projects-export/#mcap">MCAP</a>.</p>
+<p>XHE writes <code>.xhe.mcap</code> directly, retains native stream rates and sensor readings, and opens in Foxglove. V1 exports <code>.train.mcap</code> aligned to 30Hz, with images corrected according to project settings. Legacy V1 engineering mode also supports downloading individual source recordings for analysis. See <a href="../../backpack/projects-export/#mcap">MCAP</a>.</p>
 </details>
 <h2 id="replay">Replay<a class="headerlink" href="#replay" title="锚点链接">¶</a></h2>
 <details class="question">

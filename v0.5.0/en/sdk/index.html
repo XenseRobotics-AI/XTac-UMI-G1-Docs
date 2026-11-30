@@ -2310,7 +2310,7 @@ Firmware upgrades: for a leader gripper see <a href="../pc/versions/#ota">Firmwa
 </ul>
 <p><strong>0.4.4 → 0.4.5</strong> (existing APIs unchanged)</p>
 <ul>
-<li>The bundled firmware moves to leader 1.2.7 / follower 1.2.17; <a href="../follower/firmware/#mcu-ota">upgrade the firmware</a>. The new firmware moves the IMU / encoder device timestamps to a 1 MHz timebase, which SDK 0.4.5 handles; programs that parse device timestamps themselves need updating.</li>
+<li>The bundled firmware moves to leader 1.2.7 / follower 1.2.17; <a href="../follower/firmware/#mcu-ota">upgrade the firmware</a>. The new firmware moves the IMU / encoder device timestamps to a 1MHz timebase, which SDK 0.4.5 handles; programs that parse device timestamps themselves need updating.</li>
 <li>New leader / follower time-shared exchange <code>start_exchange()</code>: host and gripper take turns on the link, so overlapping transmissions no longer drop frames. It needs firmware 1.2.7 / 1.2.17; on older leader firmware it falls back to ordinary streaming.</li>
 <li>The follower gripper can stream IMU.</li>
 <li>Device scanning releases the GIL and no longer stalls other threads in the same process.</li>
@@ -2326,7 +2326,7 @@ Firmware upgrades: for a leader gripper see <a href="../pc/versions/#ota">Firmwa
 <li>Fisheye intrinsics are stored and selected per resolution, see <a href="#camera">Wrist camera and fisheye undistortion</a>. A gripper calibrated only at the other resolution raises on open; <code>fisheye_cal.py set-fisheye</code> requires <code>--width</code> / <code>--height</code>.</li>
 <li><code>ForcePositionController.set_target(opening, grip=True)</code> marks the target as where contact is expected; a jaw stopped near the target is pressed with the grasp force. Without it, behavior is unchanged.</li>
 <li>Motion control supports configurable acceleration at startup and braking for smoother travel near endpoints. Use <code>grip=True</code> for thin-object grasping.</li>
-<li>Starting with leader firmware 1.2.7, IMU and encoder timestamps use a 1 MHz clock and wrap after about 71 minutes. The field format stays the same, but its semantics change. Use compatible SDK and host software.</li>
+<li>Starting with leader firmware 1.2.7, IMU and encoder timestamps use a 1MHz clock and wrap after about 71 minutes. The field format stays the same, but its semantics change. Use compatible SDK and host software.</li>
 <li>From firmware 1.3.1, the IMU accelerometer and gyroscope (6 axes) report at up to 1125Hz and the magnetometer at up to 100Hz; high-rate IMU needs the timed exchange <code>start_exchange()</code>. 1125Hz is the firmware reporting limit; recording and delivery rates depend on the collection workflow. Follower motor status refreshes at the requested rate, and timed exchange receives motor status and IMU while sending targets. Followers add accelerometer and gyroscope calibration and magnetometer capture, with improved initialization and homing.</li>
 <li><code>close()</code> releases the wrist camera, so the same camera can be reopened right after.</li>
 <li>Firmware can be flashed with <code>ota_update.py slave left</code>, selecting a gripper by role plus side.</li>
