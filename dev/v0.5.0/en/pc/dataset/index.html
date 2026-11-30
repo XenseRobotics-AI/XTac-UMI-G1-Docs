@@ -2169,7 +2169,7 @@
 </ul>
 <h2 id="storage-planning">Planning and estimating disk usage<a class="headerlink" href="#storage-planning" title="锚点链接">¶</a></h2>
 <ul>
-<li>A bimanual multi-camera setup can produce around <strong>280 MB/s</strong> of raw video; that is not the encoded write rate, so do not estimate on-disk size from it.</li>
+<li>A bimanual multi-camera setup can produce around <strong>280MB/s</strong> of raw video; that is not the encoded write rate, so do not estimate on-disk size from it.</li>
 <li>Per episode ≈ average bitrate of each encoded video stream × duration + Parquet and metadata; camera count, resolution, scene content, <code>fps</code>, encoder, bitrate and <code>episode_time_s</code> all affect it.</li>
 <li>Before a large run, record 2–3 representative episodes and run the integrity check, then extrapolate from the measured size to the planned episode count; during collection, watch the target disk with <code>df -h</code> so a run does not fill it mid-session:</li>
 </ul>

@@ -2097,7 +2097,7 @@
 <ul>
 <li><strong>Recording format and streaming encoding</strong>: New projects default to XHE. XHE encodes video as H.264 during recording, writes it to <code>.xhe.mcap</code>, and exports only the original XHE MCAP. Only V1 projects can export LeRobot or Training MCAP. The streaming encoding setting applies only to V1. It is off by default and can be enabled in advanced settings. Existing projects retain their settings.</li>
 <li><strong>Capture mode</strong>: Choose Dual gripper, Dual gripper + stereo headset, or Dual gripper + headset right eye. New projects default to dual grippers with stereo headset fisheye.</li>
-<li><strong>PICO resolution</strong>: When you create a project in the console, the capture mode sets the resolution automatically. Stereo uses 1280×960 per eye, and right-eye-only capture uses 1920×1440, both at 30 fps. Existing projects keep their resolution. These features require a <a href="../../common/pico4/#pico-app">compatible newer headset app</a>.</li>
+<li><strong>PICO resolution</strong>: When you create a project in the console, the capture mode sets the resolution automatically. Stereo uses 1280×960 per eye, and right-eye-only capture uses 1920×1440, both at 30fps. Existing projects keep their resolution. These features require a <a href="../../common/pico4/#pico-app">compatible newer headset app</a>.</li>
 <li><strong>PICO image source</strong>: fisheye or undistorted images.</li>
 <li><strong>Headset mount</strong>: In both Dual gripper + stereo headset and Dual gripper + headset right eye modes, choose On head or Around neck. The default is On head. Around neck records the pose at chest level, and the <a href="#initial-pose">starting-pose check</a> uses the neck range. Use one mount per dataset.</li>
 <li><strong>Export quality and video encoding</strong>: New projects default to High. Standard and Compact are also available. H.265 and MJPEG apply only to V1 exports. XHE exports the original MCAP with H.264 video and ignores the video codec setting.</li>
@@ -2143,9 +2143,9 @@
 </ul>
 <p>Camera parameters and rectification:</p>
 <ul>
-<li><strong>Wrist cameras and tactile sensors</strong>: Choose 640×480 or 1920×1080 wrist capture when creating a project. 1080p requires matching fisheye calibration. XHE records tactile video at 60 fps.</li>
+<li><strong>Wrist cameras and tactile sensors</strong>: Choose 640×480 or 1920×1080 wrist capture when creating a project. 1080p requires matching fisheye calibration. XHE records tactile video at 60fps.</li>
 <li><strong>V1 export rectification</strong>: Tactile images are geometrically rectified in the chosen orientation. If wrist fisheye rectification is enabled, export uses the calibration parameters saved at the start of recording.</li>
-<li><strong>V1 LeRobot export</strong>: Fixed at 30 fps. When streaming encoding is enabled for V1, video is encoded at its native frame rate and written to disk during recording, at the same quality as High exports. Export can reuse the encoded video to reduce transcoding.</li>
+<li><strong>V1 LeRobot export</strong>: Fixed at 30fps. When streaming encoding is enabled for V1, video is encoded at its native frame rate and written to disk during recording, at the same quality as High exports. Export can reuse the encoded video to reduce transcoding.</li>
 </ul>
 <h2 id="record">Recording<a class="headerlink" href="#record" title="锚点链接">¶</a></h2>
 <ul>
@@ -2159,7 +2159,7 @@
 <li>Disk usage below 70%;</li>
 <li>A project and task are selected, and the task's cumulative count has not reached its target;</li>
 <li>Gripper MCU online, with leader and follower firmware 1.3.1 or later (see the <a href="../versions/#baseline">version baseline</a>). A 1080p wrist project also requires matching fisheye calibration;</li>
-<li>Pico ready: the headset is connected with pose and clock sync working. In modes that record headset video, the selected eye's video must be working. The device blocks recording if the headset capture rate is below <strong>28 fps</strong>;</li>
+<li>Pico ready: the headset is connected with pose and clock sync working. In modes that record headset video, the selected eye's video must be working. The device blocks recording if the headset capture rate is below <strong>28fps</strong>;</li>
 <li>Tracker ready: the trackers are connected and "tracking normally within the field of view"; recording is refused if a tracker has been still for more than 5 seconds or has left the field of view (brief stillness mid-recording does not interrupt and is not counted against quality; the position stays accurate while still);</li>
 <li>The headset's video parameters match the project: after you select a project or the headset reconnects, the device re-reads mono / stereo, resolution and image source automatically, then checks again just before recording. <strong>If no confirmation arrives, the check times out, or the headset disconnected or its parameters changed meanwhile, recording is refused</strong>, and the message says which;</li>
 <li>The headset's video clock is sane: if one eye's video time runs more than 1 second ahead of the time it was received, you get "headset … eye video time sync abnormal" and recording is refused. The problem is the headset app's camera clock versus its sync clock, not the backpack.</li>
@@ -2178,8 +2178,8 @@
 <ul>
 <li><strong>Reference frame</strong>: the headset at the moment recording starts is the origin, X points forward (the headset's heading, horizontal only), Y left, Z up, in metres; the same as the <a href="../../common/coordinates/#episode-origin">origin of exported data</a>.</li>
 <li><strong>What is checked</strong>: the TCP position of each gripper against its own box; the right hand's box is the left hand's mirrored left-to-right.</li>
-<li><strong>How it decides</strong>: it waits up to 1.5 seconds and needs several consecutive samples inside the box (about 3 frames, 100 ms).</li>
-<li><strong>Range by mount</strong>: around the neck the origin is at the chest, so the hands sit about 5–20 cm higher relative to it; the neck range is therefore wider up and down.</li>
+<li><strong>How it decides</strong>: it waits up to 1.5 seconds and needs several consecutive samples inside the box (about 3 frames, 100ms).</li>
+<li><strong>Range by mount</strong>: around the neck the origin is at the chest, so the hands sit about 5–20cm higher relative to it; the neck range is therefore wider up and down.</li>
 </ul>
 <p>The current reference ranges are below (in metres); later versions may fine-tune them, so go by what the device reports.</p>
 <table>
@@ -2206,7 +2206,7 @@
 </tr>
 </tbody>
 </table>
-<p>With the head range, the hands sit roughly 10–50 cm in front of the headset, 5–40 cm either side of the body's midline and 30–70 cm below the headset: arms hanging naturally, forearms forward, hands apart.</p>
+<p>With the head range, the hands sit roughly 10–50cm in front of the headset, 5–40cm either side of the body's midline and 30–70cm below the headset: arms hanging naturally, forearms forward, hands apart.</p>
 <p>The pose view's "Start box" toggle can show this range: green is inside, orange is out of range, gray means that hand has no pose. The box and its toggle are hidden while recording.</p>
 <p>The two refusal messages:</p>
 <ul>

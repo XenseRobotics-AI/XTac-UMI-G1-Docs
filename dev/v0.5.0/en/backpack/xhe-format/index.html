@@ -2077,7 +2077,7 @@
 </tr>
 <tr>
 <td>Native rates</td>
-<td>cameras 30 fps, visuotactile 60 fps, gripper and IMU 100Hz, poses at the headset's report rate; one message per sample, nothing dropped, filled in or resampled; channel metadata <code>time_mapping: native</code></td>
+<td>cameras 30fps, visuotactile 60fps, gripper and IMU 100Hz, poses at the headset's report rate; one message per sample, nothing dropped, filled in or resampled; channel metadata <code>time_mapping: native</code></td>
 </tr>
 <tr>
 <td>Message encoding</td>
@@ -2085,7 +2085,7 @@
 </tr>
 <tr>
 <td>Video</td>
-<td>H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. Collector 0.5.0 uses 2 seconds: every 60 frames for 30 fps cameras, every 120 frames for 60 fps visuotactile</td>
+<td>H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. Collector 0.5.0 uses 2 seconds: every 60 frames for 30fps cameras, every 120 frames for 60fps visuotactile</td>
 </tr>
 <tr>
 <td>Compression</td>
@@ -2155,7 +2155,7 @@
 <td>Required</td>
 <td>Required</td>
 <td>Required</td>
-<td>30 fps</td>
+<td>30fps</td>
 <td>wrist fisheye, unrectified; 640×480 or 1920×1080 as set in the project</td>
 </tr>
 <tr>
@@ -2164,7 +2164,7 @@
 <td>—</td>
 <td>Required</td>
 <td>—</td>
-<td>30 fps</td>
+<td>30fps</td>
 <td>headset stereo fisheye, 1280×960 per eye</td>
 </tr>
 <tr>
@@ -2173,7 +2173,7 @@
 <td>—</td>
 <td>—</td>
 <td>Required</td>
-<td>30 fps</td>
+<td>30fps</td>
 <td>headset right fisheye, 1920×1440</td>
 </tr>
 <tr>
@@ -2209,7 +2209,7 @@
 <td>Required</td>
 <td>Required</td>
 <td>Required</td>
-<td>60 fps</td>
+<td>60fps</td>
 <td>visuotactile image, rectified and color-corrected by the collector, 700×400 by default</td>
 </tr>
 <tr>
@@ -2218,7 +2218,7 @@
 <td>Required</td>
 <td>Required</td>
 <td>Required</td>
-<td>60 fps</td>
+<td>60fps</td>
 <td>per-frame timing</td>
 </tr>
 <tr>
@@ -2227,7 +2227,7 @@
 <td>Optional</td>
 <td>Optional</td>
 <td>Optional</td>
-<td>60 fps</td>
+<td>60fps</td>
 <td>as above</td>
 </tr>
 </tbody>
