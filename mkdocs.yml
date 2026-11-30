@@ -137,6 +137,7 @@ plugins:
             坐标系: Coordinate frames
             维护保养: Maintenance
             术语表与支持: Glossary and support
+            文档更新记录: Release notes
   # 旧页面地址跳转到重构后的新页面(重构前的外部链接与收藏不失效)
   - redirects:
       redirect_maps:
@@ -318,3 +319,4 @@ nav:
       - 坐标系: common/coordinates.md
       - 维护保养: common/maintenance.md
       - 术语表与支持: common/reference.md
+      - 文档更新记录: common/release-notes.md

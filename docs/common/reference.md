@@ -60,7 +60,7 @@
 
 ## 文档版本与配套软件 {#doc-version}
 
-文档版本号独立于软件与固件，标在页脚。下表记录各文档发布时的配套版本。本轮最新发布版为 Collector 0.5.0、XTac UMI XR 0.4.6、TacCap SDK 0.5.0、主从夹爪固件 1.3.1、`xense-taccap-lerobot` 0.1.6 与 `lerobot-xense` 0.5.1。升级前请核对[背包版兼容要求](../backpack/versions.md#baseline)或 [PC 版兼容要求](../pc/versions.md#required)。
+文档版本号独立于软件与固件，标在页脚。下表记录各文档发布时的配套版本，每一版改了什么见[文档更新记录](release-notes.md)。本轮最新发布版为 Collector 0.5.0、XTac UMI XR 0.4.6、TacCap SDK 0.5.0、主从夹爪固件 1.3.1、`xense-taccap-lerobot` 0.1.6 与 `lerobot-xense` 0.5.1。升级前请核对[背包版兼容要求](../backpack/versions.md#baseline)或 [PC 版兼容要求](../pc/versions.md#required)。
 
 | 文档版本 | xense-taccap-lerobot（PC 版数采） | XTac UMI XR（头显应用） | XTac UMI Collector（背包版采集单元） | TacCap-Gripper SDK（夹爪 SDK） |
 |---|---|---|---|---|
