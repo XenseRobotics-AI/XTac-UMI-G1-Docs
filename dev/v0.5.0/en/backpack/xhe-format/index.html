@@ -986,7 +986,18 @@
   <a href="#file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        File structure
+        1. File conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Profiles
       
     </span>
   </a>
@@ -997,7 +1008,57 @@
   <a href="#topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Capture modes and topics
+        3. Topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Camera intrinsics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-frame timing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Frames and static transforms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Message definitions
       
     </span>
   </a>
@@ -1008,7 +1069,7 @@
   <a href="#metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Metadata records
+        6. Metadata records
       
     </span>
   </a>
@@ -1019,7 +1080,18 @@
   <a href="#conventions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Conventions
+        7. Time and units
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collector-050" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Collector 0.5.0 versus spec 0.2
       
     </span>
   </a>
@@ -1030,7 +1102,7 @@
   <a href="#derive" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Common conversions
+        9. Common conversions
       
     </span>
   </a>
@@ -1041,7 +1113,7 @@
   <a href="#read" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Reading the file
+        10. Reading the file
       
     </span>
   </a>
@@ -1981,13 +2053,12 @@
 
 
 <h1 id="xhe">XHE data format<a class="headerlink" href="#xhe" title="锚点链接">¶</a></h1>
-<p>From Collector 0.5.0, new projects record in XHE by default: each recording is written directly to one <code>.xhe.mcap</code> file that keeps every sensor at its native rate with the readings as the devices reported them, with no alignment and no derived values. This page describes what the file contains, the units and coordinate frames, and how to get the gripper opening and the tool center point (TCP) pose from it.</p>
+<p>XHE (Xense Human-Experience) is the default recording format from Collector 0.5.0: each recording is written directly to one <code>.xhe.mcap</code> file while it records, holding only the raw layer, the data as the devices gave it, with no alignment and nothing derived. This page is the complete definition of the raw layer for XTac UMI G1 (the UMI grippers), following XHE spec 0.2. For how it differs from the LeRobot / Training MCAP exported from V1 projects, see <a href="../projects-export/">Projects, playback and export</a>.</p>
 <ul>
-<li><strong>Getting the files</strong>: download a ZIP or upload to a remote backend from <a href="../projects-export/#export">task export</a>; see <a href="../projects-export/#raw-mcap">Downloading raw recordings</a>.</li>
-<li><strong>Version</strong>: this page follows XHE spec 0.2, as written by Collector 0.5.0. The spec version of a file is in the <a href="#metadata"><code>xhe.schema</code></a> metadata record.</li>
-<li><strong>Difference from V1</strong>: the LeRobot datasets and Training MCAP exported from V1 projects are aligned to 30Hz with the TCP pose and opening already computed; an XHE file holds only the raw readings, so compute those as in <a href="#derive">Common conversions</a>.</li>
+<li><strong>Getting the files</strong>: download a ZIP or upload to a remote backend from <a href="../projects-export/#export">task export</a>.</li>
+<li><strong>Scope</strong>: this page covers only the raw layer the collector writes. TCP pose, gripper opening, 30Hz alignment and other derived values are not in the file; compute them as in <a href="#derive">Common conversions</a>.</li>
 </ul>
-<h2 id="file">File structure<a class="headerlink" href="#file" title="锚点链接">¶</a></h2>
+<h2 id="file">1. File conventions<a class="headerlink" href="#file" title="锚点链接">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -1997,40 +2068,48 @@
 </thead>
 <tbody>
 <tr>
-<td>Container</td>
-<td><a href="https://mcap.dev">MCAP</a>, one file per recording (start to stop)</td>
+<td>One file per episode</td>
+<td>one recording (start to stop) is one MCAP, written directly while recording, with no intermediate format</td>
+</tr>
+<tr>
+<td>Raw data only</td>
+<td>whatever the device reports is recorded as reported. The only transform is remapping the headset SDK axes to <code>world</code>; no TCP pose, no opening, no alignment</td>
+</tr>
+<tr>
+<td>Native rates</td>
+<td>cameras 30 fps, visuotactile 60 fps, gripper and IMU 100Hz, poses at the headset's report rate; one message per sample, nothing dropped, filled in or resampled; channel metadata <code>time_mapping: native</code></td>
 </tr>
 <tr>
 <td>Message encoding</td>
-<td>protobuf throughout; the message definitions are stored in the file (MCAP schema records), so no separate <code>.proto</code> files are needed to read it</td>
+<td>protobuf throughout, one type per topic. <a href="https://docs.foxglove.dev/docs/visualization/message-schemas/introduction">Foxglove standard types</a> where one exists, <code>xhe.*</code> otherwise (see <a href="#messages">section 5</a>); the message definitions are stored in the file's MCAP schema records</td>
 </tr>
 <tr>
-<td>Message types</td>
-<td><a href="https://docs.foxglove.dev/docs/visualization/message-schemas/introduction">Foxglove standard types</a> where one exists, <code>xhe.*</code> custom types otherwise</td>
+<td>Video</td>
+<td>H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. Collector 0.5.0 uses 2 seconds: every 60 frames for 30 fps cameras, every 120 frames for 60 fps visuotactile</td>
 </tr>
 <tr>
 <td>Compression</td>
-<td>the file is not compressed; the video is already H.264</td>
+<td>the file is not compressed</td>
 </tr>
 <tr>
 <td>Layer</td>
-<td>every channel's metadata carries <code>layer</code>; in an XHE recording all channels are <code>raw</code> (the raw layer: the data as the devices gave it, not processed or derived)</td>
+<td>every channel's metadata carries <code>layer</code>; in an XHE recording all channels are <code>raw</code></td>
 </tr>
 <tr>
-<td>Attachments</td>
-<td>the vendor calibration files, unchanged, under <code>calibration/…</code>; the structured intrinsics are the <code>…/calibration</code> topic of each camera</td>
+<td>Missing values</td>
+<td>fields the device did not report are left unset (proto3 <code>optional</code>; check presence when reading); a missing sample has no message. No 0, -1 or NaN placeholders</td>
 </tr>
 </tbody>
 </table>
-<h2 id="topics">Capture modes and topics<a class="headerlink" href="#topics" title="锚点链接">¶</a></h2>
-<p>The capture mode of a file is the <code>profile</code> in <code>xhe.schema</code>:</p>
+<h2 id="profile">2. Profiles<a class="headerlink" href="#profile" title="锚点链接">¶</a></h2>
+<p>The devices used in a recording are given by the <code>profile</code> in the <code>xhe.schema</code> metadata record, which decides the topics the recording must carry. XTac UMI G1 is product <code>xtac-umi-g1</code>, always soft-synchronized (<code>soft</code>).</p>
 <table>
 <thead>
 <tr>
 <th>Console capture mode</th>
 <th><code>profile</code></th>
 <th>Name written by Collector 0.5.0</th>
-<th>Streams</th>
+<th>Contents</th>
 </tr>
 </thead>
 <tbody>
@@ -2038,190 +2117,1023 @@
 <td>Two grippers</td>
 <td><code>umi</code></td>
 <td><code>umi.dual</code></td>
-<td>2 wrist cameras + 4 visuotactile sensors</td>
+<td>2 grippers, each with 1 wrist fisheye + 2 visuotactile sensors + encoder + IMU; trackers located by the headset, no headset cameras recorded</td>
 </tr>
 <tr>
 <td>Two grippers + headset stereo</td>
 <td><code>umi.pico-stereo</code></td>
 <td><code>umi.dual.head-stereo</code></td>
-<td>adds the headset's left and right cameras, plus the headset pose</td>
+<td><code>umi</code> + headset stereo cameras (1280×960 per eye) + headset pose</td>
 </tr>
 <tr>
 <td>Two grippers + headset right mono</td>
 <td><code>umi.pico-mono</code></td>
 <td><code>umi.dual.head-mono</code></td>
-<td>adds the headset's right camera, plus the headset pose</td>
+<td><code>umi</code> + headset right camera (1920×1440) + headset pose</td>
 </tr>
 </tbody>
 </table>
-<p>In the tables below, <code>{left,right}</code> means one topic per side; <code>{side}</code> likewise.</p>
+<h2 id="topics">3. Topics<a class="headerlink" href="#topics" title="锚点链接">¶</a></h2>
+<p>Topics are named <code>/&lt;modality&gt;/&lt;position&gt;/&lt;part&gt;/&lt;stream&gt;</code>. <code>{left,right}</code> means one topic per side; "Required" and "Optional" are per profile, and "—" means the profile does not carry the topic. The three profiles have 37 (<code>umi</code>), 50 (<code>umi.pico-stereo</code>) and 47 (<code>umi.pico-mono</code>) required topics.</p>
 <p><strong>Cameras and visuotactile sensors</strong></p>
 <table>
 <thead>
 <tr>
 <th>Topic</th>
 <th>Message type</th>
+<th><code>umi</code></th>
+<th><code>pico-stereo</code></th>
+<th><code>pico-mono</code></th>
 <th>Rate</th>
-<th>Content</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>/camera/{left,right}/wrist/video</code></td>
 <td><code>foxglove.CompressedVideo</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
 <td>30 fps</td>
-<td>wrist fisheye, unrectified; resolution as set in the project (640×480 or 1920×1080)</td>
+<td>wrist fisheye, unrectified; 640×480 or 1920×1080 as set in the project</td>
 </tr>
 <tr>
 <td><code>/camera/head/{left,right}/video</code></td>
 <td><code>foxglove.CompressedVideo</code></td>
+<td>—</td>
+<td>Required</td>
+<td>—</td>
 <td>30 fps</td>
-<td>headset stereo fisheye, 1280×960 per eye (stereo mode only)</td>
+<td>headset stereo fisheye, 1280×960 per eye</td>
 </tr>
 <tr>
 <td><code>/camera/head/video</code></td>
 <td><code>foxglove.CompressedVideo</code></td>
+<td>—</td>
+<td>—</td>
+<td>Required</td>
 <td>30 fps</td>
-<td>headset right camera, 1920×1440 (right mono mode only)</td>
-</tr>
-<tr>
-<td><code>/tactile/{left,right}/{finger_left,finger_right}/video</code></td>
-<td><code>foxglove.CompressedVideo</code></td>
-<td>60 fps</td>
-<td>visuotactile image, geometrically rectified and color-corrected, 700×400 by default</td>
+<td>headset right fisheye, 1920×1440</td>
 </tr>
 <tr>
 <td><code>…/calibration</code> for every camera</td>
 <td><code>foxglove.CameraCalibration</code></td>
-<td>1 per recording</td>
-<td>intrinsics, <code>kannala_brandt</code> model (OpenCV fisheye: fx, fy, cx, cy, k1–k4), for that camera's capture resolution; see the notes below</td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+<td>1 per episode</td>
+<td>intrinsics, see <a href="#calibration">Camera intrinsics</a></td>
 </tr>
 <tr>
-<td><code>…/timing</code> for every camera and visuotactile stream</td>
+<td><code>…/timing</code> for every camera</td>
 <td><code>xhe.CameraTiming</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
 <td>one per video frame</td>
-<td>per-frame source frame index; wrist cameras and visuotactile sensors also carry the capture time, host receive time and device timestamp (UVC PTS), headset cameras the frame index only</td>
+<td>per-frame timing, see <a href="#timing">Per-frame timing</a></td>
+</tr>
+<tr>
+<td><code>…/image</code> for every camera</td>
+<td><code>foxglove.RawImage</code> / <code>foxglove.CompressedImage</code></td>
+<td>Optional</td>
+<td>Optional</td>
+<td>Optional</td>
+<td>as the video</td>
+<td>uncompressed frames or per-frame JPEG instead of <code>…/video</code>; which one is in <code>xhe.capture.streams</code></td>
+</tr>
+<tr>
+<td><code>/tactile/{left,right}/{finger_left,finger_right}/video</code></td>
+<td><code>foxglove.CompressedVideo</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+<td>60 fps</td>
+<td>visuotactile image, rectified and color-corrected by the collector, 700×400 by default</td>
+</tr>
+<tr>
+<td><code>…/timing</code> for every visuotactile stream</td>
+<td><code>xhe.CameraTiming</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+<td>60 fps</td>
+<td>per-frame timing</td>
+</tr>
+<tr>
+<td><code>…/image</code> for every visuotactile stream</td>
+<td><code>foxglove.RawImage</code> / <code>foxglove.CompressedImage</code></td>
+<td>Optional</td>
+<td>Optional</td>
+<td>Optional</td>
+<td>60 fps</td>
+<td>as above</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>Wrist intrinsics</strong>: the calibration stored in the gripper for the capture resolution (640×480 and 1920×1080 are stored separately). When the gripper has none for that resolution, that side has no <code>…/calibration</code>, and <code>xhe.devices</code> notes it.</li>
-<li><strong>Headset intrinsics</strong>: the headset reports PICO's equiDis62 model; Collector refits it to <code>kannala_brandt</code>. The reported model and coefficients and the fit error stay in the channel metadata.</li>
-<li>Visuotactile images are already rectified and have no <code>…/calibration</code>.</li>
-</ul>
-<p><strong>Poses</strong></p>
+<p><strong>Poses and motion</strong></p>
 <table>
 <thead>
 <tr>
 <th>Topic</th>
 <th>Message type</th>
-<th>Content</th>
+<th><code>umi</code></th>
+<th><code>pico-stereo</code></th>
+<th><code>pico-mono</code></th>
+<th>Rate</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>/pose/{left,right}/tracker</code></td>
 <td><code>foxglove.PoseInFrame</code></td>
-<td>pose of the tracker body on the gripper, in <code>world</code>; <strong>not the TCP</strong>, see <a href="#derive">Common conversions</a></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+<td>native</td>
+<td>pose of the tracker body on the gripper, parent <code>world</code>, child <code>{left,right}_tracker</code>; not the TCP</td>
+</tr>
+<tr>
+<td><code>/pose/{left,right}/tracker/tracking</code></td>
+<td><code>xhe.TrackingState</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+<td>as the pose</td>
+<td>tracking state of each pose sample; the tracker confidence 0–4 is kept as <code>device_confidence</code></td>
 </tr>
 <tr>
 <td><code>/pose/head</code></td>
 <td><code>foxglove.PoseInFrame</code></td>
-<td>headset pose (modes with the headset)</td>
+<td>—</td>
+<td>Required</td>
+<td>Required</td>
+<td>native</td>
+<td>headset pose, parent <code>world</code>, child <code>head</code></td>
 </tr>
 <tr>
-<td><code>/velocity/{left,right}/tracker</code>, <code>/velocity/head</code></td>
-<td><code>xhe.Twist</code></td>
-<td>linear and angular velocity, as the headset SDK reported them</td>
-</tr>
-<tr>
-<td><code>/acceleration/{left,right}/tracker</code>, <code>/acceleration/head</code></td>
-<td><code>xhe.Accel</code></td>
-<td>linear and angular acceleration, as the headset SDK reported them</td>
-</tr>
-<tr>
-<td><code>…/tracking</code> for every pose topic</td>
+<td><code>/pose/head/tracking</code></td>
 <td><code>xhe.TrackingState</code></td>
-<td>per-sample tracking state; the tracker confidence 0–4 is kept as <code>device_confidence</code></td>
+<td>—</td>
+<td>Required</td>
+<td>Required</td>
+<td>as the pose</td>
+<td>tracking state of the headset pose</td>
+</tr>
+<tr>
+<td><code>/pose/head_&lt;source&gt;</code></td>
+<td><code>foxglove.PoseInFrame</code></td>
+<td>Optional</td>
+<td>Optional</td>
+<td>Optional</td>
+<td>native</td>
+<td>the same quantity from another source</td>
+</tr>
+<tr>
+<td><code>/velocity/{left,right}/tracker</code></td>
+<td><code>xhe.Twist</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+<td>native</td>
+<td>tracker linear and angular velocity as the headset SDK reported them, <code>frame_id = world</code></td>
+</tr>
+<tr>
+<td><code>/velocity/head</code></td>
+<td><code>xhe.Twist</code></td>
+<td>—</td>
+<td>Required</td>
+<td>Required</td>
+<td>native</td>
+<td>headset velocity</td>
+</tr>
+<tr>
+<td><code>/acceleration/{left,right}/tracker</code></td>
+<td><code>xhe.Accel</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+<td>native</td>
+<td>tracker linear and angular acceleration as the headset SDK reported them</td>
+</tr>
+<tr>
+<td><code>/acceleration/head</code></td>
+<td><code>xhe.Accel</code></td>
+<td>—</td>
+<td>Required</td>
+<td>Required</td>
+<td>native</td>
+<td>headset acceleration</td>
 </tr>
 <tr>
 <td><code>/tf_static</code></td>
 <td><code>foxglove.FrameTransforms</code></td>
-<td>all fixed extrinsics, one message at the start of the recording</td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+<td>1 per episode</td>
+<td>all fixed extrinsics, see <a href="#tf">Static transforms</a></td>
 </tr>
 </tbody>
 </table>
-<p>Poses and velocities are recorded at the headset's native report rate, one message per sample.</p>
+<p>Velocities and accelerations are recorded as read; zeros while a device is still are real readings.</p>
 <p><strong>Grippers</strong></p>
 <table>
 <thead>
 <tr>
 <th>Topic</th>
 <th>Message type</th>
+<th><code>umi</code></th>
+<th><code>pico-stereo</code></th>
+<th><code>pico-mono</code></th>
 <th>Rate</th>
-<th>Content</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>/gripper/{left,right}/state</code></td>
 <td><code>foxglove.JointStates</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
 <td>100Hz</td>
-<td>encoder reading: one joint <code>{side}_gripper</code> with <code>position</code> (rad) and <code>velocity</code> (rad/s)</td>
+<td>encoder reading: one joint <code>{left,right}_gripper</code>, <code>position</code> (rad) and <code>velocity</code> (rad/s) as measured</td>
 </tr>
 <tr>
 <td><code>/imu/{left,right}/gripper</code></td>
 <td><code>xhe.Imu</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
 <td>100Hz</td>
-<td>gripper IMU in the sensor frame <code>{side}_gripper_imu</code>; scale factors in the channel metadata <code>accel_scale</code>, <code>gyro_scale</code></td>
+<td>gripper IMU, <code>frame_id = {left,right}_gripper_imu</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Companion topics</strong>: the gripper state, the IMU and every pose / velocity / acceleration topic each have a <code>&lt;topic&gt;/device</code> (<code>xhe.DeviceStamp</code>), one message per message of the original topic, holding the device clock, sample counter and status bits; the clock name and unit are in the channel metadata <code>device_clock</code>. You only need them for timing analysis.</p>
-<p><strong>Optional topics</strong>: <code>/devices/status</code> (<code>xhe.DeviceStatus</code>, device connection and battery, written on change) and <code>/events/operator</code> (<code>xhe.Event</code>, operator marks; none in current recordings).</p>
-<h2 id="metadata">Metadata records<a class="headerlink" href="#metadata" title="锚点链接">¶</a></h2>
-<p>MCAP metadata records hold strings only; structured values are stored as JSON strings.</p>
+<p><strong>Device companion topics</strong>: every stream whose device reports a clock or counter has a <code>&lt;topic&gt;/device</code> (<code>xhe.DeviceStamp</code>), one message per message of the original topic, with the same timestamp.</p>
 <table>
 <thead>
 <tr>
-<th>Record</th>
-<th>Common keys</th>
+<th>Topic</th>
+<th><code>umi</code></th>
+<th><code>pico-stereo</code></th>
+<th><code>pico-mono</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/gripper/{left,right}/state/device</code>, <code>/imu/{left,right}/gripper/device</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>/pose/{left,right}/tracker/device</code>, <code>/velocity/{left,right}/tracker/device</code>, <code>/acceleration/{left,right}/tracker/device</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>/pose/head/device</code>, <code>/velocity/head/device</code>, <code>/acceleration/head/device</code></td>
+<td>—</td>
+<td>Required</td>
+<td>Required</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Other optional topics</strong></p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Message type</th>
+<th>Rate</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>xhe.schema</code></td>
-<td><code>version</code>, <code>profile</code>, <code>product</code></td>
-<td>spec version, capture mode (see <a href="#topics">the table above</a>) and product <code>xtac-umi-g1</code>. Collector 0.5.0 may write <code>version</code> 0.1 and omit <code>product</code>; for UMI the content is the same as 0.2</td>
+<td><code>/devices/status</code></td>
+<td><code>xhe.DeviceStatus</code></td>
+<td>on change</td>
+<td>connection and battery of each device</td>
 </tr>
 <tr>
-<td><code>xhe.episode</code></td>
-<td><code>episode_id</code>, <code>project_id</code>, <code>task_id</code>, <code>task_name</code>, <code>started_at_ns</code>, <code>duration_ns</code></td>
-<td>the project and task the recording belongs to, its start time and duration</td>
+<td><code>/events/operator</code></td>
+<td><code>xhe.Event</code></td>
+<td>sparse</td>
+<td>operator marks (such as a gripper button <code>subtask_start</code>); none in current recordings</td>
 </tr>
 <tr>
-<td><code>xhe.capture</code></td>
-<td><code>capture_mode</code>, <code>sync_mode</code>, <code>streams</code>, <code>headset_mount</code></td>
-<td><code>streams</code> is JSON with each stream's resolution, frame rate and codec; <code>sync_mode</code> is <code>soft</code> (each stream sampled on its own clock, no hardware sync)</td>
+<td><code>/time/clock/&lt;domain&gt;</code></td>
+<td><code>xhe.ClockPair</code></td>
+<td>1–30Hz</td>
+<td>raw clock comparison samples</td>
 </tr>
 <tr>
-<td><code>xhe.devices</code></td>
-<td><code>devices</code></td>
-<td>JSON list, one entry per device: serial number, model, firmware and software versions; the <code>device_id</code> in channel metadata points here</td>
-</tr>
-<tr>
-<td><code>xhe.calibration</code></td>
-<td><code>grippers</code>, <code>tracker_to_tcp</code></td>
-<td><code>grippers</code> has one entry per side including <code>gripper_open_rad</code> (encoder travel from closed to fully open), used to compute the opening</td>
+<td><code>/audio/head</code></td>
+<td><code>foxglove.RawAudio</code></td>
+<td>chunked</td>
+<td>raw PCM, only when the device provides it</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition warning">
-<p class="admonition-title">Remove device details and handle faces before sharing</p>
-<p><code>xhe.devices</code> and the channel metadata carry device serial numbers, and the wrist and headset images are not face-masked. Remove or replace this information and process the images before passing files to third parties or publishing them.</p>
-</div>
-<h2 id="conventions">Conventions<a class="headerlink" href="#conventions" title="锚点链接">¶</a></h2>
+<h3 id="calibration">Camera intrinsics<a class="headerlink" href="#calibration" title="锚点链接">¶</a></h3>
+<ul>
+<li><strong>Model</strong>: always <code>kannala_brandt</code> (OpenCV fisheye: fx, fy, cx, cy, k1–k4), for the camera's capture resolution, so Foxglove and OpenCV undistort them directly.</li>
+<li><strong>Wrist</strong>: the calibration stored in the gripper for the capture resolution (640×480 and 1920×1080 are stored separately and never converted into each other). When the gripper has none for that resolution, that side has no <code>…/calibration</code>, noted under <code>unavailable</code> in <code>xhe.devices</code>.</li>
+<li><strong>Headset</strong>: the headset reports PICO's equiDis62 model; the collector refits it to <code>kannala_brandt</code> over the field of view the image covers. The reported model, coefficients and fit error stay in the channel metadata <code>reported_distortion_model</code>, <code>reported_distortion_coefficients</code> and <code>kannala_brandt_refit</code>, and the vendor file is attached.</li>
+<li><strong>Visuotactile</strong>: the images are already rectified and have no <code>…/calibration</code>.</li>
+</ul>
+<h3 id="timing">Per-frame timing<a class="headerlink" href="#timing" title="锚点链接">¶</a></h3>
+<p><code>…/timing</code> matches the video frame for frame. Wrist cameras and visuotactile sensors give the source frame index, the capture time mapped from the UVC timestamp to the host clock, the host dequeue time and the raw UVC value; headset cameras give the frame index only.</p>
+<h2 id="frames">4. Frames and static transforms<a class="headerlink" href="#frames" title="锚点链接">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>world</code></td>
+<td>each recording's own world frame, Z up, right-handed; the tracking system's session world frame (frozen when XTac UMI XR starts, see <a href="../../common/coordinates/">Coordinate frames</a>). Different recordings' <code>world</code> frames are not guaranteed to match</td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>child frame of the headset pose</td>
+</tr>
+<tr>
+<td><code>{left,right}_tracker</code></td>
+<td>body frame of the tracker on the gripper</td>
+</tr>
+<tr>
+<td><code>{left,right}_tcp</code></td>
+<td>gripper tool center point (TCP)</td>
+</tr>
+<tr>
+<td><code>{left,right}_gripper_imu</code></td>
+<td>gripper IMU sensor frame, axes as the sensor reports them</td>
+</tr>
+<tr>
+<td><code>&lt;camera&gt;_optical</code></td>
+<td>camera optical frame: X right, Y down, Z forward; <code>&lt;camera&gt;</code> is the topic's position and part joined by <code>_</code>, such as <code>left_wrist_optical</code>, <code>head_left_optical</code>, <code>head_optical</code></td>
+</tr>
+</tbody>
+</table>
+<p><span id="tf"></span>
+<code>/tf_static</code> carries one message at the start of the recording with these transforms (<code>T_parent_child</code>, meters, quaternion x, y, z, w):</p>
+<table>
+<thead>
+<tr>
+<th>Parent → child</th>
+<th><code>umi</code></th>
+<th><code>pico-stereo</code></th>
+<th><code>pico-mono</code></th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{left,right}_tracker</code> → <code>{left,right}_tcp</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+<td>each gripper's tracker-to-TCP calibration, as used at the start of the recording</td>
+</tr>
+<tr>
+<td><code>{left,right}_tcp</code> → <code>{left,right}_wrist_optical</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+<td>design values from the gripper model (<a href="https://github.com/XenseRobotics-AI/XTac-UMI-Description">XTac-UMI-Description</a>), not a per-unit calibration</td>
+</tr>
+<tr>
+<td><code>head</code> → <code>head_{left,right}_optical</code></td>
+<td>—</td>
+<td>Required</td>
+<td>—</td>
+<td>camera extrinsics reported by the headset, converted into <code>head</code></td>
+</tr>
+<tr>
+<td><code>head</code> → <code>head_optical</code></td>
+<td>—</td>
+<td>—</td>
+<td>Required</td>
+<td>as above</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">5. Message definitions<a class="headerlink" href="#messages" title="锚点链接">¶</a></h2>
+<p><strong>Foxglove standard types</strong>: <code>CompressedVideo</code>, <code>CameraCalibration</code>, <code>RawImage</code>, <code>CompressedImage</code>, <code>PoseInFrame</code>, <code>FrameTransforms</code>, <code>JointStates</code>, <code>RawAudio</code>; fields in the <a href="https://docs.foxglove.dev/docs/visualization/message-schemas/introduction">Foxglove documentation</a>.</p>
+<p><strong><code>xhe.*</code> custom types</strong> (<code>optional</code> fields may be unset; check presence when reading):</p>
+<p><code>xhe.CameraTiming</code>: per-frame timing of one camera or visuotactile stream, one per image message.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>equals the image's timestamp</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>frame_index</code></td>
+<td>optional uint64</td>
+<td>0-based index of the source frame in this stream's raw recording</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>capture_time</code></td>
+<td>optional Timestamp</td>
+<td>capture time of the source frame on the host clock (mapped from the device time); unset without a device time</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>receive_time</code></td>
+<td>optional Timestamp</td>
+<td>time the host received (dequeued) the source frame</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>device_time</code></td>
+<td>optional uint64</td>
+<td>raw device clock (UVC PTS, wraps); clock and unit in channel metadata <code>device_clock</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>repeated</code></td>
+<td>optional bool</td>
+<td>this image repeats the previous image's source frame (re-timed channels only)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>trigger_index</code></td>
+<td>optional uint64</td>
+<td>hardware trigger pulse index; UMI cameras have no hardware trigger and leave it unset</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>exposure_us</code></td>
+<td>optional uint32</td>
+<td>exposure time reported by the device (µs)</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.TrackingState</code>: tracking state of one tracked body, one per pose message.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>equals the pose's timestamp</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>child_frame_id</code></td>
+<td>string</td>
+<td>the tracked body</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>state</code></td>
+<td>optional State</td>
+<td><code>TRACKING</code> (1, pose valid), <code>LIMITED</code> (2, degraded), <code>LOST</code> (3), <code>INITIALIZING</code> (4); mapped from the device codes with channel metadata <code>state_map</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>valid</code></td>
+<td>optional bool</td>
+<td>device-reported valid flag</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>quality</code></td>
+<td>optional double</td>
+<td>device-reported quality score, 0–1</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>device_status</code></td>
+<td>optional int32</td>
+<td>device-native status code</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>device_confidence</code></td>
+<td>optional int32</td>
+<td>device-native confidence code (PICO tracker 0–4)</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.DeviceStamp</code>: what the device reported about one sample, for timing provenance, one per message of the original topic.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>equals the paired message's timestamp</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>receive_time</code></td>
+<td>optional Timestamp</td>
+<td>host receive time</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>device_time</code></td>
+<td>optional uint64</td>
+<td>raw device clock; clock and unit in channel metadata <code>device_clock</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>sequence</code></td>
+<td>optional uint64</td>
+<td>device sample counter</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>flags</code></td>
+<td>optional uint32</td>
+<td>device-reported status bits; meaning in channel metadata <code>flags</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>query_begin_time</code></td>
+<td>optional uint64</td>
+<td>start of the query window of a query-type device (PICO SDK); clock in channel metadata <code>query_clock</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>query_end_time</code></td>
+<td>optional uint64</td>
+<td>end of the query window</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.Imu</code>: inertial measurement in the sensor frame <code>frame_id</code>; field names follow ROS <code>sensor_msgs/Imu</code>.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>sample time</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>frame_id</code></td>
+<td>string</td>
+<td>sensor frame</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>linear_acceleration</code></td>
+<td>optional Vector3</td>
+<td>m/s²</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>angular_velocity</code></td>
+<td>optional Vector3</td>
+<td>rad/s</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>magnetic_field</code></td>
+<td>optional Vector3</td>
+<td>T</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>temperature</code></td>
+<td>optional double</td>
+<td>°C</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>linear_acceleration_raw</code></td>
+<td>optional Vector3i</td>
+<td>raw device counts</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>angular_velocity_raw</code></td>
+<td>optional Vector3i</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>magnetic_field_raw</code></td>
+<td>optional Vector3i</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>temperature_raw</code></td>
+<td>optional sint32</td>
+<td>as above</td>
+</tr>
+</tbody>
+</table>
+<p>Count-to-unit factors are in the channel metadata (<code>accel_scale</code>, <code>gyro_scale</code> and so on): physical value = raw count × factor.</p>
+<p><code>xhe.Twist</code> / <code>xhe.Accel</code>: velocity / acceleration of the body <code>child_frame_id</code>, expressed in <code>frame_id</code> (<code>frame_id = world</code> gives world-frame values).</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>sample time</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>frame_id</code></td>
+<td>string</td>
+<td>frame the values are expressed in</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>child_frame_id</code></td>
+<td>string</td>
+<td>the moving body</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>linear</code></td>
+<td>optional Vector3</td>
+<td>Twist: m/s; Accel: m/s²</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>angular</code></td>
+<td>optional Vector3</td>
+<td>Twist: rad/s; Accel: rad/s²</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.Event</code>: a discrete event.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>event time</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>kind</code></td>
+<td>string</td>
+<td><code>subtask_start</code> or <code>operator_tag</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>source</code></td>
+<td>optional string</td>
+<td>source, such as <code>gripper_button</code>, <code>ui</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>label</code></td>
+<td>optional string</td>
+<td>label</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>metadata</code></td>
+<td>repeated KeyValuePair</td>
+<td>everything else (<code>subtask_id</code>, <code>sequence</code>, <code>side</code>, <code>key_id</code> and so on)</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.DeviceStatus</code>: slow-changing state of one device, written on change.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>time of the change</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>device_id</code></td>
+<td>string</td>
+<td>the device in <code>xhe.devices</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>connected</code></td>
+<td>optional bool</td>
+<td>connected or not</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>battery_level</code></td>
+<td>optional int32</td>
+<td>device-native battery level</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.ClockPair</code>: one raw clock comparison sample, the host monotonic clock against another clock domain.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>monotonic_ns</code></td>
+<td>uint64</td>
+<td>host monotonic clock</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>reference_ns</code></td>
+<td>uint64</td>
+<td>the other clock</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>domain</code></td>
+<td>string</td>
+<td>clock kind: <code>utc</code>, <code>device</code> and so on</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>source</code></td>
+<td>string</td>
+<td>the device or protocol that produced the pair</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.Vector3i</code>: <code>x</code>, <code>y</code>, <code>z</code>, all sint32.</p>
+<h2 id="metadata">6. Metadata records<a class="headerlink" href="#metadata" title="锚点链接">¶</a></h2>
+<p>MCAP metadata records hold strings only; structured values are JSON strings (marked "JSON" below). The collector writes five records:</p>
+<p><code>xhe.schema</code> (written at capture, never rewritten)</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td>yes</td>
+<td>spec version</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td>yes</td>
+<td>see <a href="#profile">section 2</a></td>
+</tr>
+<tr>
+<td><code>product</code></td>
+<td>no</td>
+<td>product name <code>xtac-umi-g1</code>; taken from the profile when absent</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.episode</code></p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>episode_id</code></td>
+<td>yes</td>
+<td>unique ID of this recording</td>
+</tr>
+<tr>
+<td><code>collector_device_id</code></td>
+<td>yes</td>
+<td>the collection unit that recorded it: the <code>device_id</code> of the <code>host</code> entry in <code>xhe.devices</code> (its burned-in product serial number)</td>
+</tr>
+<tr>
+<td><code>project_id</code>, <code>task_id</code></td>
+<td>yes</td>
+<td>the project and task it belongs to</td>
+</tr>
+<tr>
+<td><code>started_at_ns</code>, <code>duration_ns</code></td>
+<td>yes</td>
+<td>start time (Unix nanoseconds) and duration</td>
+</tr>
+<tr>
+<td><code>task_name</code>, <code>prompt</code>, <code>operator_id</code>, <code>scene_id</code>, <code>success</code>, <code>primary_hand</code>, <code>quality_score</code>, <code>contact_frac_left</code>, <code>contact_frac_right</code></td>
+<td>no</td>
+<td>task name, instruction, anonymized collector ID and so on</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.capture</code></p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capture_mode</code></td>
+<td>yes</td>
+<td>capture mode</td>
+</tr>
+<tr>
+<td><code>sync_mode</code></td>
+<td>yes</td>
+<td><code>soft</code> for UMI: each stream is sampled on its own clock and matched by time; offsets are not corrected in the file</td>
+</tr>
+<tr>
+<td><code>streams</code></td>
+<td>yes</td>
+<td>JSON: each stream's resolution, frame rate, codec and container (<code>video</code> / <code>image</code>)</td>
+</tr>
+<tr>
+<td><code>settings_fingerprint</code></td>
+<td>yes</td>
+<td>fingerprint of the capture settings</td>
+</tr>
+<tr>
+<td><code>headset_mount</code>, <code>export_quality</code></td>
+<td>no</td>
+<td>headset mounting, export quality</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.devices</code></p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>devices</code></td>
+<td>yes</td>
+<td>JSON list, one entry per device taking part in the capture, as the device reported it at the start of the recording</td>
+</tr>
+</tbody>
+</table>
+<p>Fields of each entry: <code>device_id</code> (required, serial number; channel metadata <code>device_id</code> points here), <code>kind</code> (required: <code>host</code>, <code>gripper</code>, <code>tracker</code>, <code>headset</code>, <code>camera</code>, <code>tactile_sensor</code>), <code>model</code> (required), <code>serial_number</code> (required), <code>firmware</code> (required, JSON: name → version), <code>software</code> (JSON), <code>position</code>, <code>parent</code>, <code>vendor</code>, <code>hardware_version</code>, <code>identity</code> (JSON), <code>bus</code> (JSON), <code>unavailable</code> (required fields the device does not expose).</p>
+<ul>
+<li><strong>Every UMI recording lists</strong>: 1 host, 2 grippers, 2 wrist cameras, 4 visuotactile sensors, 1 headset and 2 trackers.</li>
+<li><strong>Firmware includes at least</strong>: host <code>system_image</code>, <code>bsp</code>; gripper <code>gripper</code> (such as 1.3.1.0); cameras and visuotactile sensors <code>usb_release</code> (the USB descriptor's bcdDevice); headset <code>system</code>, <code>pui</code>.</li>
+<li><strong>Software includes at least</strong>: host <code>collector</code>, <code>collector_commit</code>, <code>taccap_core</code>, <code>os</code>, <code>kernel</code>, <code>rockchip_mpp</code>, <code>rga</code>; headset <code>capture_app</code>.</li>
+</ul>
+<p><code>xhe.calibration</code> (frozen at the start of the recording: the values the device used)</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grippers</code></td>
+<td>yes</td>
+<td>JSON: per side <code>{side, gripper_open_rad, gripper_closed_rad, source, calibrated_at}</code>; <code>gripper_open_rad</code> is the encoder travel from closed to fully open</td>
+</tr>
+<tr>
+<td><code>tracker_to_tcp</code></td>
+<td>no</td>
+<td>JSON: per side, the tracker-to-TCP extrinsic and its source; read the value from <code>/tf_static</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Channel metadata</strong> (string keys and values):</p>
+<table>
+<thead>
+<tr>
+<th>Channels</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All channels</td>
+<td><code>layer</code> (required)</td>
+</tr>
+<tr>
+<td>Video (<code>CompressedVideo</code>)</td>
+<td><code>width</code>, <code>height</code>, <code>codec</code>, <code>nominal_fps</code>, <code>sensor_sn</code>, <code>role</code>, <code>source_name</code>, <code>time_mapping</code></td>
+</tr>
+<tr>
+<td>Visuotactile</td>
+<td><code>tactile_type</code>, <code>technology</code>, <code>sensor</code>, <code>area</code></td>
+</tr>
+<tr>
+<td>Raw sensor channels and their <code>…/device</code></td>
+<td><code>device_id</code> (required, points into <code>xhe.devices</code>), <code>device_clock</code>, <code>flags</code>, <code>query_clock</code></td>
+</tr>
+<tr>
+<td>IMU</td>
+<td><code>accel_range</code>, <code>gyro_range</code>, <code>accel_scale</code>, <code>gyro_scale</code>, <code>factory_calibration_applied</code>, <code>rate_hz</code></td>
+</tr>
+<tr>
+<td>Gripper state</td>
+<td><code>joint_order</code>, <code>oxt_slots</code></td>
+</tr>
+<tr>
+<td>Poses</td>
+<td><code>source</code>, <code>primary</code>, <code>world_frame</code> (always <code>world</code>), <code>child_frame</code></td>
+</tr>
+<tr>
+<td>Velocities and accelerations</td>
+<td><code>source</code></td>
+</tr>
+<tr>
+<td>Tracking state</td>
+<td><code>state_map</code> (JSON: device code → <code>TrackingState.State</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Attachments</strong>: <code>calibration/&lt;file&gt;</code> (vendor calibration files unchanged; the structured copy is the <code>…/calibration</code> topic) and <code>tactile/{left,right}/{finger_left,finger_right}/color_grid.json</code> (the color-correction grid the collector used when rectifying the visuotactile images).</p>
+<h2 id="conventions">7. Time and units<a class="headerlink" href="#conventions" title="锚点链接">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -2231,78 +3143,46 @@
 </thead>
 <tbody>
 <tr>
-<td>Time</td>
-<td><code>log_time</code> = the message's <code>timestamp</code> = the sample time (host wall clock, Unix nanoseconds); <code>publish_time</code> = when the host received it</td>
-</tr>
-<tr>
-<td>Rate</td>
-<td>every stream at its native rate, one message per frame (sample), nothing dropped, filled in or resampled; channel metadata <code>time_mapping: native</code></td>
-</tr>
-<tr>
-<td>Sync</td>
-<td>soft sync: align streams by sample time; offsets are not corrected in the file</td>
+<td>Timestamps</td>
+<td><code>log_time</code> = the message's <code>timestamp</code> = sample time (host wall clock, Unix nanoseconds); <code>publish_time</code> = when the host received it; device clocks are in <code>…/timing</code> and <code>…/device</code></td>
 </tr>
 <tr>
 <td>Units</td>
-<td>m, rad, rad/s, m/s², ns; except fields whose name carries a unit suffix (such as <code>_us</code>)</td>
+<td>m, rad, N, Nm, ns; except fields whose name carries a unit suffix (<code>_us</code>, <code>_mm</code> and so on)</td>
 </tr>
 <tr>
 <td>Quaternions</td>
-<td>x, y, z, w order</td>
-</tr>
-<tr>
-<td>World frame <code>world</code></td>
-<td>Z up, right-handed: the world frame frozen when XTac UMI XR starts, see <a href="../../common/coordinates/">Coordinate frames</a>. Unlike V1 exports, XHE does not move the origin to the headset at the start of each recording</td>
+<td>x, y, z, w</td>
 </tr>
 <tr>
 <td>Transforms</td>
-<td><code>T_parent_child</code> is the child frame's pose in the parent frame, p_parent = T · p_child</td>
+<td><code>T_parent_child</code> = the child frame's pose in the parent frame, p_parent = T · p_child; chained as <code>T_world_left_tcp = T_world_left_tracker · T_left_tracker_left_tcp</code></td>
 </tr>
 <tr>
-<td>Camera optical frames</td>
-<td><code>&lt;camera&gt;_optical</code>: X right, Y down, Z forward, such as <code>left_wrist_optical</code>, <code>head_left_optical</code></td>
-</tr>
-<tr>
-<td>Video</td>
-<td>H.264, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, decodable from the start of the file. One keyframe every 2 seconds: every 60 frames for 30 fps cameras, every 120 frames for 60 fps visuotactile</td>
-</tr>
-<tr>
-<td>Missing values</td>
-<td>fields the device did not report are left unset, and a missing sample has no message; no 0, -1 or NaN placeholders</td>
+<td>Device IDs</td>
+<td>the host's burned-in product serial number (such as <code>TCGU01A44A0053B</code>); every other device by its own serial number</td>
 </tr>
 </tbody>
 </table>
-<p>Fixed extrinsics in <code>/tf_static</code>:</p>
-<table>
-<thead>
-<tr>
-<th>Parent → child</th>
-<th>Source</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>{side}_tracker</code> → <code>{side}_tcp</code></td>
-<td>the tracker-to-gripper-tip extrinsic in use at the start of the recording</td>
-</tr>
-<tr>
-<td><code>{side}_tcp</code> → <code>{side}_wrist_optical</code></td>
-<td>design values from the gripper model, see <a href="https://github.com/XenseRobotics-AI/XTac-UMI-Description">XTac-UMI-Description</a></td>
-</tr>
-<tr>
-<td><code>head</code> → <code>head_{left,right}_optical</code> or <code>head_optical</code></td>
-<td>camera extrinsics reported by the headset (modes with the headset)</td>
-</tr>
-</tbody>
-</table>
-<h2 id="derive">Common conversions<a class="headerlink" href="#derive" title="锚点链接">¶</a></h2>
-<p>XHE records device readings only; compute these two yourself:</p>
+<h2 id="collector-050">8. Collector 0.5.0 versus spec 0.2<a class="headerlink" href="#collector-050" title="锚点链接">¶</a></h2>
+<ul>
+<li><code>xhe.schema.profile</code> carries the earlier names (see <a href="#profile">section 2</a>) and <code>product</code> is not written; <code>version</code> may be 0.1. For UMI the recorded content is the same as 0.2.</li>
+<li>The gripper IMU channel metadata carries <code>accel_scale</code>, <code>gyro_scale</code>, <code>rate_hz</code>, <code>mag_scale</code> and <code>temperature_scale</code>, but not <code>accel_range</code>, <code>gyro_range</code> or <code>factory_calibration_applied</code>.</li>
+<li>Headset camera <code>…/timing</code> carries the frame index only.</li>
+<li><code>/events/operator</code> has no messages yet.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Remove device details and handle faces before sharing</p>
+<p><code>xhe.devices</code> and the channel metadata carry device serial numbers, and the wrist and headset images are not face-masked. Remove or replace this information and process the images before passing files to third parties or publishing them.</p>
+</div>
+<h2 id="derive">9. Common conversions<a class="headerlink" href="#derive" title="锚点链接">¶</a></h2>
 <ul>
 <li><strong>Gripper opening</strong> (0 = closed, 1 = fully open): <code>opening = position / gripper_open_rad</code>, with <code>position</code> from <code>/gripper/{side}/state</code> and <code>gripper_open_rad</code> from the same side's entry in <code>xhe.calibration</code>.</li>
 <li><strong>TCP pose</strong>: <code>T_world_tcp = T_world_tracker · T_tracker_tcp</code>, with <code>T_world_tracker</code> from <code>/pose/{side}/tracker</code> and <code>T_tracker_tcp</code> from the <code>{side}_tracker</code> → <code>{side}_tcp</code> entry in <code>/tf_static</code>. The TCP linear velocity is <code>v_tcp = v_tracker + ω × (p_tcp − p_tracker)</code>; the angular velocity equals the tracker's.</li>
+<li><strong>Common grid</strong>: the streams run at different rates; for a common grid such as 30Hz, interpolate or take the nearest frame by <code>log_time</code>.</li>
 </ul>
-<h2 id="read">Reading the file<a class="headerlink" href="#read" title="锚点链接">¶</a></h2>
-<p><strong>Foxglove</strong>: open the <code>.xhe.mcap</code> directly; videos, poses and <code>/tf_static</code> are recognized. Choose <code>world</code> as the display frame to see both hands and the headset.</p>
+<h2 id="read">10. Reading the file<a class="headerlink" href="#read" title="锚点链接">¶</a></h2>
+<p><strong>Foxglove</strong>: open the <code>.xhe.mcap</code> directly; videos, poses and <code>/tf_static</code> are recognized. Choose <code>world</code> as the display frame.</p>
 <p><strong>Python</strong>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>mcap<span class="w"> </span>mcap-protobuf-support<span class="w"> </span>numpy<span class="w"> </span>scipy
 </span></code></pre></div>
@@ -2342,7 +3222,6 @@
 </span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>        <span class="n">t_world_tcp</span> <span class="o">=</span> <span class="n">to_mat</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">msg</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">orientation</span><span class="p">)</span> <span class="o">@</span> <span class="n">t_tracker_tcp</span>
 </span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">log_time</span><span class="p">,</span> <span class="n">t_world_tcp</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 </span></code></pre></div>
-<p>The streams run at different rates; when you need a common grid (such as 30Hz training data), interpolate or take the nearest frame by <code>log_time</code>.</p>
 
 
 

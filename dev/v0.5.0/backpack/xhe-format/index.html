@@ -986,7 +986,18 @@
   <a href="#file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        文件结构
+        1. 文件约定
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Profile
       
     </span>
   </a>
@@ -997,7 +1008,57 @@
   <a href="#topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        采集模式与话题
+        3. 话题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 话题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相机内参
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        逐帧时序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 坐标系与静态变换
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 消息定义
       
     </span>
   </a>
@@ -1008,7 +1069,7 @@
   <a href="#metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
-        元数据记录
+        6. 元数据记录
       
     </span>
   </a>
@@ -1019,7 +1080,18 @@
   <a href="#conventions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        约定
+        7. 时间与单位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collector-050" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Collector 0.5.0 与规格 0.2 的差异
       
     </span>
   </a>
@@ -1030,7 +1102,7 @@
   <a href="#derive" class="md-nav__link">
     <span class="md-ellipsis">
       
-        常用换算
+        9. 常用换算
       
     </span>
   </a>
@@ -1041,7 +1113,7 @@
   <a href="#read" class="md-nav__link">
     <span class="md-ellipsis">
       
-        读取
+        10. 读取
       
     </span>
   </a>
@@ -1981,13 +2053,12 @@
 
 
 <h1 id="xhe">XHE 数据格式<a class="headerlink" href="#xhe" title="锚点链接">¶</a></h1>
-<p>Collector 0.5.0 起，新建项目默认用 XHE 录制：每条录制直接写成一个 <code>.xhe.mcap</code> 文件，保留各路传感器的原生频率与设备读数，不对齐、不换算。本页说明这个文件里有什么、各量的单位和坐标系，以及怎么读出夹爪开合度和末端（TCP）位姿。</p>
+<p>XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：每条录制在录制时直接写成一个 <code>.xhe.mcap</code> 文件，只含原始层，即如实记录设备给出的数据，不对齐、不推算。本页是 XTac UMI G1（UMI 夹爪）原始层的完整定义，依据 XHE 规格 0.2；与 V1 项目导出的 LeRobot / Training MCAP 的区别见<a href="../projects-export/">项目、回放与导出</a>。</p>
 <ul>
-<li><strong>怎么拿到</strong>：在<a href="../projects-export/#export">任务导出</a>里下载 ZIP 或上传到远端，见<a href="../projects-export/#raw-mcap">下载原始录制</a>。</li>
-<li><strong>版本</strong>：本页按 XHE 规格 0.2 编写，对应 Collector 0.5.0。文件里的规格版本见元数据记录 <a href="#metadata"><code>xhe.schema</code></a>。</li>
-<li><strong>和 V1 的区别</strong>：V1 项目导出的 LeRobot 数据集和 Training MCAP 已按 30Hz 对齐、算好 TCP 位姿与开合度；XHE 文件里只有原始读数，这些量按<a href="#derive">常用换算</a>自己算。</li>
+<li><strong>怎么拿到</strong>：在<a href="../projects-export/#export">任务导出</a>里下载 ZIP 或上传到远端。</li>
+<li><strong>范围</strong>：本页只覆盖采集端写出的原始层。TCP 位姿、开合度、30Hz 对齐等派生量不在文件里，按<a href="#derive">常用换算</a>自行计算。</li>
 </ul>
-<h2 id="file">文件结构<a class="headerlink" href="#file" title="锚点链接">¶</a></h2>
+<h2 id="file">1. 文件约定<a class="headerlink" href="#file" title="锚点链接">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -1997,40 +2068,48 @@
 </thead>
 <tbody>
 <tr>
-<td>容器</td>
-<td><a href="https://mcap.dev">MCAP</a>，一条录制（开始到停止）一个文件</td>
+<td>一集一个文件</td>
+<td>一次录制（开始到停止）一个 MCAP，录制时直接写出，不经其他格式</td>
+</tr>
+<tr>
+<td>只记原始数据</td>
+<td>设备报什么记什么。唯一的变换是把头显 SDK 的坐标轴换到 <code>world</code>；不算 TCP 位姿、不算开合度、不做对齐</td>
+</tr>
+<tr>
+<td>原生频率</td>
+<td>相机 30 fps、视触觉 60 fps、夹爪与 IMU 100Hz、位姿按头显上报频率；一个样本一条消息，不丢、不补、不重采样，通道元数据 <code>time_mapping: native</code></td>
 </tr>
 <tr>
 <td>消息编码</td>
-<td>全部 protobuf，消息定义随文件一起存（MCAP schema 记录），读取时不需要另外的 <code>.proto</code></td>
+<td>一律 protobuf，一个话题只有一种类型。有 <a href="https://docs.foxglove.dev/docs/visualization/message-schemas/introduction">Foxglove 标准类型</a>的用标准类型，其余用 <code>xhe.*</code>（见<a href="#messages">第 5 节</a>）；消息定义随文件存在 MCAP schema 记录里</td>
 </tr>
 <tr>
-<td>消息类型</td>
-<td>有 <a href="https://docs.foxglove.dev/docs/visualization/message-schemas/introduction">Foxglove 标准类型</a>的用标准类型，其余是 <code>xhe.*</code> 自定义类型</td>
+<td>视频</td>
+<td>H.264 或 H.265，码流原样，一条消息一帧，无 B 帧；每路首帧是带参数集的关键帧（IDR），之后每隔固定帧数一个，两个关键帧相隔不超过 2 秒。Collector 0.5.0 为 2 秒：30 fps 相机每 60 帧，60 fps 视触觉每 120 帧</td>
 </tr>
 <tr>
 <td>压缩</td>
-<td>文件整体不压缩，视频本身已是 H.264</td>
+<td>文件整体不压缩</td>
 </tr>
 <tr>
 <td>层</td>
-<td>每个通道的元数据都有 <code>layer</code>，XHE 录制里全部是 <code>raw</code>（原始层：如实记录设备给出的数据，不加工、不推算）</td>
+<td>每个通道的元数据都有 <code>layer</code>，XHE 录制里全部是 <code>raw</code></td>
 </tr>
 <tr>
-<td>附件</td>
-<td>原厂标定文件原样附在 <code>calibration/…</code> 下；结构化的内参以各相机的 <code>…/calibration</code> 话题为准</td>
+<td>缺失值</td>
+<td>设备没报的字段不设（proto3 <code>optional</code>，读取时查 presence）；整条样本缺失就没有那条消息。不用 0、-1、NaN 占位</td>
 </tr>
 </tbody>
 </table>
-<h2 id="topics">采集模式与话题<a class="headerlink" href="#topics" title="锚点链接">¶</a></h2>
-<p>文件对应的采集模式写在 <code>xhe.schema</code> 的 <code>profile</code> 里：</p>
+<h2 id="profile">2. Profile<a class="headerlink" href="#profile" title="锚点链接">¶</a></h2>
+<p>一条录制用了哪些设备写在元数据 <code>xhe.schema</code> 的 <code>profile</code> 里，它决定这条录制必须有哪些话题。XTac UMI G1 对应产品名 <code>xtac-umi-g1</code>，同步方式一律为软同步（<code>soft</code>）。</p>
 <table>
 <thead>
 <tr>
 <th>控制台采集模式</th>
 <th><code>profile</code></th>
 <th>Collector 0.5.0 写入的名字</th>
-<th>画面</th>
+<th>组成</th>
 </tr>
 </thead>
 <tbody>
@@ -2038,190 +2117,1023 @@
 <td>双爪</td>
 <td><code>umi</code></td>
 <td><code>umi.dual</code></td>
-<td>腕部 2 路 + 视触觉 4 路</td>
+<td>2 只夹爪，每只 1 路腕部鱼眼 + 2 路视触觉 + 编码器 + IMU；追踪器由头显定位，不录头显相机</td>
 </tr>
 <tr>
 <td>双爪 + 头显双目</td>
 <td><code>umi.pico-stereo</code></td>
 <td><code>umi.dual.head-stereo</code></td>
-<td>再加头显左右目，并有头显位姿</td>
+<td><code>umi</code> + 头显双目（每眼 1280×960）+ 头显位姿</td>
 </tr>
 <tr>
 <td>双爪 + 头显右单目</td>
 <td><code>umi.pico-mono</code></td>
 <td><code>umi.dual.head-mono</code></td>
-<td>再加头显右目，并有头显位姿</td>
+<td><code>umi</code> + 头显右目（1920×1440）+ 头显位姿</td>
 </tr>
 </tbody>
 </table>
-<p>下表中 <code>{left,right}</code> 表示左右各一个话题；<code>{side}</code> 同理。</p>
+<h2 id="topics">3. 话题<a class="headerlink" href="#topics" title="锚点链接">¶</a></h2>
+<p>命名规则为 <code>/&lt;模态&gt;/&lt;位置&gt;/&lt;部件&gt;/&lt;流&gt;</code>。<code>{left,right}</code> 表示左右各一个话题，「必有」「可选」按 profile 给出，「—」表示该 profile 没有这个话题。三种 profile 的必有话题分别为 37（<code>umi</code>）、50（<code>umi.pico-stereo</code>）、47（<code>umi.pico-mono</code>）个。</p>
 <p><strong>相机与视触觉</strong></p>
 <table>
 <thead>
 <tr>
 <th>话题</th>
 <th>消息类型</th>
+<th><code>umi</code></th>
+<th><code>pico-stereo</code></th>
+<th><code>pico-mono</code></th>
 <th>频率</th>
-<th>内容</th>
+<th>说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>/camera/{left,right}/wrist/video</code></td>
 <td><code>foxglove.CompressedVideo</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
 <td>30 fps</td>
-<td>腕部鱼眼，未矫正；分辨率按项目设置（640×480 或 1920×1080）</td>
+<td>腕部鱼眼，未矫正；640×480 或 1920×1080，按项目设置</td>
 </tr>
 <tr>
 <td><code>/camera/head/{left,right}/video</code></td>
 <td><code>foxglove.CompressedVideo</code></td>
+<td>—</td>
+<td>必有</td>
+<td>—</td>
 <td>30 fps</td>
-<td>头显双目鱼眼，每眼 1280×960（仅双目模式）</td>
+<td>头显双目鱼眼，每眼 1280×960</td>
 </tr>
 <tr>
 <td><code>/camera/head/video</code></td>
 <td><code>foxglove.CompressedVideo</code></td>
+<td>—</td>
+<td>—</td>
+<td>必有</td>
 <td>30 fps</td>
-<td>头显右目，1920×1440（仅右单目模式）</td>
-</tr>
-<tr>
-<td><code>/tactile/{left,right}/{finger_left,finger_right}/video</code></td>
-<td><code>foxglove.CompressedVideo</code></td>
-<td>60 fps</td>
-<td>视触觉图像，已几何矫正与校色，默认 700×400</td>
+<td>头显右目鱼眼，1920×1440</td>
 </tr>
 <tr>
 <td>每路相机的 <code>…/calibration</code></td>
 <td><code>foxglove.CameraCalibration</code></td>
-<td>每条录制 1 条</td>
-<td>内参，<code>kannala_brandt</code> 模型（即 OpenCV fisheye：fx、fy、cx、cy、k1–k4），与该路采集分辨率对应，见下方说明</td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+<td>每集 1 条</td>
+<td>内参，见<a href="#calibration">相机内参</a></td>
 </tr>
 <tr>
-<td>每路相机、视触觉的 <code>…/timing</code></td>
+<td>每路相机的 <code>…/timing</code></td>
 <td><code>xhe.CameraTiming</code></td>
-<td>与该路视频一一对应</td>
-<td>逐帧原始帧号；腕部相机与视触觉另有采集时刻、主机接收时刻和设备时间戳（UVC PTS），头显相机只有帧号</td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+<td>与视频逐帧对应</td>
+<td>逐帧时序，见<a href="#timing">逐帧时序</a></td>
+</tr>
+<tr>
+<td>每路相机的 <code>…/image</code></td>
+<td><code>foxglove.RawImage</code> / <code>foxglove.CompressedImage</code></td>
+<td>可选</td>
+<td>可选</td>
+<td>可选</td>
+<td>同视频</td>
+<td>代替 <code>…/video</code> 存非压缩帧或逐帧 JPEG，用哪种见 <code>xhe.capture.streams</code></td>
+</tr>
+<tr>
+<td><code>/tactile/{left,right}/{finger_left,finger_right}/video</code></td>
+<td><code>foxglove.CompressedVideo</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+<td>60 fps</td>
+<td>视触觉图像，采集端已矫正并校色，默认 700×400</td>
+</tr>
+<tr>
+<td>每路视触觉的 <code>…/timing</code></td>
+<td><code>xhe.CameraTiming</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+<td>60 fps</td>
+<td>逐帧时序</td>
+</tr>
+<tr>
+<td>每路视触觉的 <code>…/image</code></td>
+<td><code>foxglove.RawImage</code> / <code>foxglove.CompressedImage</code></td>
+<td>可选</td>
+<td>可选</td>
+<td>可选</td>
+<td>60 fps</td>
+<td>同上</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>腕部内参</strong>：取自夹爪内存的、与采集分辨率对应的标定（640×480 与 1920×1080 分开存）。夹爪没有该分辨率的标定时，这一侧不写 <code>…/calibration</code>，并在 <code>xhe.devices</code> 里注明。</li>
-<li><strong>头显内参</strong>：头显上报的是 PICO 的 equiDis62 模型，Collector 拟合成 <code>kannala_brandt</code> 写入；上报的原始模型与系数、拟合误差保留在该通道的元数据里。</li>
-<li>视触觉图像已经矫正，没有 <code>…/calibration</code>。</li>
-</ul>
-<p><strong>位姿</strong></p>
+<p><strong>位姿与运动</strong></p>
 <table>
 <thead>
 <tr>
 <th>话题</th>
 <th>消息类型</th>
-<th>内容</th>
+<th><code>umi</code></th>
+<th><code>pico-stereo</code></th>
+<th><code>pico-mono</code></th>
+<th>频率</th>
+<th>说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>/pose/{left,right}/tracker</code></td>
 <td><code>foxglove.PoseInFrame</code></td>
-<td>夹爪上追踪器本体的位姿，在 <code>world</code> 系下；<strong>不是 TCP</strong>，换算见<a href="#derive">常用换算</a></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+<td>原生</td>
+<td>夹爪上追踪器本体的位姿，父系 <code>world</code>，子系 <code>{left,right}_tracker</code>；不是 TCP</td>
+</tr>
+<tr>
+<td><code>/pose/{left,right}/tracker/tracking</code></td>
+<td><code>xhe.TrackingState</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+<td>同位姿</td>
+<td>每个位姿样本的跟踪状态，追踪器置信度 0–4 保留在 <code>device_confidence</code></td>
 </tr>
 <tr>
 <td><code>/pose/head</code></td>
 <td><code>foxglove.PoseInFrame</code></td>
-<td>头显位姿（带头显的模式）</td>
+<td>—</td>
+<td>必有</td>
+<td>必有</td>
+<td>原生</td>
+<td>头显位姿，父系 <code>world</code>，子系 <code>head</code></td>
 </tr>
 <tr>
-<td><code>/velocity/{left,right}/tracker</code>、<code>/velocity/head</code></td>
-<td><code>xhe.Twist</code></td>
-<td>线速度、角速度，头显 SDK 原值</td>
-</tr>
-<tr>
-<td><code>/acceleration/{left,right}/tracker</code>、<code>/acceleration/head</code></td>
-<td><code>xhe.Accel</code></td>
-<td>线加速度、角加速度，头显 SDK 原值</td>
-</tr>
-<tr>
-<td>每个位姿话题的 <code>…/tracking</code></td>
+<td><code>/pose/head/tracking</code></td>
 <td><code>xhe.TrackingState</code></td>
-<td>逐帧跟踪状态，追踪器置信度 0–4 原样保留在 <code>device_confidence</code></td>
+<td>—</td>
+<td>必有</td>
+<td>必有</td>
+<td>同位姿</td>
+<td>头显位姿的跟踪状态</td>
+</tr>
+<tr>
+<td><code>/pose/head_&lt;source&gt;</code></td>
+<td><code>foxglove.PoseInFrame</code></td>
+<td>可选</td>
+<td>可选</td>
+<td>可选</td>
+<td>原生</td>
+<td>同一量的其他来源</td>
+</tr>
+<tr>
+<td><code>/velocity/{left,right}/tracker</code></td>
+<td><code>xhe.Twist</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+<td>原生</td>
+<td>追踪器线速度与角速度，头显 SDK 原值，<code>frame_id = world</code></td>
+</tr>
+<tr>
+<td><code>/velocity/head</code></td>
+<td><code>xhe.Twist</code></td>
+<td>—</td>
+<td>必有</td>
+<td>必有</td>
+<td>原生</td>
+<td>头显速度</td>
+</tr>
+<tr>
+<td><code>/acceleration/{left,right}/tracker</code></td>
+<td><code>xhe.Accel</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+<td>原生</td>
+<td>追踪器线加速度与角加速度，头显 SDK 原值</td>
+</tr>
+<tr>
+<td><code>/acceleration/head</code></td>
+<td><code>xhe.Accel</code></td>
+<td>—</td>
+<td>必有</td>
+<td>必有</td>
+<td>原生</td>
+<td>头显加速度</td>
 </tr>
 <tr>
 <td><code>/tf_static</code></td>
 <td><code>foxglove.FrameTransforms</code></td>
-<td>全部固定外参，录制开始时写一条</td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+<td>每集 1 条</td>
+<td>全部固定外参，见<a href="#tf">静态变换</a></td>
 </tr>
 </tbody>
 </table>
-<p>位姿与速度按头显上报的原生频率记录，每个样本一条消息。</p>
+<p>速度与加速度按设备读数原样记录，设备静止时的 0 也是真实读数。</p>
 <p><strong>夹爪</strong></p>
 <table>
 <thead>
 <tr>
 <th>话题</th>
 <th>消息类型</th>
+<th><code>umi</code></th>
+<th><code>pico-stereo</code></th>
+<th><code>pico-mono</code></th>
 <th>频率</th>
-<th>内容</th>
+<th>说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>/gripper/{left,right}/state</code></td>
 <td><code>foxglove.JointStates</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
 <td>100Hz</td>
-<td>编码器读数：一个关节 <code>{side}_gripper</code>，<code>position</code>（rad）与 <code>velocity</code>（rad/s）</td>
+<td>编码器读数：一个关节 <code>{left,right}_gripper</code>，<code>position</code>（rad）与 <code>velocity</code>（rad/s）为实测值</td>
 </tr>
 <tr>
 <td><code>/imu/{left,right}/gripper</code></td>
 <td><code>xhe.Imu</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
 <td>100Hz</td>
-<td>夹爪 IMU，传感器坐标系 <code>{side}_gripper_imu</code>；换算系数在通道元数据 <code>accel_scale</code>、<code>gyro_scale</code></td>
+<td>夹爪 IMU，<code>frame_id = {left,right}_gripper_imu</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>伴随话题</strong>：夹爪状态、IMU、各位姿 / 速度 / 加速度话题各有一个 <code>&lt;话题&gt;/device</code>（<code>xhe.DeviceStamp</code>），与原话题逐条对应，记设备时钟、样本计数和状态位，时钟名与单位写在通道元数据 <code>device_clock</code>。只做时间对齐分析时才需要它们。</p>
-<p><strong>可选话题</strong>：<code>/devices/status</code>（<code>xhe.DeviceStatus</code>，设备连接与电量，变化时才写）、<code>/events/operator</code>（<code>xhe.Event</code>，操作员标记，目前录制里没有）。</p>
-<h2 id="metadata">元数据记录<a class="headerlink" href="#metadata" title="锚点链接">¶</a></h2>
-<p>MCAP 的 Metadata 记录只能存字符串，结构化的值存成 JSON 字符串。</p>
+<p><strong>设备伴随话题</strong>：每个设备报时钟或计数的流都有一个 <code>&lt;话题&gt;/device</code>（<code>xhe.DeviceStamp</code>），与原话题逐条对应、时间戳相同。</p>
 <table>
 <thead>
 <tr>
-<th>记录</th>
-<th>常用键</th>
+<th>话题</th>
+<th><code>umi</code></th>
+<th><code>pico-stereo</code></th>
+<th><code>pico-mono</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/gripper/{left,right}/state/device</code>、<code>/imu/{left,right}/gripper/device</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+</tr>
+<tr>
+<td><code>/pose/{left,right}/tracker/device</code>、<code>/velocity/{left,right}/tracker/device</code>、<code>/acceleration/{left,right}/tracker/device</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+</tr>
+<tr>
+<td><code>/pose/head/device</code>、<code>/velocity/head/device</code>、<code>/acceleration/head/device</code></td>
+<td>—</td>
+<td>必有</td>
+<td>必有</td>
+</tr>
+</tbody>
+</table>
+<p><strong>其他可选话题</strong></p>
+<table>
+<thead>
+<tr>
+<th>话题</th>
+<th>消息类型</th>
+<th>频率</th>
 <th>说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>xhe.schema</code></td>
-<td><code>version</code>、<code>profile</code>、<code>product</code></td>
-<td>规格版本、采集模式（见<a href="#topics">上表</a>）、产品 <code>xtac-umi-g1</code>。Collector 0.5.0 可能写 <code>version</code> 0.1 且不写 <code>product</code>，UMI 的内容与 0.2 相同</td>
+<td><code>/devices/status</code></td>
+<td><code>xhe.DeviceStatus</code></td>
+<td>变化时</td>
+<td>各设备的连接与电量</td>
 </tr>
 <tr>
-<td><code>xhe.episode</code></td>
-<td><code>episode_id</code>、<code>project_id</code>、<code>task_id</code>、<code>task_name</code>、<code>started_at_ns</code>、<code>duration_ns</code></td>
-<td>这条录制属于哪个项目与任务、开始时刻与时长</td>
+<td><code>/events/operator</code></td>
+<td><code>xhe.Event</code></td>
+<td>稀疏</td>
+<td>操作员标记（如夹爪按键 <code>subtask_start</code>）；目前的录制里没有</td>
 </tr>
 <tr>
-<td><code>xhe.capture</code></td>
-<td><code>capture_mode</code>、<code>sync_mode</code>、<code>streams</code>、<code>headset_mount</code></td>
-<td><code>streams</code> 是 JSON：每路的分辨率、帧率、编码；<code>sync_mode</code> 为 <code>soft</code>（各路按自己的时钟采，不做硬件同步）</td>
+<td><code>/time/clock/&lt;domain&gt;</code></td>
+<td><code>xhe.ClockPair</code></td>
+<td>1–30Hz</td>
+<td>原始对时样本</td>
 </tr>
 <tr>
-<td><code>xhe.devices</code></td>
-<td><code>devices</code></td>
-<td>JSON 列表，每台设备一条：序列号、型号、固件与软件版本；通道元数据里的 <code>device_id</code> 指向这里</td>
-</tr>
-<tr>
-<td><code>xhe.calibration</code></td>
-<td><code>grippers</code>、<code>tracker_to_tcp</code></td>
-<td><code>grippers</code> 每侧一条，含 <code>gripper_open_rad</code>（从闭合到全开的编码器行程），用于算开合度</td>
+<td><code>/audio/head</code></td>
+<td><code>foxglove.RawAudio</code></td>
+<td>分块</td>
+<td>原始 PCM，设备提供时才有</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition warning">
-<p class="admonition-title">对外分享前去掉设备信息、处理人脸</p>
-<p><code>xhe.devices</code> 和通道元数据带设备序列号；腕部与头显画面未做人脸打码。转给第三方或公开发布前，先删掉或替换这些信息并处理画面。</p>
-</div>
-<h2 id="conventions">约定<a class="headerlink" href="#conventions" title="锚点链接">¶</a></h2>
+<h3 id="calibration">相机内参<a class="headerlink" href="#calibration" title="锚点链接">¶</a></h3>
+<ul>
+<li><strong>模型</strong>：一律 <code>kannala_brandt</code>（OpenCV fisheye：fx、fy、cx、cy、k1–k4），对应该相机的采集分辨率，Foxglove 与 OpenCV 可直接去畸变。</li>
+<li><strong>腕部</strong>：取夹爪里与采集分辨率对应的标定（640×480 与 1920×1080 分开存，不互相换算）。夹爪没有该分辨率的标定时，这一侧没有 <code>…/calibration</code>，并在 <code>xhe.devices</code> 的 <code>unavailable</code> 中注明。</li>
+<li><strong>头显</strong>：头显上报 PICO equiDis62 模型，采集端在画面覆盖的视场内拟合成 <code>kannala_brandt</code>；上报的模型、系数与拟合误差保留在通道元数据 <code>reported_distortion_model</code>、<code>reported_distortion_coefficients</code>、<code>kannala_brandt_refit</code> 中，原厂文件作为附件。</li>
+<li><strong>视触觉</strong>：图像已矫正，没有 <code>…/calibration</code>。</li>
+</ul>
+<h3 id="timing">逐帧时序<a class="headerlink" href="#timing" title="锚点链接">¶</a></h3>
+<p><code>…/timing</code> 与视频逐帧一一对应：腕部相机与视触觉给出原始帧号、由 UVC 时间戳换算到主机时钟的采集时刻、主机出队时刻和 UVC 原值；头显相机只有帧号。</p>
+<h2 id="frames">4. 坐标系与静态变换<a class="headerlink" href="#frames" title="锚点链接">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>坐标系</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>world</code></td>
+<td>每条录制自己的世界系，Z 轴向上、右手系；即追踪系统的会话世界系（XTac UMI XR 启动时冻结，见<a href="../../common/coordinates/">坐标系</a>）。不同录制的 <code>world</code> 不保证相同</td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>头显位姿的子系</td>
+</tr>
+<tr>
+<td><code>{left,right}_tracker</code></td>
+<td>夹爪上追踪器的本体系</td>
+</tr>
+<tr>
+<td><code>{left,right}_tcp</code></td>
+<td>夹爪末端（TCP）</td>
+</tr>
+<tr>
+<td><code>{left,right}_gripper_imu</code></td>
+<td>夹爪 IMU 的传感器系，轴向按传感器原样</td>
+</tr>
+<tr>
+<td><code>&lt;相机&gt;_optical</code></td>
+<td>相机光学系：X 右、Y 下、Z 前；<code>&lt;相机&gt;</code> 为话题中位置与部件以 <code>_</code> 相连，如 <code>left_wrist_optical</code>、<code>head_left_optical</code>、<code>head_optical</code></td>
+</tr>
+</tbody>
+</table>
+<p><span id="tf"></span>
+<code>/tf_static</code> 在录制开始时写一条，含以下变换（<code>T_parent_child</code>，米，四元数 x、y、z、w）：</p>
+<table>
+<thead>
+<tr>
+<th>父系 → 子系</th>
+<th><code>umi</code></th>
+<th><code>pico-stereo</code></th>
+<th><code>pico-mono</code></th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{left,right}_tracker</code> → <code>{left,right}_tcp</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+<td>每台夹爪的追踪器到 TCP 标定，录制开始时所用的值</td>
+</tr>
+<tr>
+<td><code>{left,right}_tcp</code> → <code>{left,right}_wrist_optical</code></td>
+<td>必有</td>
+<td>必有</td>
+<td>必有</td>
+<td>夹爪模型的设计值（<a href="https://github.com/XenseRobotics-AI/XTac-UMI-Description">XTac-UMI-Description</a>），不是逐台标定</td>
+</tr>
+<tr>
+<td><code>head</code> → <code>head_{left,right}_optical</code></td>
+<td>—</td>
+<td>必有</td>
+<td>—</td>
+<td>头显上报的相机外参，换算到 <code>head</code> 系</td>
+</tr>
+<tr>
+<td><code>head</code> → <code>head_optical</code></td>
+<td>—</td>
+<td>—</td>
+<td>必有</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<h2 id="messages">5. 消息定义<a class="headerlink" href="#messages" title="锚点链接">¶</a></h2>
+<p><strong>Foxglove 标准类型</strong>：<code>CompressedVideo</code>、<code>CameraCalibration</code>、<code>RawImage</code>、<code>CompressedImage</code>、<code>PoseInFrame</code>、<code>FrameTransforms</code>、<code>JointStates</code>、<code>RawAudio</code>，字段见 <a href="https://docs.foxglove.dev/docs/visualization/message-schemas/introduction">Foxglove 文档</a>。</p>
+<p><strong><code>xhe.*</code> 自定义类型</strong>（<code>optional</code> 字段可能不设，读取时查 presence）：</p>
+<p><code>xhe.CameraTiming</code>：一路相机或视触觉的逐帧时序，与图像消息一一对应。</p>
+<table>
+<thead>
+<tr>
+<th>号</th>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>等于对应图像的时间戳</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>frame_index</code></td>
+<td>optional uint64</td>
+<td>源帧在本路原始录制中的序号，从 0 起</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>capture_time</code></td>
+<td>optional Timestamp</td>
+<td>源帧的采集时刻（主机时钟，由设备时间换算）；没有设备时间时不设</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>receive_time</code></td>
+<td>optional Timestamp</td>
+<td>主机收到（出队）源帧的时刻</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>device_time</code></td>
+<td>optional uint64</td>
+<td>设备原始时钟（UVC PTS，会回绕）；时钟与单位见通道元数据 <code>device_clock</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>repeated</code></td>
+<td>optional bool</td>
+<td>本帧重复上一帧的源帧（仅重定时的通道）</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>trigger_index</code></td>
+<td>optional uint64</td>
+<td>硬件触发序号；UMI 的相机没有硬件触发，不设</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>exposure_us</code></td>
+<td>optional uint32</td>
+<td>设备上报的曝光时间（µs）</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.TrackingState</code>：一个跟踪本体的跟踪状态，与位姿消息一一对应。</p>
+<table>
+<thead>
+<tr>
+<th>号</th>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>等于对应位姿的时间戳</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>child_frame_id</code></td>
+<td>string</td>
+<td>被跟踪的本体</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>state</code></td>
+<td>optional State</td>
+<td><code>TRACKING</code>（1，位姿有效）、<code>LIMITED</code>（2，降级）、<code>LOST</code>（3）、<code>INITIALIZING</code>（4）；由通道元数据 <code>state_map</code> 从设备码换算</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>valid</code></td>
+<td>optional bool</td>
+<td>设备上报的有效位</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>quality</code></td>
+<td>optional double</td>
+<td>设备上报的质量分，0–1</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>device_status</code></td>
+<td>optional int32</td>
+<td>设备原生状态码</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>device_confidence</code></td>
+<td>optional int32</td>
+<td>设备原生置信度（PICO 追踪器 0–4）</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.DeviceStamp</code>：设备对一个样本的上报，用于时间溯源，与原话题逐条对应。</p>
+<table>
+<thead>
+<tr>
+<th>号</th>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>等于配对消息的时间戳</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>receive_time</code></td>
+<td>optional Timestamp</td>
+<td>主机收到时刻</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>device_time</code></td>
+<td>optional uint64</td>
+<td>设备原始时钟；时钟与单位见通道元数据 <code>device_clock</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>sequence</code></td>
+<td>optional uint64</td>
+<td>设备样本计数</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>flags</code></td>
+<td>optional uint32</td>
+<td>设备上报的状态位；含义见通道元数据 <code>flags</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>query_begin_time</code></td>
+<td>optional uint64</td>
+<td>查询型设备（PICO SDK）的查询窗口起点；时钟见通道元数据 <code>query_clock</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>query_end_time</code></td>
+<td>optional uint64</td>
+<td>查询窗口终点</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.Imu</code>：传感器坐标系 <code>frame_id</code> 下的惯性测量，字段名沿用 ROS <code>sensor_msgs/Imu</code>。</p>
+<table>
+<thead>
+<tr>
+<th>号</th>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>采样时刻</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>frame_id</code></td>
+<td>string</td>
+<td>传感器坐标系</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>linear_acceleration</code></td>
+<td>optional Vector3</td>
+<td>m/s²</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>angular_velocity</code></td>
+<td>optional Vector3</td>
+<td>rad/s</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>magnetic_field</code></td>
+<td>optional Vector3</td>
+<td>T</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>temperature</code></td>
+<td>optional double</td>
+<td>°C</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>linear_acceleration_raw</code></td>
+<td>optional Vector3i</td>
+<td>设备原始计数</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>angular_velocity_raw</code></td>
+<td>optional Vector3i</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>magnetic_field_raw</code></td>
+<td>optional Vector3i</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>temperature_raw</code></td>
+<td>optional sint32</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<p>计数到物理量的系数见通道元数据（<code>accel_scale</code>、<code>gyro_scale</code> 等），物理量 = 原始计数 × 系数。</p>
+<p><code>xhe.Twist</code> / <code>xhe.Accel</code>：本体 <code>child_frame_id</code> 在 <code>frame_id</code> 系下表达的速度 / 加速度（<code>frame_id = world</code> 即世界系下的量）。</p>
+<table>
+<thead>
+<tr>
+<th>号</th>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>采样时刻</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>frame_id</code></td>
+<td>string</td>
+<td>表达所用的坐标系</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>child_frame_id</code></td>
+<td>string</td>
+<td>运动的本体</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>linear</code></td>
+<td>optional Vector3</td>
+<td>Twist：m/s；Accel：m/s²</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>angular</code></td>
+<td>optional Vector3</td>
+<td>Twist：rad/s；Accel：rad/s²</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.Event</code>：离散事件。</p>
+<table>
+<thead>
+<tr>
+<th>号</th>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>事件时刻</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>kind</code></td>
+<td>string</td>
+<td><code>subtask_start</code> 或 <code>operator_tag</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>source</code></td>
+<td>optional string</td>
+<td>来源，如 <code>gripper_button</code>、<code>ui</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>label</code></td>
+<td>optional string</td>
+<td>标签</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>metadata</code></td>
+<td>repeated KeyValuePair</td>
+<td>其余内容（<code>subtask_id</code>、<code>sequence</code>、<code>side</code>、<code>key_id</code> 等）</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.DeviceStatus</code>：设备的慢变状态，变化时写一条。</p>
+<table>
+<thead>
+<tr>
+<th>号</th>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>timestamp</code></td>
+<td>Timestamp</td>
+<td>变化时刻</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>device_id</code></td>
+<td>string</td>
+<td>对应 <code>xhe.devices</code> 中的设备</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>connected</code></td>
+<td>optional bool</td>
+<td>是否连接</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>battery_level</code></td>
+<td>optional int32</td>
+<td>设备原生电量值</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.ClockPair</code>：一次原始对时样本，主机单调时钟对另一个时钟域。</p>
+<table>
+<thead>
+<tr>
+<th>号</th>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>monotonic_ns</code></td>
+<td>uint64</td>
+<td>主机单调时钟</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>reference_ns</code></td>
+<td>uint64</td>
+<td>对方时钟</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>domain</code></td>
+<td>string</td>
+<td>时钟种类：<code>utc</code>、<code>device</code> 等</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>source</code></td>
+<td>string</td>
+<td>产生这对样本的设备或协议</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.Vector3i</code>：<code>x</code>、<code>y</code>、<code>z</code>，均为 sint32。</p>
+<h2 id="metadata">6. 元数据记录<a class="headerlink" href="#metadata" title="锚点链接">¶</a></h2>
+<p>MCAP 的 Metadata 记录只存字符串，结构化的值存成 JSON 字符串（下表标「JSON」）。采集端写五条记录：</p>
+<p><code>xhe.schema</code>（采集时写，之后不改）</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td>是</td>
+<td>规格版本</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td>是</td>
+<td>见<a href="#profile">第 2 节</a></td>
+</tr>
+<tr>
+<td><code>product</code></td>
+<td>否</td>
+<td>产品名 <code>xtac-umi-g1</code>；不写时由 profile 推出</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.episode</code></p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>episode_id</code></td>
+<td>是</td>
+<td>这次录制的唯一 ID</td>
+</tr>
+<tr>
+<td><code>collector_device_id</code></td>
+<td>是</td>
+<td>录制它的采集单元，等于 <code>xhe.devices</code> 中 <code>host</code> 条目的 <code>device_id</code>（主机烧录的产品序列号）</td>
+</tr>
+<tr>
+<td><code>project_id</code>、<code>task_id</code></td>
+<td>是</td>
+<td>所属项目与任务</td>
+</tr>
+<tr>
+<td><code>started_at_ns</code>、<code>duration_ns</code></td>
+<td>是</td>
+<td>开始时刻（Unix 纳秒）与时长</td>
+</tr>
+<tr>
+<td><code>task_name</code>、<code>prompt</code>、<code>operator_id</code>、<code>scene_id</code>、<code>success</code>、<code>primary_hand</code>、<code>quality_score</code>、<code>contact_frac_left</code>、<code>contact_frac_right</code></td>
+<td>否</td>
+<td>任务名、指令、匿名采集员 ID 等</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.capture</code></p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capture_mode</code></td>
+<td>是</td>
+<td>采集模式</td>
+</tr>
+<tr>
+<td><code>sync_mode</code></td>
+<td>是</td>
+<td>UMI 为 <code>soft</code>：各路按自己的时钟采、按时间对齐，偏差不在文件里修正</td>
+</tr>
+<tr>
+<td><code>streams</code></td>
+<td>是</td>
+<td>JSON：每路的分辨率、帧率、编码、容器（<code>video</code> / <code>image</code>）</td>
+</tr>
+<tr>
+<td><code>settings_fingerprint</code></td>
+<td>是</td>
+<td>采集设置的指纹</td>
+</tr>
+<tr>
+<td><code>headset_mount</code>、<code>export_quality</code></td>
+<td>否</td>
+<td>头显佩戴方式、导出质量</td>
+</tr>
+</tbody>
+</table>
+<p><code>xhe.devices</code></p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>devices</code></td>
+<td>是</td>
+<td>JSON 列表，每台参与采集的设备一条，内容为录制开始时设备的上报</td>
+</tr>
+</tbody>
+</table>
+<p>每条设备的字段：<code>device_id</code>（必填，序列号；通道元数据的 <code>device_id</code> 指向它）、<code>kind</code>（必填：<code>host</code>、<code>gripper</code>、<code>tracker</code>、<code>headset</code>、<code>camera</code>、<code>tactile_sensor</code>）、<code>model</code>（必填）、<code>serial_number</code>（必填）、<code>firmware</code>（必填，JSON：名称 → 版本）、<code>software</code>（JSON）、<code>position</code>、<code>parent</code>、<code>vendor</code>、<code>hardware_version</code>、<code>identity</code>（JSON）、<code>bus</code>（JSON）、<code>unavailable</code>（设备报不出的必填项）。</p>
+<ul>
+<li><strong>UMI 每条录制必须列出</strong>：主机 1、夹爪 2、腕部相机 2、视触觉 4、头显 1、追踪器 2。</li>
+<li><strong>固件至少包括</strong>：主机 <code>system_image</code>、<code>bsp</code>；夹爪 <code>gripper</code>（如 1.3.1.0）；相机与视触觉 <code>usb_release</code>（USB 描述符的 bcdDevice）；头显 <code>system</code>、<code>pui</code>。</li>
+<li><strong>软件至少包括</strong>：主机 <code>collector</code>、<code>collector_commit</code>、<code>taccap_core</code>、<code>os</code>、<code>kernel</code>、<code>rockchip_mpp</code>、<code>rga</code>；头显 <code>capture_app</code>。</li>
+</ul>
+<p><code>xhe.calibration</code>（录制开始时冻结，为设备当时使用的值）</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grippers</code></td>
+<td>是</td>
+<td>JSON：每侧 <code>{side, gripper_open_rad, gripper_closed_rad, source, calibrated_at}</code>；<code>gripper_open_rad</code> 为从闭合到全开的编码器行程</td>
+</tr>
+<tr>
+<td><code>tracker_to_tcp</code></td>
+<td>否</td>
+<td>JSON：每侧追踪器到 TCP 的外参及其来源；读取时以 <code>/tf_static</code> 为准</td>
+</tr>
+</tbody>
+</table>
+<p><strong>通道元数据</strong>（字符串键值）：</p>
+<table>
+<thead>
+<tr>
+<th>适用通道</th>
+<th>键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>所有通道</td>
+<td><code>layer</code>（必填）</td>
+</tr>
+<tr>
+<td>视频（<code>CompressedVideo</code>）</td>
+<td><code>width</code>、<code>height</code>、<code>codec</code>、<code>nominal_fps</code>、<code>sensor_sn</code>、<code>role</code>、<code>source_name</code>、<code>time_mapping</code></td>
+</tr>
+<tr>
+<td>视触觉</td>
+<td><code>tactile_type</code>、<code>technology</code>、<code>sensor</code>、<code>area</code></td>
+</tr>
+<tr>
+<td>原始传感器通道及其 <code>…/device</code></td>
+<td><code>device_id</code>（必填，对应 <code>xhe.devices</code>）、<code>device_clock</code>、<code>flags</code>、<code>query_clock</code></td>
+</tr>
+<tr>
+<td>IMU</td>
+<td><code>accel_range</code>、<code>gyro_range</code>、<code>accel_scale</code>、<code>gyro_scale</code>、<code>factory_calibration_applied</code>、<code>rate_hz</code></td>
+</tr>
+<tr>
+<td>夹爪状态</td>
+<td><code>joint_order</code>、<code>oxt_slots</code></td>
+</tr>
+<tr>
+<td>位姿</td>
+<td><code>source</code>、<code>primary</code>、<code>world_frame</code>（恒为 <code>world</code>）、<code>child_frame</code></td>
+</tr>
+<tr>
+<td>速度与加速度</td>
+<td><code>source</code></td>
+</tr>
+<tr>
+<td>跟踪状态</td>
+<td><code>state_map</code>（JSON：设备码 → <code>TrackingState.State</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>附件</strong>：<code>calibration/&lt;文件&gt;</code>（原厂标定文件原样，结构化副本为 <code>…/calibration</code> 话题）、<code>tactile/{left,right}/{finger_left,finger_right}/color_grid.json</code>（采集端矫正视触觉图像时使用的校色网格）。</p>
+<h2 id="conventions">7. 时间与单位<a class="headerlink" href="#conventions" title="锚点链接">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -2231,78 +3143,46 @@
 </thead>
 <tbody>
 <tr>
-<td>时间</td>
-<td><code>log_time</code> = 消息里的 <code>timestamp</code> = 采样时刻（主机墙钟，Unix 纳秒）；<code>publish_time</code> = 主机收到的时刻</td>
-</tr>
-<tr>
-<td>频率</td>
-<td>各路按原生频率记录，一帧（一个样本）一条消息，不丢、不补、不重采样；通道元数据 <code>time_mapping: native</code></td>
-</tr>
-<tr>
-<td>同步</td>
-<td>软同步：各路按采样时刻对齐即可，偏差不在文件里修正</td>
+<td>时间戳</td>
+<td><code>log_time</code> = 消息的 <code>timestamp</code> = 采样时刻（主机墙钟，Unix 纳秒）；<code>publish_time</code> = 主机收到的时刻；设备自己的时钟在 <code>…/timing</code> 与 <code>…/device</code></td>
 </tr>
 <tr>
 <td>单位</td>
-<td>m、rad、rad/s、m/s²、ns；字段名带单位后缀的除外（如 <code>_us</code>）</td>
+<td>m、rad、N、Nm、ns；字段名带单位后缀的除外（<code>_us</code>、<code>_mm</code> 等）</td>
 </tr>
 <tr>
 <td>四元数</td>
-<td>x、y、z、w 顺序</td>
-</tr>
-<tr>
-<td>世界系 <code>world</code></td>
-<td>Z 轴向上、右手系，即 XTac UMI XR 启动时冻结的世界系，见<a href="../../common/coordinates/">坐标系</a>。与 V1 导出不同，XHE 不把原点移到每条录制开始时的头显</td>
+<td>x、y、z、w</td>
 </tr>
 <tr>
 <td>变换</td>
-<td><code>T_parent_child</code> 表示子系在父系中的位姿，p_parent = T · p_child</td>
+<td><code>T_parent_child</code> = 子系在父系中的位姿，p_parent = T · p_child；链式 <code>T_world_left_tcp = T_world_left_tracker · T_left_tracker_left_tcp</code></td>
 </tr>
 <tr>
-<td>相机光学系</td>
-<td><code>&lt;相机&gt;_optical</code>：X 右、Y 下、Z 前，如 <code>left_wrist_optical</code>、<code>head_left_optical</code></td>
-</tr>
-<tr>
-<td>视频</td>
-<td>H.264，每条消息一帧，无 B 帧；每路首帧是带参数集的关键帧（IDR），从文件开头即可解码。关键帧每 2 秒一个：30 fps 的相机每 60 帧，60 fps 的视触觉每 120 帧</td>
-</tr>
-<tr>
-<td>缺失值</td>
-<td>设备没报的字段不设，整条样本缺失就没有那条消息；不用 0、-1、NaN 占位</td>
+<td>设备 ID</td>
+<td>主机为烧录的产品序列号（如 <code>TCGU01A44A0053B</code>）；其余设备为各自序列号</td>
 </tr>
 </tbody>
 </table>
-<p><code>/tf_static</code> 里的固定外参：</p>
-<table>
-<thead>
-<tr>
-<th>父系 → 子系</th>
-<th>来源</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>{side}_tracker</code> → <code>{side}_tcp</code></td>
-<td>录制开始时使用的追踪器到夹爪末端的外参</td>
-</tr>
-<tr>
-<td><code>{side}_tcp</code> → <code>{side}_wrist_optical</code></td>
-<td>夹爪模型的设计值，见 <a href="https://github.com/XenseRobotics-AI/XTac-UMI-Description">XTac-UMI-Description</a></td>
-</tr>
-<tr>
-<td><code>head</code> → <code>head_{left,right}_optical</code> 或 <code>head_optical</code></td>
-<td>头显上报的相机外参（带头显的模式）</td>
-</tr>
-</tbody>
-</table>
-<h2 id="derive">常用换算<a class="headerlink" href="#derive" title="锚点链接">¶</a></h2>
-<p>XHE 只记设备读数，下面两个量要自己算：</p>
+<h2 id="collector-050">8. Collector 0.5.0 与规格 0.2 的差异<a class="headerlink" href="#collector-050" title="锚点链接">¶</a></h2>
 <ul>
-<li><strong>夹爪开合度</strong>（0 = 闭合，1 = 全开）：<code>opening = position / gripper_open_rad</code>。<code>position</code> 取自 <code>/gripper/{side}/state</code>，<code>gripper_open_rad</code> 取自 <code>xhe.calibration</code> 中同侧的一条。</li>
-<li><strong>TCP 位姿</strong>：<code>T_world_tcp = T_world_tracker · T_tracker_tcp</code>。<code>T_world_tracker</code> 取自 <code>/pose/{side}/tracker</code>，<code>T_tracker_tcp</code> 取自 <code>/tf_static</code> 中 <code>{side}_tracker</code> → <code>{side}_tcp</code> 的一条。TCP 线速度为 <code>v_tcp = v_tracker + ω × (p_tcp − p_tracker)</code>，角速度与追踪器相同。</li>
+<li><code>xhe.schema.profile</code> 写的是旧名字（见<a href="#profile">第 2 节</a>），不写 <code>product</code>；<code>version</code> 可能为 0.1。UMI 的落盘内容与 0.2 相同。</li>
+<li>夹爪 IMU 的通道元数据写了 <code>accel_scale</code>、<code>gyro_scale</code>、<code>rate_hz</code>、<code>mag_scale</code>、<code>temperature_scale</code>，未写 <code>accel_range</code>、<code>gyro_range</code>、<code>factory_calibration_applied</code>。</li>
+<li>头显相机的 <code>…/timing</code> 只有帧号。</li>
+<li><code>/events/operator</code> 目前没有消息。</li>
 </ul>
-<h2 id="read">读取<a class="headerlink" href="#read" title="锚点链接">¶</a></h2>
-<p><strong>Foxglove</strong>：直接打开 <code>.xhe.mcap</code>，视频、位姿、<code>/tf_static</code> 都能识别，选 <code>world</code> 为显示坐标系即可查看双手与头显位姿。</p>
+<div class="admonition warning">
+<p class="admonition-title">对外分享前去掉设备信息、处理人脸</p>
+<p><code>xhe.devices</code> 与通道元数据带设备序列号；腕部与头显画面未做人脸打码。转给第三方或公开发布前，先删除或替换这些信息并处理画面。</p>
+</div>
+<h2 id="derive">9. 常用换算<a class="headerlink" href="#derive" title="锚点链接">¶</a></h2>
+<ul>
+<li><strong>夹爪开合度</strong>（0 = 闭合，1 = 全开）：<code>opening = position / gripper_open_rad</code>。<code>position</code> 取自 <code>/gripper/{side}/state</code>，<code>gripper_open_rad</code> 取自 <code>xhe.calibration</code> 中同侧一条。</li>
+<li><strong>TCP 位姿</strong>：<code>T_world_tcp = T_world_tracker · T_tracker_tcp</code>。<code>T_world_tracker</code> 取自 <code>/pose/{side}/tracker</code>，<code>T_tracker_tcp</code> 取自 <code>/tf_static</code> 中 <code>{side}_tracker</code> → <code>{side}_tcp</code> 一条。TCP 线速度 <code>v_tcp = v_tracker + ω × (p_tcp − p_tracker)</code>，角速度与追踪器相同。</li>
+<li><strong>对齐到统一网格</strong>：各路频率不同，需要 30Hz 等统一网格时，按 <code>log_time</code> 插值或取最近帧。</li>
+</ul>
+<h2 id="read">10. 读取<a class="headerlink" href="#read" title="锚点链接">¶</a></h2>
+<p><strong>Foxglove</strong>：直接打开 <code>.xhe.mcap</code>，视频、位姿、<code>/tf_static</code> 都能识别，显示坐标系选 <code>world</code>。</p>
 <p><strong>Python</strong>：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>mcap<span class="w"> </span>mcap-protobuf-support<span class="w"> </span>numpy<span class="w"> </span>scipy
 </span></code></pre></div>
@@ -2342,7 +3222,6 @@
 </span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>        <span class="n">t_world_tcp</span> <span class="o">=</span> <span class="n">to_mat</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">msg</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">orientation</span><span class="p">)</span> <span class="o">@</span> <span class="n">t_tracker_tcp</span>
 </span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">log_time</span><span class="p">,</span> <span class="n">t_world_tcp</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 </span></code></pre></div>
-<p>各路频率不同，需要统一网格（如 30Hz 训练数据）时，按 <code>log_time</code> 自行插值或取最近帧。</p>
 
 
 
