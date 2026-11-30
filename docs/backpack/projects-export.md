@@ -112,25 +112,76 @@ V1 项目可分别导出 LeRobot 或 Training MCAP。XHE 项目直接生成 `.xh
 | 双爪 + 头显双目 | `xtac_umi_g1` | 8 | 29 |
 | 双爪 + 头显右单目 | `xtac_umi_g1` | 7 | 29 |
 
-
 另附 `meta/taccap_extrinsics.json`（追踪器外参）与 `meta/xumi_collection_devices.json`（每条数据由哪套设备采集、由哪个版本导出）。
 
 - **位姿原点**：状态与动作里的头显、左右 TCP 位姿以每条开录时的头显为原点，见[坐标系 · 导出数据的原点](../common/coordinates.md#episode-origin)。
 - **6-D 旋转 `r1..r6`**：与 PC 版同一取法，按列取旋转矩阵 R（世界 ← 本体）的前两列，`r1..r3` 为本体 X 轴、`r4..r6` 为本体 Y 轴，第三列为二者叉积，见[每帧记录内容](../pc/recording.md#53)。这里的「世界」是上一条说的开录头显原点系（「双爪」模式为录制时的世界系）。左手 TCP 在 `mirrored-v1` 下绕自身 X 轴转了 180°，相比同轴约定 `r4..r6` 整体反号、`r1..r3` 不变。
 - **数据集级声明**：`meta/info.json` 写明 `tcp_frame_convention`（当前为 `mirrored-v1`，左手 TCP 是右手约定绕自身 X 轴转 180°）和 `headset_mount`（`head` / `neck`）。一个数据集只能有一种佩戴方式，混在一起导出会报错。
+- **追踪器置信度 `observation.tracker_confidence`**：逐帧 2 维（`left_tracker.confidence`、`right_tracker.confidence`），取这一帧位姿所用的那条追踪器样本自带的置信度，不计入状态与动作。导出不会因此改写或剔除轨迹，是否掩掉不可信的帧由训练侧决定。
+
+    | 值 | 含义 |
+    |---|---|
+    | 0 | 在头显视野内、静止，位置可信 |
+    | 1 | 正常追踪 |
+    | 2 | 出了头显视野，只有方向、没有位置，这一帧的 TCP 位姿不可信 |
+    | 3、4 | 设备判定追踪异常 |
+    | `-1` | 未知：录制时头显应用没有上报置信度 |
+
 - **和 0.4.3 及更早的导出不能混用**：位姿原点、左手 TCP 约定都变了，合并新旧数据前按上面两个字段区分。
 
 ### MCAP {#mcap}
 
-导出的是训练用 MCAP：每条录制一个 `.train.mcap` 文件，与 LeRobot 数据集同源，只是换了封装。内容是按 30Hz 对齐后的状态与动作、各路视频和传感器数据，可以直接用 Foxglove 等工具打开。
+V1 项目在导出对话框选「V1 训练 MCAP」（也可在新建项目时设为默认导出格式）：以左腕相机为参考，按训练时间轴导出每条录制。每条录制一个 `<录制编号>.train.mcap`，与 [LeRobot 数据集](#lerobot)同源，只是换了封装，可直接用 Foxglove 打开。XHE 项目不走这条路径，见 [XHE 数据格式](xhe-format.md)。
 
-下表对比旧版 V1 的原始记录与 Training MCAP。Collector 0.5.0 的 Training MCAP 图像保留原始帧号，并优化了数据组织及存储效率：
+#### 时间轴 {#mcap-timeline}
+
+- **训练网格**：取左腕鱼眼每一帧的真实时刻作为网格（名义 30fps），只保留各路数据时间都覆盖的那一段，并去掉第一帧。网格不是严格等间隔的。
+- **训练行与图像**：每个网格点一条，`log_time` 与 `publish_time` 都等于网格时刻。
+- **传感器**：夹爪编码器、IMU、头显与追踪器位姿等照搬原始录制，保留原生频率和原始时间戳，不重采样。
+- **网格 → 源帧**：每个网格点选中了各路的哪一帧（含原始帧号），记录在 `episode` 元数据的 `training_alignment_v1` 与 `training_alignment_selection_v1`。
+
+#### 话题 {#mcap-topics}
+
+| 话题 | 消息类型 | 编码 | 说明 |
+|---|---|---|---|
+| `/train/state` | `taccap.train.State` | JSON | 每个网格点的观测状态，与 LeRobot 的 `observation.state` 逐元素相同 |
+| `/train/action` | `taccap.train.Action` | JSON | 动作，与 LeRobot 的 `action` 相同（`action[i]` = `state[i+1]`） |
+| `/train/tracker_confidence` | `taccap.train.TrackerConfidence` | JSON | 左右追踪器置信度，取值同 [LeRobot 的 `observation.tracker_confidence`](#lerobot) |
+| `/camera/{left,right}/{fisheye,tactile_1,tactile_2}/<编码>` | `foxglove.CompressedVideo`（H.264 / H.265）或 `foxglove.CompressedImage`（MJPEG） | protobuf | 腕部鱼眼、左指 / 右指视触觉，每个网格点一帧 |
+| `/camera/head/{left,right}/<编码>` | 同上 | protobuf | 头显画面：「双爪 + 头显双目」两路，「双爪 + 头显右单目」只有 `right` |
+| `/mcu/{left,right}/encoder` | `taccap.mcu.Encoder` | JSON | 夹爪开合：`position_rad`（rad）、`velocity_rad_s`（rad/s）、`opening`（0–1 归一化开合度）、`timestamp_us`（设备时钟，µs） |
+| `/mcu/{left,right}/imu` | `taccap.mcu.Imu` | JSON | 夹爪 IMU：`accel_mg`（mg）、`gyro_cdps`（0.01°/s）、`mag_cut`（0.01µT）、`temp_cc`（0.01°C） |
+| `/pico/pose` | `taccap.pico.Pose` | JSON | 头显与追踪器的原始位姿 |
+| `/pico/head/pose`、`/pico/{left,right}/ee/pose` | `foxglove.PoseInFrame` | JSON | 供 Foxglove 显示的头显与左右末端位姿 |
+| `/tf` | `foxglove.FrameTransforms` | JSON | 供 Foxglove 显示的坐标变换 |
+| `/events/device_status`、`/events/device_connection` | — | JSON | 设备状态与连接事件 |
+| `/events/operator_tag`、`/events/subtask_state` | — | JSON | 按键标记与子任务事件 |
+
+- `<编码>` 是 `h264`、`h265` 或 `mjpeg`，由项目的导出视频编码决定；视频直接复用转码结果，不再二次编码。
+- 相机路数与 LeRobot 相同：「双爪」6 路，「双爪 + 头显双目」8 路，「双爪 + 头显右单目」7 路。
+- 状态与动作每条消息同时给出两种写法：按部位嵌套（`left_tcp{x,y,z,r1..r6}`、`left_gripper.pos`、`right_tcp`、`right_gripper.pos`，头显模式另有 `head{…}`）与扁平数组 `values[]`（顺序同 LeRobot）。位姿原点与 6-D 旋转约定同 [LeRobot 数据集](#lerobot)。
+- 文件不压缩，不含 `/tf_static` 和附件。
+
+#### 元数据记录 {#mcap-metadata}
+
+| 名称 | 主要内容 |
+|---|---|
+| `xense_train_mcap` | `format_version`（`1`）、`nominal_encoder_fps`（`30`）、`timing`（`reference_camera_timestamps`）、`rows`、`state_dim`、`robot_type`、`tcp_frame_convention`、`headset_mount`、`dimension_names`（逗号分隔的维度名）、`state_action_mapping` |
+| `episode` | 录制本身的信息：`episode_id`、`project_id`、`task_id`、`task_name`、`prompt`（语言指令）、`capture_mode`、`started_at_ms`、左右夹爪行程标定、相机标定、采集设备与版本、网格对齐表等 |
+| `xumi_lerobot_episode` | `xumi_collection_devices`（采集设备）与 `taccap_extrinsics`（追踪器外参），同 LeRobot 的 `meta/` 附带文件 |
+| `xense_lerobot_video_stats` | 各路视频的帧数统计（有则写） |
+
+#### 与原始记录的区别 {#mcap-vs-raw}
 
 | | 原始记录 | 导出的 `.train.mcap` |
 |---|---|---|
 | 在哪 | 背包数据盘；可在工程模式下[按单条下载](#raw-mcap) | 下载或上传到远端 |
-| 频率 | 各路按设备原生频率：视触觉 120fps，腕部鱼眼 30fps，夹爪开合与 IMU 100Hz | 统一对齐到 30Hz |
+| 频率 | 各路按设备原生频率：视触觉 120fps，腕部鱼眼 30fps，夹爪开合与 IMU 100Hz | 图像与状态 / 动作对齐到左腕鱼眼的帧时刻（名义 30fps）；传感器保留原生频率 |
 | 图像 | 原始画面，未矫正 | 按项目设置矫正后的画面 |
+
+#### 压缩包结构 {#mcap-zip}
+
+下载的 ZIP 只打包不压缩，路径为 `<项目名称>/<前缀>-<任务名>-<YYMMDD>/<录制编号>.train.mcap`：前缀「双爪」为 `taccap-g1`，两种头显模式为 `xtac-umi-g1`；日期为录制开始时的北京时间，同一任务跨天会分成多个目录。
 
 ## 下载原始录制 {#raw-mcap}
 

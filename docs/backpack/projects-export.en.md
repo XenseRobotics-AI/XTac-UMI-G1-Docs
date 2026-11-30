@@ -112,25 +112,76 @@ A standard LeRobotDataset v3 at 30fps, with `meta/`, `data/` and `videos/`. The 
 | Dual gripper + stereo headset | `xtac_umi_g1` | 8 | 29 |
 | Dual gripper + headset right eye | `xtac_umi_g1` | 7 | 29 |
 
-
 It also includes `meta/taccap_extrinsics.json` (tracker extrinsics) and `meta/xumi_collection_devices.json` (which devices recorded each episode and which version exported it).
 
 - **Pose origin**: the headset and left / right TCP poses in state and action are relative to the headset at the start of each episode, see [Coordinate frames · Origin of exported data](../common/coordinates.md#episode-origin).
 - **6-D rotation `r1..r6`**: same convention as the PC Edition — the **first two columns** of the rotation matrix R (world ← body), taken by column: `r1..r3` is the body X axis, `r4..r6` the body Y axis, and the third column is their cross product, see [What each frame records](../pc/recording.md#53). Here "world" is the episode-start headset frame from the bullet above (the recording-time world frame in Dual gripper mode). Under `mirrored-v1` the left-hand TCP is turned 180° about its own X axis, so compared with the same-axes convention `r4..r6` flip sign and `r1..r3` stay the same.
 - **Dataset-level declarations**: `meta/info.json` states `tcp_frame_convention` (currently `mirrored-v1`: the left-hand TCP is the right-hand convention rotated 180° about its own X axis) and `headset_mount` (`head` / `neck`). A dataset can only have one mount; exporting a mix is an error.
+- **Tracker confidence `observation.tracker_confidence`**: 2 values per frame (`left_tracker.confidence`, `right_tracker.confidence`), taken from the same tracker sample that the frame's pose comes from. It is not part of state or action. The export does not rewrite or drop any trajectory because of it; whether to mask unreliable frames is up to training.
+
+    | Value | Meaning |
+    |---|---|
+    | 0 | In the headset's view and still; position reliable |
+    | 1 | Tracking normally |
+    | 2 | Out of the headset's view: orientation only, no position, so the TCP pose for this frame is unreliable |
+    | 3, 4 | The device reports a tracking fault |
+    | `-1` | Unknown: the headset app did not report confidence during recording |
+
 - **Do not mix with exports from 0.4.3 or earlier**: the pose origin and the left-hand TCP convention both changed, so tell old and new data apart by the two fields above before merging.
 
 ### MCAP {#mcap}
 
-The export is a training MCAP: one `.train.mcap` file per recording, built from the same data as the LeRobot dataset in a different container. It holds the state and action aligned to 30Hz, every video stream and the sensor data, and opens directly in Foxglove and similar tools.
+For V1 projects, choose "V1 training MCAP" in the export dialog (or set it as the default export format when creating the project). It exports each recording on the training timeline, using the left wrist camera as the reference. Each recording becomes one `<episode ID>.train.mcap`, built from the same data as the [LeRobot dataset](#lerobot) in a different container, and opens directly in Foxglove. XHE projects do not use this path, see [XHE data format](xhe-format.md).
 
-This table compares legacy V1 source recordings with Training MCAP. In Collector 0.5.0, Training MCAP images retain their original frame numbers, with improvements to data organization and storage efficiency:
+#### Timeline {#mcap-timeline}
+
+- **Training grid**: the real time of every left wrist fisheye frame (nominally 30fps), limited to the span that every stream covers, with the first frame dropped. The grid is not strictly evenly spaced.
+- **Training rows and images**: one per grid point; `log_time` and `publish_time` both equal the grid time.
+- **Sensors**: gripper encoders, IMU, headset and tracker poses and so on are copied from the raw recording at their native rates with their original timestamps, without resampling.
+- **Grid → source frames**: which frame of each stream every grid point picked (including the original frame number) is recorded in the `episode` metadata under `training_alignment_v1` and `training_alignment_selection_v1`.
+
+#### Topics {#mcap-topics}
+
+| Topic | Message type | Encoding | Description |
+|---|---|---|---|
+| `/train/state` | `taccap.train.State` | JSON | Observed state per grid point, element for element the same as LeRobot's `observation.state` |
+| `/train/action` | `taccap.train.Action` | JSON | Action, the same as LeRobot's `action` (`action[i]` = `state[i+1]`) |
+| `/train/tracker_confidence` | `taccap.train.TrackerConfidence` | JSON | Left and right tracker confidence, same values as [LeRobot's `observation.tracker_confidence`](#lerobot) |
+| `/camera/{left,right}/{fisheye,tactile_1,tactile_2}/<codec>` | `foxglove.CompressedVideo` (H.264 / H.265) or `foxglove.CompressedImage` (MJPEG) | protobuf | Wrist fisheye and left-finger / right-finger visuotactile, one frame per grid point |
+| `/camera/head/{left,right}/<codec>` | Same as above | protobuf | Headset video: both eyes in Dual gripper + stereo headset, `right` only in Dual gripper + headset right eye |
+| `/mcu/{left,right}/encoder` | `taccap.mcu.Encoder` | JSON | Gripper opening: `position_rad` (rad), `velocity_rad_s` (rad/s), `opening` (normalized 0–1), `timestamp_us` (device clock, µs) |
+| `/mcu/{left,right}/imu` | `taccap.mcu.Imu` | JSON | Gripper IMU: `accel_mg` (mg), `gyro_cdps` (0.01°/s), `mag_cut` (0.01µT), `temp_cc` (0.01°C) |
+| `/pico/pose` | `taccap.pico.Pose` | JSON | Raw headset and tracker poses |
+| `/pico/head/pose`, `/pico/{left,right}/ee/pose` | `foxglove.PoseInFrame` | JSON | Headset and left / right end-effector poses for display in Foxglove |
+| `/tf` | `foxglove.FrameTransforms` | JSON | Frame transforms for display in Foxglove |
+| `/events/device_status`, `/events/device_connection` | — | JSON | Device status and connection events |
+| `/events/operator_tag`, `/events/subtask_state` | — | JSON | Button tags and subtask events |
+
+- `<codec>` is `h264`, `h265` or `mjpeg`, set by the project's export video codec; video reuses the transcoded stream and is not encoded a second time.
+- The camera count matches LeRobot: 6 in Dual gripper, 8 in Dual gripper + stereo headset, 7 in Dual gripper + headset right eye.
+- Every state and action message carries two forms: nested by part (`left_tcp{x,y,z,r1..r6}`, `left_gripper.pos`, `right_tcp`, `right_gripper.pos`, plus `head{…}` in headset modes) and the flat array `values[]` (same order as LeRobot). The pose origin and 6-D rotation convention are the same as the [LeRobot dataset](#lerobot).
+- The file is uncompressed, with no `/tf_static` and no attachments.
+
+#### Metadata records {#mcap-metadata}
+
+| Name | Main content |
+|---|---|
+| `xense_train_mcap` | `format_version` (`1`), `nominal_encoder_fps` (`30`), `timing` (`reference_camera_timestamps`), `rows`, `state_dim`, `robot_type`, `tcp_frame_convention`, `headset_mount`, `dimension_names` (comma-separated dimension names), `state_action_mapping` |
+| `episode` | The recording itself: `episode_id`, `project_id`, `task_id`, `task_name`, `prompt` (language instruction), `capture_mode`, `started_at_ms`, left / right gripper travel calibration, camera calibration, capture devices and versions, grid alignment tables and more |
+| `xumi_lerobot_episode` | `xumi_collection_devices` (capture devices) and `taccap_extrinsics` (tracker extrinsics), the same as LeRobot's `meta/` side files |
+| `xense_lerobot_video_stats` | Per-stream video frame counts (when present) |
+
+#### Compared with the raw recording {#mcap-vs-raw}
 
 | | Raw recording | Exported `.train.mcap` |
 |---|---|---|
 | Where | On the backpack's data drive; [download individual recordings](#raw-mcap) in engineering mode | Downloaded or uploaded to a remote backend |
-| Rate | Each stream at its device's native rate: visuotactile 120fps, wrist fisheye 30fps, gripper opening and IMU 100Hz | All aligned to 30Hz |
+| Rate | Each stream at its device's native rate: visuotactile 120fps, wrist fisheye 30fps, gripper opening and IMU 100Hz | Images and state / action aligned to the left wrist fisheye frame times (nominally 30fps); sensors keep their native rates |
 | Images | Raw frames, not rectified | Rectified according to the project settings |
+
+#### ZIP layout {#mcap-zip}
+
+The downloaded ZIP is stored without compression, with paths `<project name>/<prefix>-<task name>-<YYMMDD>/<episode ID>.train.mcap`. The prefix is `taccap-g1` for Dual gripper and `xtac-umi-g1` for both headset modes; the date is the recording start date in Beijing time, and a task that spans several days is split into several folders.
 
 ## Downloading raw recordings {#raw-mcap}
 
