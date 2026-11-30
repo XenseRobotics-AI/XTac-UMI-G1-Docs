@@ -1,6 +1,6 @@
 # Network and console access
 
-This page explains how to open the XTac UMI Collector console (below, "the console"). The recommended way is the bundled tablet over USB, which can also put the backpack and the tablet on the site Wi-Fi together.
+This page explains how to open the XTac UMI Collector console (below, "the console"). The recommended way is to connect the bundled tablet to the backpack hotspot; you can also cable the tablet to the backpack, which can put the backpack and the tablet on the site Wi-Fi together.
 
 ## Identifying the unit: by its label, not by IP {#label}
 
@@ -12,7 +12,21 @@ The body label shows the device's SN, hotspot name and password, IP and mDNS add
 - **Site network IP**: once on a site network, every unit's IP differs and changes; never write it into a fixed procedure or configuration file.
 - **Identifying a unit**: always by SN (see System → [Device information](system.md#device-info)) and hotspot name.
 
-## Recommended: the tablet over USB {#tablet}
+## Recommended: the backpack hotspot {#softap}
+
+Connect the bundled tablet (or a phone or computer) to the backpack hotspot:
+
+1. Join the backpack hotspot; its name and password are on the body label.
+2. Open `http://192.168.44.1` in a browser.
+
+!!! note "Collector 0.5.0 enables the hotspot during initial network setup"
+    Use "Turn on hotspot" in System → [Network / Setup](system.md#wifi); the device remembers it. You can reach the console with the [tablet over USB](#tablet) first to turn it on. The hotspot is 5GHz only; 2.4GHz-only devices will not see it.
+
+- **iOS / Safari**: type the full `http://` prefix in the address bar.
+- **Several backpacks**: check the hotspot name against the body label before joining.
+- **No network hopping**: turn off auto-join for other saved networks so the device does not switch away mid-collection.
+
+## Alternative: the tablet over USB {#tablet}
 
 Cable the tablet to the backpack's front `HOST1` or `HOST2` port and unlock the tablet. Once connected, the backpack opens System → Network / Setup on the tablet by itself, with no Wi-Fi to join and no address to type.
 
@@ -24,20 +38,6 @@ Cable the tablet to the backpack's front `HOST1` or `HOST2` port and unlock the 
 ### Putting the backpack on Wi-Fi from the tablet {#tablet-wifi}
 
 Pick the site's 5GHz Wi-Fi on this page and enter its password: the backpack and the tablet **join that network together**. Once the backpack is confirmed on the same network, the tablet switches to the backpack's Wi-Fi address automatically and you can unplug the USB cable.
-
-## The backpack hotspot {#softap}
-
-Without a tablet, reach the backpack over its hotspot:
-
-1. Join the backpack hotspot from a phone, tablet or computer (name and password on the body label).
-2. Open `http://192.168.44.1` in a browser.
-
-!!! note "Collector 0.5.0 enables the hotspot during initial network setup"
-    Use "Turn on hotspot" in System → [Network / Setup](system.md#wifi); the device remembers it. You can reach the console with the [tablet over USB](#tablet) first to turn it on. The hotspot is 5GHz only; 2.4GHz-only devices will not see it.
-
-- **iOS / Safari**: type the full `http://` prefix in the address bar.
-- **Several backpacks**: check the hotspot name against the body label before joining.
-- **No network hopping**: turn off auto-join for other saved networks so the device does not switch away mid-collection.
 
 ## Device name {#mdns}
 
