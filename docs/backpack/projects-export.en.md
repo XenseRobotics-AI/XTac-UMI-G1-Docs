@@ -74,6 +74,13 @@ Click Export on a task row to open "Export task data":
 
 Download the archive in the browser when it is ready. For XHE, select recordings by task to download a ZIP containing the original `.xhe.mcap` files. Multiple XHE recordings can also be selected from earlier projects.
 
+Tick "Delete data from the backpack after the download completes" to free space after downloading, and pick one "What to delete" option:
+
+- **Recordings and export package** (default): delete the original files of these recordings and the package you just downloaded.
+- **Recordings only**: keep the package so you can download it again.
+
+Nothing is deleted until the package has fully reached your computer; an interrupted download deletes nothing, and downloading again does not delete a second time. Deletion works like [archiving](#archive): the records stay, but these recordings can no longer be played back or exported again.
+
 ### Upload to remote {#upload}
 
 Pick an [upload backend](system.md#upload) (or create one on the spot); optionally tick "Automatically archive after upload (delete local source files; keep metadata only)".
@@ -101,9 +108,11 @@ A standard LeRobotDataset v3 at 30fps, with `meta/`, `data/` and `videos/`. The 
 
 | Capture mode | `robot_type` | Video streams | State / action dims |
 |---|---|---|---|
-| Dual gripper | `bi_taccap_gripper` | 6 | 20 |
-| Dual gripper + stereo headset | `xtac_umi_g1` | 8 | 29 |
-| Dual gripper + headset right eye | `xtac_umi_g1` | 7 | 29 |
+| Dual gripper | `bi_taccap_gripper` | 6 | 20 (32 with TCP velocity) |
+| Dual gripper + stereo headset | `xtac_umi_g1` | 8 | 29 (41 with TCP velocity) |
+| Dual gripper + headset right eye | `xtac_umi_g1` | 7 | 29 (41 with TCP velocity) |
+
+**TCP velocity**: when the headset app reported tracker velocity during recording, 12 more dims are appended to state and action: `left_tcp.vx/vy/vz/wx/wy/wz` and `right_tcp.vx/vy/vz/wx/wy/wz`, the linear (m/s) and angular (rad/s) velocity of the left and right TCP, in the same frame as the poses. The first 20 / 29 dims keep their order. Whether a dataset has these 12 dims is decided by its first recording; a dataset cannot mix recordings with and without velocity, and exporting such a mix reports a dimension conflict.
 
 It also includes `meta/taccap_extrinsics.json` (tracker extrinsics) and `meta/xumi_collection_devices.json` (which devices recorded each episode and which version exported it).
 

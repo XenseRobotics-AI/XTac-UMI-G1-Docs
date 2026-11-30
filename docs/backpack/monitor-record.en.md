@@ -9,7 +9,7 @@ This page covers the console's "Live monitoring" page. Button gestures, LED patt
 ![Earlier Live monitoring screen. Collector 0.5.0 distinguishes the left and right grippers](../assets/backpack/monitor-live-en.webp)
 
 - **Top bar**: device status (bandwidth, CPU, memory, disk, cameras, live time, recording time, system).
-- **Middle**: the side columns each hold one gripper's fisheye view plus its left-finger / right-finger visuotactile feeds; the center column holds the headset's stereo pair, the "Arm / headset pose" 3D view (with a trail of about 1.5 seconds behind each end effector) and, below it, the left and right gripper opening-angle cards.
+- **Middle**: the side columns each hold one gripper's fisheye view plus its left-finger / right-finger visuotactile feeds; the center column holds the headset's stereo pair, the "Arm / headset pose" 3D view (with a trail of about 1.5 seconds behind each end effector; "Reset view" turns the view to face the direction the wearer is facing) and, below it, the left and right gripper opening-angle cards.
 - **Bottom**: from the left, the "Current task episodes" card, the project / task selectors with the record button, and the "Live monitoring" connection card ("Stop streaming", "Refresh devices").
 
 ## Confirm in the console before recording {#checks}
@@ -110,7 +110,7 @@ The current reference ranges are below (in metres); later versions may fine-tune
 
 With the head range, the hands sit roughly 10–50 cm in front of the headset, 5–40 cm either side of the body's midline and 30–70 cm below the headset: arms hanging naturally, forearms forward, hands apart.
 
-The pose view's "Start box" toggle can show this range: green is inside, orange is out of range, gray means that hand has no pose.
+The pose view's "Start box" toggle can show this range: green is inside, orange is out of range, gray means that hand has no pose. The box and its toggle are hidden while recording.
 
 The two refusal messages:
 
