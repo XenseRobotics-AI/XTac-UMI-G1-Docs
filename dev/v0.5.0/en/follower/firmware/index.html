@@ -1989,7 +1989,7 @@
 <tbody>
 <tr>
 <td>1.3.1</td>
-<td>Bundled with SDK 0.5.0 and uses command set V2.11. Stores separate fisheye calibration for 640×480 and 1920×1080.<br>Adds IMU calibration and magnetometer capture, and improves initialization and homing.</td>
+<td>Bundled with SDK 0.5.0 / 0.5.1 and uses command set V2.11. Stores separate fisheye calibration for 640×480 and 1920×1080.<br>Adds IMU calibration and magnetometer capture, and improves initialization and homing.</td>
 </tr>
 <tr>
 <td>1.2.17</td>
@@ -2076,7 +2076,7 @@ Without a power-cycle the gripper appears to work normally but silently loses da
 </li>
 </ol>
 <h2 id="motor-version">Motor firmware version<a class="headerlink" href="#motor-version" title="锚点链接">¶</a></h2>
-<p>SDK 0.5.0 ships EL05 motor firmware <strong>1.0.5.0.4</strong>. EL05 requires 1.0.5.0.4 or later. Older versions may cause irregular speed feedback or motion jitter. Contact <a href="../../common/reference/#support">technical support</a> for the required file and upgrade guidance.</p>
+<p>SDK 0.5.1 ships EL05 motor firmware <strong>1.0.5.0.4</strong>. EL05 requires 1.0.5.0.4 or later. Older versions may cause irregular speed feedback or motion jitter. Contact <a href="../../common/reference/#support">technical support</a> for the required file and upgrade guidance.</p>
 <p>Check the version (do not run this while control is running; the read may stop the motor; requires gripper firmware 1.2.14 or later):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>

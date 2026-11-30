@@ -2098,7 +2098,7 @@
 
 
 <h1 id="sdk--development">SDK &amp; development<a class="headerlink" href="#sdk--development" title="锚点链接">¶</a></h1>
-<p><code>xense.taccap</code> (repository <a href="https://github.com/XenseRobotics-AI/TacCap-Gripper">TacCap-Gripper</a>) is the SDK for the XTac UMI G1 grippers. It provides both Python and C++ interfaces, for writing your own programs that read the leader gripper and control the follower gripper. This page is written for SDK 0.5.0.</p>
+<p><code>xense.taccap</code> (repository <a href="https://github.com/XenseRobotics-AI/TacCap-Gripper">TacCap-Gripper</a>) is the SDK for the XTac UMI G1 grippers. It provides both Python and C++ interfaces, for writing your own programs that read the leader gripper and control the follower gripper. This page is written for SDK 0.5.1.</p>
 <h2 id="scope">What it can do<a class="headerlink" href="#scope" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2143,11 +2143,11 @@
 <p><code>scan_grippers()</code> and every example script, on startup, stop the gripper data streams other programs are using, and a follower gripper that is holding an object releases its torque. Do not scan or run example scripts while collection or control is running; in your own program, scan only once at startup.</p>
 </div>
 <h2 id="python">Install<a class="headerlink" href="#python" title="锚点链接">¶</a></h2>
-<p><strong>We recommend using the collection environment directly</strong>: once the data-collection repository <code>xense-taccap-lerobot</code> v0.1.6 is set up per <a href="../pc/install/">Installation</a> it already includes SDK 0.5.0 (submodule <code>third_party/taccap-gripper</code>), and the source and example scripts are all in that directory. To verify:</p>
+<p><strong>We recommend using the collection environment directly</strong>: once the data-collection repository <code>xense-taccap-lerobot</code> v0.1.6 is set up per <a href="../pc/install/">Installation</a> it already includes SDK 0.5.1 (submodule <code>third_party/taccap-gripper</code>), and the source and example scripts are all in that directory. To verify:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>third_party/taccap-gripper
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t; print(t.hello())"</span>
 </span></code></pre></div>
-<p>It should print <code>taccap-gripper OK; version 0.5.0</code>. If the version is wrong, pull the submodules and rerun <code>./setup_env.sh --install</code>, see <a href="../pc/versions/#repo-update">Repo and submodule update</a>.</p>
+<p>It should print <code>taccap-gripper OK; version 0.5.1</code>. If the version is wrong, pull the submodules and rerun <code>./setup_env.sh --install</code>, see <a href="../pc/versions/#repo-update">Repo and submodule update</a>.</p>
 <h3 id="standalone">Standalone install (Backpack Kit, or without the data-collection repository)<a class="headerlink" href="#standalone" title="锚点链接">¶</a></h3>
 <p>Backpack Kit customers, and computers that do not use the data-collection repository, install from scratch per <a href="../follower/setup/#install">Follower gripper · Install the SDK and set up the host</a>: Miniforge → <code>v4l-utils</code> → download the SDK → create the mamba environment → build and install → host setup. Leader and follower grippers use the same steps.</p>
 <h3 id="self-check">Hardware self-check<a class="headerlink" href="#self-check" title="锚点链接">¶</a></h3>
@@ -2300,7 +2300,7 @@ Firmware upgrades: for a leader gripper see <a href="../pc/versions/#ota">Firmwa
 <p>The collection environment has no visuotactile inference engine, so marker flow, resultant force and depth fail with <code>No module named 'onnxruntime'</code>. When running in the collection environment, add <code>--no-force</code> to <code>rerun_viewer.py</code> and <code>gripper_console.py --rerun</code>, and <code>--outputs rectify,difference</code> to <code>tactile_sensor.py</code>. The standalone <code>taccap</code> environment does not have this limit.</p>
 </div>
 <h2 id="migrate">Migrating from older versions<a class="headerlink" href="#migrate" title="锚点链接">¶</a></h2>
-<p>The full list of changes is in the SDK's <a href="https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.0/CHANGELOG.md">CHANGELOG</a>. These notes start from SDK 0.4.3.</p>
+<p>The full list of changes is in the SDK's <a href="https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.1/CHANGELOG.md">CHANGELOG</a>. These notes start from SDK 0.4.3.</p>
 <p><strong>0.4.3 → 0.4.4</strong> (no API changes)</p>
 <ul>
 <li>New <a href="#tactile">visuotactile</a> and <a href="#full-chain">full-chain check</a> examples.</li>
@@ -2330,6 +2330,11 @@ Firmware upgrades: for a leader gripper see <a href="../pc/versions/#ota">Firmwa
 <li>From firmware 1.3.1, the IMU accelerometer and gyroscope (6 axes) report at up to 1125Hz and the magnetometer at up to 100Hz; high-rate IMU needs the timed exchange <code>start_exchange()</code>. 1125Hz is the firmware reporting limit; recording and delivery rates depend on the collection workflow. Follower motor status refreshes at the requested rate, and timed exchange receives motor status and IMU while sending targets. Followers add accelerometer and gyroscope calibration and magnetometer capture, with improved initialization and homing.</li>
 <li><code>close()</code> releases the wrist camera, so the same camera can be reopened right after.</li>
 <li>Firmware can be flashed with <code>ota_update.py slave left</code>, selecting a gripper by role plus side.</li>
+</ul>
+<p><strong>0.5.0 → 0.5.1</strong> (2026-11-25, backward compatible, bundled firmware unchanged)</p>
+<ul>
+<li><code>find_left()</code> / <code>find_right()</code> take an optional role: <code>find_left(role=t.Role.Follower)</code> (C++ <code>find_left(Role::Follower)</code>). Without it they still return the first unit found on that side, whatever its role; with a leader and a follower on the same side of one host that may be the wrong one, and a warning is logged. Programs that want one role should pass <code>role</code>.</li>
+<li>The example visuotactile viewers (<code>tactile_sensor.py</code> and others) no longer show the image mirrored; they now rotate 90° clockwise, like the Backpack Kit and the collection driver. Examples only; the SDK's own output is unchanged.</li>
 </ul>
 
 

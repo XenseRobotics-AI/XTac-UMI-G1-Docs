@@ -2096,7 +2096,7 @@
 <h2 id="required">必须升级到最新版本<a class="headerlink" href="#required" title="锚点链接">¶</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">采集前先把各项都升到下表版本，这不是可选项</p>
-<p>固件带<a href="#v21">命令集 V2.1</a> 才支持行程标定，SDK 0.5.0 附带的镜像修掉了<a href="#ota-when">已知缺陷</a>，三者齐了 <code>gripper.pos</code> 归一化才成立。主夹爪缺标定或固件过低会被拒绝连接；其它不配套组合照常落盘，但数据对不上。</p>
+<p>固件带<a href="#v21">命令集 V2.1</a> 才支持行程标定，SDK 0.5.1 附带的镜像修掉了<a href="#ota-when">已知缺陷</a>，三者齐了 <code>gripper.pos</code> 归一化才成立。主夹爪缺标定或固件过低会被拒绝连接；其它不配套组合照常落盘，但数据对不上。</p>
 </div>
 <table>
 <thead>
@@ -2114,12 +2114,12 @@
 </tr>
 <tr>
 <td><code>xense.taccap</code> SDK</td>
-<td><strong>0.5.0</strong></td>
+<td><strong>0.5.1</strong></td>
 <td><code>python -c "import xense.taccap as t; print(t.__version__)"</code></td>
 </tr>
 <tr>
 <td>夹爪固件</td>
-<td>主、从夹爪 <strong>≥ 1.3.1</strong>（随 SDK 0.5.0 附带）</td>
+<td>主、从夹爪 <strong>≥ 1.3.1</strong>（随 SDK 0.5.1 附带）</td>
 <td>跑 <a href="../calibration/#41"><code>calibrate.py</code></a> 或<a href="#check-versions">直接读</a></td>
 </tr>
 <tr>
@@ -2211,12 +2211,12 @@
 <tr>
 <td><code>xense.taccap</code> SDK</td>
 <td>与主仓库子模块 <code>third_party/taccap-gripper</code> 配套</td>
-<td>0.5.0（tag <code>v0.5.0</code>）</td>
+<td>0.5.1（tag <code>v0.5.1</code>）</td>
 </tr>
 <tr>
 <td>夹爪固件</td>
 <td>主、从夹爪 ≥ 1.3.1</td>
-<td>主、从夹爪均为 1.3.1，命令集 V2.11，随 SDK 0.5.0 提供，以 <code>firmware/manifest.json</code> 为准</td>
+<td>主、从夹爪均为 1.3.1，命令集 V2.11，随 SDK 0.5.1 提供，以 <code>firmware/manifest.json</code> 为准</td>
 </tr>
 <tr>
 <td><code>xensesdk</code></td>
@@ -2269,7 +2269,7 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="s">import xense.taccap as t</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="s">from xense.taccap import scan_grippers, LeaderGripper, Cmd</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="s">print("xense.taccap", t.__version__, "(需要 &gt;= 0.5.0)")</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="s">print("xense.taccap", t.__version__, "(需要 &gt;= 0.5.1)")</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="s">for ep in scan_grippers():</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="s">    g = LeaderGripper(mcu_device=ep.mcu_device)   # 只读版本,主从夹爪通用</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="s">    ack = g.transport.send_cmd(Cmd.GetVersion, b"", 500)</span>
@@ -2277,7 +2277,7 @@
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="s">EOF</span>
 </span></code></pre></div>
 <p>刷固件前的输出（两只主夹爪，旧版 <code>fw</code> 1.2.5，刷完应为 1.3.1）：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>xense.taccap 0.5.0 (需要 &gt;= 0.5.0)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>xense.taccap 0.5.1 (需要 &gt;= 0.5.1)
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  TCGU01A28Z0023m  Left   fw=1.2.5
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  TCGU01A28Z0024m  Right  fw=1.2.5
 </span></code></pre></div>
@@ -2304,9 +2304,10 @@
 <h2 id="whats-new">更新要点<a class="headerlink" href="#whats-new" title="锚点链接">¶</a></h2>
 <p>拉到任一新版本后都<strong>必须重跑 <code>./setup_env.sh --install</code></strong>，见<a href="#repo-update">仓库与子模块更新</a>。</p>
 <h3 id="whats-new-016">0.1.6<a class="headerlink" href="#whats-new-016" title="锚点链接">¶</a></h3>
-<p>2026-11-23 发布。配套的 <code>lerobot-xense</code> 版本为 0.5.1，两个数采仓库均更新 SDK 子模块至 0.5.0。</p>
+<p>2026-11-25 发布。配套的 <code>lerobot-xense</code> 版本为 0.5.1，两个数采仓库均更新 SDK 子模块至 0.5.1。</p>
 <ul>
-<li>夹爪 SDK 升到 <strong>0.5.0</strong>，附带固件升到主夹爪 / 从夹爪 <strong>1.3.1</strong>，请<a href="#ota">刷固件</a>。1.3.1 为腕部相机的 640×480 与 1920×1080 各存一份鱼眼内参；SDK 按固件能力自动适配，在 1.2.7 / 1.2.17 上照常运行。SDK 自身的变化见 <a href="../../sdk/#migrate">SDK · 从旧版本迁移</a>。</li>
+<li>夹爪 SDK 升到 <strong>0.5.1</strong>，附带固件升到主夹爪 / 从夹爪 <strong>1.3.1</strong>，请<a href="#ota">刷固件</a>。1.3.1 为腕部相机的 640×480 与 1920×1080 各存一份鱼眼内参；SDK 按固件能力自动适配，在 1.2.7 / 1.2.17 上照常运行。SDK 自身的变化见 <a href="../../sdk/#migrate">SDK · 从旧版本迁移</a>。</li>
+<li><strong>视触觉画面方向修正</strong>：以前驱动用转置把竖版画面转成横版，转置等于顺时针转 90° 再左右翻转，所以 PC 版录的视触觉图与背包版左右镜像（接触点、剪切方向都反了）。现在改为顺时针旋转 90°，与背包版一致。新旧录制的视触觉画面方向不同，不要混进同一个数据集；旧数据集的视触觉帧左右翻转一次即与新版一致。</li>
 <li>从夹爪（<code>--robot.role=follower</code>）可以录制：开口度改为读电机状态并按设备自己的行程标定换算，与 SDK 的 <code>g.position()</code> 一致；只读，不使能电机。</li>
 <li>1920×1080 腕部相机可以打开：先请求 MJPEG 再设分辨率与帧率，<code>--robot.wrist_camera_width=1920 --robot.wrist_camera_height=1080</code> 不再报 <code>failed to set fps=30</code>。</li>
 <li>新型号视触觉模组（序列号带角色后缀，如 <code>GSPS01A29Z0023m</code>）和序列号末位为大写 <code>S</code> 的腕部相机能被识别。</li>
@@ -2345,12 +2346,12 @@
 <li>仓库、子模块与镜像地址迁到 <code>XenseRobotics-AI</code> 组织。</li>
 </ul>
 <h2 id="repo-update">仓库与子模块更新<a class="headerlink" href="#repo-update" title="锚点链接">¶</a></h2>
-<p>客户数采仓库 <code>xense-taccap-lerobot</code> 0.1.6 和 <code>lerobot-xense</code> 0.5.1 均使用 SDK 子模块 0.5.0。更新任一数采仓库后，在该仓库运行 <code>git fetch --tags --force</code> 和 <code>git submodule update</code>，随后在对应数采环境重新安装 SDK。以下是 <code>xense-taccap-lerobot</code> 的升级命令：</p>
+<p>客户数采仓库 <code>xense-taccap-lerobot</code> 0.1.6 和 <code>lerobot-xense</code> 0.5.1 均使用 SDK 子模块 0.5.1。更新任一数采仓库后，在该仓库运行 <code>git fetch --tags --force</code> 和 <code>git submodule update</code>，随后在对应数采环境重新安装 SDK。以下是 <code>xense-taccap-lerobot</code> 的升级命令：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>--force
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>git<span class="w"> </span>checkout<span class="w"> </span>v0.1.6
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive<span class="w"> </span>--progress
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>./setup_env.sh<span class="w"> </span>--install<span class="w">     </span><span class="c1"># 对齐依赖并重编 xense.taccap</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>git<span class="w"> </span>submodule<span class="w"> </span>status<span class="w">         </span><span class="c1"># 子模块应对应 v0.5.0</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>git<span class="w"> </span>submodule<span class="w"> </span>status<span class="w">         </span><span class="c1"># 子模块应对应 v0.5.1</span>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">拉完子模块必须重新编译 <code>xense.taccap</code></p>
@@ -2379,7 +2380,7 @@
 <div class="admonition warning">
 <p class="admonition-title">先升级 SDK，再刷固件</p>
 <ul>
-<li>镜像随 SDK 走：先把子模块升到 SDK 0.5.0，用它刷写与校验，才能刷到 1.3.1；绝不要用低于 0.1.7 的 SDK 刷。</li>
+<li>镜像随 SDK 走：先把子模块升到 SDK 0.5.1，用它刷写与校验，才能刷到 1.3.1；绝不要用低于 0.1.7 的 SDK 刷。</li>
 <li>先安装配套 SDK 再更新固件。主夹爪固件 1.2.7 起，IMU 与编码器设备时间戳改用 1 MHz 时基，约 71 分钟回绕。字段格式不变，但语义改变。自行解析设备时间戳的程序也要更新。</li>
 <li>镜像版本以 <code>firmware/manifest.json</code> 里的 <code>version</code> 为准，不要从 SDK 版本号推。</li>
 </ul>

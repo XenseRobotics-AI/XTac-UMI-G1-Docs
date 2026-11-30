@@ -1989,7 +1989,7 @@
 <tbody>
 <tr>
 <td>1.3.1</td>
-<td>随 SDK 0.5.0 附带，使用命令集 V2.11。640×480 与 1920×1080 分别存储鱼眼标定。<br>新版支持 IMU 校准及磁力计数据采集，并优化初始化和回零。</td>
+<td>随 SDK 0.5.0 / 0.5.1 附带，使用命令集 V2.11。640×480 与 1920×1080 分别存储鱼眼标定。<br>新版支持 IMU 校准及磁力计数据采集，并优化初始化和回零。</td>
 </tr>
 <tr>
 <td>1.2.17</td>
@@ -2076,7 +2076,7 @@
 </li>
 </ol>
 <h2 id="motor-version">电机固件版本<a class="headerlink" href="#motor-version" title="锚点链接">¶</a></h2>
-<p>SDK 0.5.0 随包提供 EL05 电机固件 <strong>1.0.5.0.4</strong>。EL05 要求 1.0.5.0.4 或以上，低版本可能导致速度反馈异常或运动抖动。按<a href="../../common/reference/#support">技术支持</a>指引获取所需文件并升级。</p>
+<p>SDK 0.5.1 随包提供 EL05 电机固件 <strong>1.0.5.0.4</strong>。EL05 要求 1.0.5.0.4 或以上，低版本可能导致速度反馈异常或运动抖动。按<a href="../../common/reference/#support">技术支持</a>指引获取所需文件并升级。</p>
 <p>查看版本（不要在控制运行时执行，读取可能让电机停下；需要夹爪固件 1.2.14 及以上）：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>
