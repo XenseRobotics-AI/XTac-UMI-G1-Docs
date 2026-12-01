@@ -51,6 +51,300 @@ Both configurations ([Backpack Kit](../backpack/index.md) / [Developer Kit](../p
     - Write: `fisheye_cal.py set-fisheye right --from-npz cam.npz` (add `--follower` for a follower gripper).
     - When recording on the Developer Kit, `--robot.wrist_undistort=true` rectifies with this gripper's flash intrinsics before writing; falling back to the reference intrinsics warns and is recorded in `meta/hardware.json`. See [Wrist camera fisheye undistortion](../pc/recording.md#57).
 
+    Field-by-field meanings and a ready-to-run OpenCV example are in the next two questions.
+
+??? question "How are the undistortion parameters stored in an `.xhe.mcap`, and what does each field mean?"
+
+    They live in the file-level metadata record `xhe.capture`, under the `taccap.recording` key, as `xumi.camera_calibration.v1`, keyed by camera topic; the wrist camera is `/camera/{left|right}/fisheye/h264`. Below is the actual content from a 1920×1080 recording (numbers truncated):
+
+    ```json
+    {
+      "rectify_kind": "fisheye",
+      "source_size": [1920, 1080],
+      "rectified": false,
+      "rectify_enabled": false,
+      "rectify_config": {
+        "fx": 474.6485, "fy": 473.8540, "cx": 969.8588, "cy": 555.7504,
+        "k1": -0.01787, "k2": -0.00044, "k3": -0.00084, "k4": -0.00006,
+        "calibrated_width": 1920, "calibrated_height": 1080,
+        "balance": 0.0, "edge_compression": 0.0
+      },
+      "projection": {
+        "model": "opencv_fisheye",
+        "width": 1920, "height": 1080,
+        "camera_matrix": [[474.6485, 0.0, 969.8588], [0.0, 473.8540, 555.7504], [0.0, 0.0, 1.0]],
+        "distortion_coefficients": [-0.01787, -0.00044, -0.00084, -0.00006]
+      }
+    }
+    ```
+
+    | Field | Meaning |
+    |---|---|
+    | `source_size` | Width and height of the raw wrist frames in this file |
+    | `rectified` | Whether the pixels in the file are **already** rectified. `false` means raw fisheye; if `true`, do not rectify again |
+    | `rectify_enabled` | Export switch frozen at record start: whether export applies undistortion |
+    | `rectify_config` | The undistortion recipe. Independent of whether the pixels are already rectified, so the remap table can be rebuilt offline |
+    | `fx` / `fy` | Focal length in pixels, in the units of `calibrated_width × calibrated_height` |
+    | `cx` / `cy` | Principal point in pixels, on the same basis |
+    | `k1`–`k4` | Kannala-Brandt radial distortion coefficients acting on the incidence angle θ; **resolution-independent** and never scaled |
+    | `calibrated_width` / `calibrated_height` | Resolution the eight intrinsics were calibrated at: 640×480 (VGA slot) or 1920×1080 (the 1080p slot introduced in firmware 1.3.1) |
+    | `balance` | Framing 0–1: 0 = natural focal length cropped to no black border; 1 = 0.70× wide view keeping the full-frame border |
+    | `edge_compression` | Edge compression 0–1: 0 = standard pinhole projection; 1 = progressive edge compression, a wider usable view with less stretch |
+    | `projection` | Geometry of the pixels in this file. For raw fisheye it is the `opencv_fisheye` K and D, already converted to `source_size` |
+
+    The eight intrinsics are written into each gripper's flash by the production test tool; the xhe file only records the copy read at record start together with its calibration resolution, so the same remap table can be rebuilt on a machine without the device.
+
+    The device rebuilds the projection with the OpenCV fisheye (Kannala-Brandt) model:
+
+    ```text
+    f' = f × (1 − 0.30 · balance)          # balance 0 → natural focal; 1 → 0.70× wide
+    α  = 1 − 0.50 · edge_compression       # 0 → standard pinhole; 1 → atan edge compression
+    r  = |((u − cx)/f'x, (v − cy)/f'y)|    # pixel (u, v) in the undistorted image
+    θ  = atan(α · r) / α
+    θd = θ · (1 + k1θ² + k2θ⁴ + k3θ⁶ + k4θ⁸)
+    x  = cx + fx · (u − cx)/f'x · θd/r     # same for y
+    ```
+
+    - **Valid pixels**: the source coordinate must lie inside the frame and inside a circle centred on the principal point with radius `0.99 × min(cx, W−1−cx, cy, H−1−cy)`. This lens's image circle is essentially inscribed in the frame height, so undistorting the whole frame leaves black borders at the top, bottom and sides.
+    - **Crop**: `balance = 0` takes the largest centred all-valid rectangle; `balance = 1` uses the full frame and keeps the black border; values in between interpolate linearly. The crop is then scaled back to `source_size`, so the exported shape matches the raw frames.
+    - **The two intrinsics slots are not interchangeable**: 640×480 and 1920×1080 are different crops, so `fx` / `cx` cannot be scaled per axis. Only a 4:3 capture can reuse the 640×480 intrinsics by scaling; a 16:9 capture must use the 1080p slot, otherwise the recording is flagged with a size mismatch and recording is refused while correction is on.
+    - **Intrinsic source**: `fisheye_calibration_sources` in the same recording says whether each side is `per_unit` (calibrated on this gripper) or `model_default` (uncalibrated, model-level reference intrinsics).
+    - **In Foxglove / Rerun**: the file also carries a `/camera/{side}/wrist/calibration` channel (`foxglove.CameraCalibration`, with the model reported as `kannala_brandt`), and both tools render the undistorted view directly; for your own code the JSON above is simpler.
+
+??? question "How do I rectify the wrist fisheye, crop the black border and save it with OpenCV?"
+
+    The script below reads the calibration and the wrist video from an `.xhe.mcap`, decodes one frame, undistorts and crops it with the same recipe the device uses, and saves a PNG. It has been run against 0.5.x `.xhe.mcap` files (1920×1080, both sides).
+
+    ```bash
+    pip install numpy opencv-python-headless mcap
+    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 5 -o left.png
+    ```
+
+    ```python
+    #!/usr/bin/env python3
+    """Read the wrist fisheye calibration from an .xhe.mcap, decode one frame,
+    undistort it with the device's own recipe, crop the black border and save it.
+
+    Dependencies: pip install numpy opencv-python-headless mcap
+    Usage: python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 0 -o out.png
+    """
+    import argparse, json, os, tempfile
+    import numpy as np
+    import cv2
+
+
+    # --- 1. Calibration from the xhe.mcap metadata -------------------------------
+    def read_calibration(mcap_path, side):
+        from mcap.reader import make_reader
+        topic = f"/camera/{side}/fisheye/h264"
+        with open(mcap_path, "rb") as f:
+            for md in make_reader(f).iter_metadata():
+                if md.name != "xhe.capture":
+                    continue
+                episode = json.loads(md.metadata["taccap.recording"])
+                cameras = json.loads(episode["xumi.camera_calibration.v1"])["cameras"]
+                if topic in cameras:
+                    return cameras[topic]
+        raise SystemExit(f"no calibration for {topic} in {mcap_path}")
+
+
+    # --- 2. Wrist H.264 stream to a temp file, decoded by OpenCV ------------------
+    def varint(buf, i):
+        value = shift = 0
+        while True:
+            byte = buf[i]; i += 1
+            value |= (byte & 0x7F) << shift
+            if not byte & 0x80:
+                return value, i
+            shift += 7
+
+
+    def compressed_video_payload(buf):
+        """foxglove.CompressedVideo: field 3 = data (bytes). Only that field is needed."""
+        i = 0
+        while i < len(buf):
+            key, i = varint(buf, i)
+            field, wire = key >> 3, key & 7
+            if wire == 2:
+                length, i = varint(buf, i)
+                value = buf[i:i + length]; i += length
+                if field == 3:
+                    return value
+            elif wire == 0:
+                _, i = varint(buf, i)
+            elif wire == 5:
+                i += 4
+            elif wire == 1:
+                i += 8
+            else:
+                break
+        return None
+
+
+    def read_frame(mcap_path, side, index):
+        from mcap.reader import make_reader
+        topic = f"/camera/{side}/wrist/video"
+        with tempfile.NamedTemporaryFile(suffix=".h264", delete=False) as tmp:
+            path = tmp.name
+        try:
+            with open(mcap_path, "rb") as f, open(path, "wb") as out:
+                for _, _, msg in make_reader(f).iter_messages(topics=[topic]):
+                    payload = compressed_video_payload(msg.data)
+                    if payload:
+                        out.write(payload)
+            cap = cv2.VideoCapture(path)
+            frame = None
+            for i in range(index + 1):
+                ok, frame = cap.read()
+                if not ok:
+                    raise SystemExit(f"decode failed: {path} has only {i} frames")
+            cap.release()
+            return frame
+        finally:
+            os.unlink(path)
+
+
+    # --- 3. Undistort with the device's recipe -----------------------------------
+    def undistort_maps(cal):
+        """Returns (map1, map2, K, K'), the same geometry as the device's map builder."""
+        width, height = cal["source_size"]
+        K = np.array(cal["projection"]["camera_matrix"], np.float64)
+        D = np.array(cal["projection"]["distortion_coefficients"], np.float64).reshape(-1, 1)
+        recipe = cal["rectify_config"]
+        balance = float(recipe.get("balance", 0.0))
+        alpha = 1.0 - 0.5 * float(recipe.get("edge_compression", 0.0))
+
+        # balance interpolates between 1.0 (natural focal) and 0.70 (wide); principal point fixed
+        focal = 1.0 + balance * (0.70 - 1.0)
+        K_new = K.copy()
+        K_new[0, 0] *= focal
+        K_new[1, 1] *= focal
+
+        if alpha == 1.0:                      # usual case: standard pinhole projection
+            m1, m2 = cv2.fisheye.initUndistortRectifyMap(
+                K, D, np.eye(3), K_new, (width, height), cv2.CV_32FC1)
+        else:                                 # edge compression: theta = atan(alpha*r)/alpha
+            xs, ys = np.meshgrid(np.arange(width, dtype=np.float64),
+                                 np.arange(height, dtype=np.float64))
+            nx = (xs - K_new[0, 2]) / K_new[0, 0]
+            ny = (ys - K_new[1, 2]) / K_new[1, 1]
+            r = np.hypot(nx, ny)
+            theta = np.arctan(alpha * r) / alpha
+            t2 = theta * theta
+            k1, k2, k3, k4 = D.ravel()
+            theta_d = theta * (1 + k1 * t2 + (k2 * t2 + (k3 * t2 + k4 * t2) * t2) * t2)
+            scale = np.where(r > 1e-12, theta_d / np.maximum(r, 1e-12), 1.0)
+            m1 = (K[0, 2] + K[0, 0] * nx * scale).astype(np.float32)
+            m2 = (K[1, 2] + K[1, 1] * ny * scale).astype(np.float32)
+        return m1, m2, K, K_new
+
+
+    def valid_mask(cal, K, K_new, alpha):
+        """Device rule: source inside the frame and inside 0.99x the shortest edge distance."""
+        width, height = cal["source_size"]
+        D = np.array(cal["projection"]["distortion_coefficients"], np.float64).ravel()
+        xs, ys = np.meshgrid(np.arange(width, dtype=np.float64),
+                             np.arange(height, dtype=np.float64))
+        nx = (xs - K_new[0, 2]) / K_new[0, 0]
+        ny = (ys - K_new[1, 2]) / K_new[1, 1]
+        r = np.hypot(nx, ny)
+        theta = np.arctan(alpha * r) / alpha
+        t2 = theta * theta
+        theta_d = theta * (1 + D[0] * t2 + (D[1] * t2 + (D[2] * t2 + D[3] * t2) * t2) * t2)
+        scale = np.where(r > 1e-12, theta_d / np.maximum(r, 1e-12), 1.0)
+        sx = K[0, 2] + K[0, 0] * nx * scale
+        sy = K[1, 2] + K[1, 1] * ny * scale
+        ok = (sx >= 0) & (sy >= 0) & (sx <= width - 1) & (sy <= height - 1)
+        radius = 0.99 * min(K[0, 2], width - 1 - K[0, 2], K[1, 2], height - 1 - K[1, 2])
+        if radius > 0:
+            ok &= (sx - K[0, 2]) ** 2 + (sy - K[1, 2]) ** 2 <= radius * radius
+        return ok
+
+
+    def half_up(value):
+        """Match the device: round half away from zero (Python round is banker's)."""
+        return int(np.floor(value + 0.5))
+
+
+    def crop_roi(ok, balance, low=0.05, iterations=24):
+        """Largest centred all-valid rectangle (bisection), then interpolate to full frame by balance."""
+        height, width = ok.shape
+        integral = np.zeros((height + 1, width + 1), np.int64)
+        integral[1:, 1:] = np.cumsum(np.cumsum(~ok, axis=0), axis=1)
+
+        def centered(scale):
+            w = int(np.clip(half_up(width * scale), 1, width))
+            h = int(np.clip(half_up(height * scale), 1, height))
+            left, top = (width - w) // 2, (height - h) // 2
+            return left, top, left + w, top + h
+
+        high = 1.0
+        for _ in range(iterations):
+            middle = (low + high) / 2
+            l, t, r, b = centered(middle)
+            if integral[b, r] - integral[t, r] - integral[b, l] + integral[t, l] == 0:
+                low = middle
+            else:
+                high = middle
+        vl, vt, vr, vb = centered(low)
+        b_ = float(np.clip(balance, 0.0, 1.0))
+        l = half_up(vl * (1 - b_)); t = half_up(vt * (1 - b_))
+        r = half_up(vr + (width - vr) * b_); b = half_up(vb + (height - vb) * b_)
+        l = max(0, min(l, width - 1)); t = max(0, min(t, height - 1))
+        r = max(l + 1, min(r, width)); b = max(t + 1, min(b, height))
+        return l, t, r - l, b - t
+
+
+    def process(image, cal):
+        width, height = cal["source_size"]
+        m1, m2, K, K_new = undistort_maps(cal)
+        alpha = 1.0 - 0.5 * float(cal["rectify_config"].get("edge_compression", 0.0))
+        full = cv2.remap(image, m1, m2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        l, t, w, h = crop_roi(valid_mask(cal, K, K_new, alpha),
+                              float(cal["rectify_config"].get("balance", 0.0)))
+        crop = full[t:t + h, l:l + w]
+        # Same as the device export: scale the crop back to the capture size, keeping the shape
+        return cv2.resize(crop, (width, height), interpolation=cv2.INTER_LINEAR), (l, t, w, h)
+
+
+    def main():
+        ap = argparse.ArgumentParser()
+        ap.add_argument("mcap")
+        ap.add_argument("--side", default="left", choices=["left", "right"])
+        ap.add_argument("--frame", type=int, default=0)
+        ap.add_argument("-o", "--out", default="rectified.png")
+        args = ap.parse_args()
+
+        cal = read_calibration(args.mcap, args.side)
+        print("calibration:", json.dumps(cal["projection"], ensure_ascii=False))
+        print("recipe     :", json.dumps(cal["rectify_config"], ensure_ascii=False))
+        image = read_frame(args.mcap, args.side, args.frame)
+        print("input      :", image.shape)
+        out, roi = process(image, cal)
+        cv2.imwrite(args.out, out)
+        print(f"crop roi   : left={roi[0]} top={roi[1]} {roi[2]}x{roi[3]}")
+        print("saved      :", args.out, out.shape)
+
+
+    if __name__ == "__main__":
+        main()
+    ```
+
+    Output (a 1920×1080 sample):
+
+    ```text
+    input      : (1080, 1920, 3)
+    crop roi   : left=121 top=68 1678x944
+    saved      : left.png (1080, 1920, 3)
+    ```
+
+    - **Same size as the raw frame**: the crop is scaled back to `source_size` so it drops straight into an existing training pipeline; delete the `cv2.resize` line to keep the bare crop instead.
+    - **If you already have a frame as an image**: drop `read_frame` and use `cv2.imread`; the undistort and crop parts stay as they are.
+    - **Do not run it on a file with `rectified: true`**: those pixels are already rectified, and a second pass over-undistorts.
+    - **Do not move `cx` to centre the image**: undistortion is around the principal point; a principal point off the frame centre is normal, and shifting it back introduces a tilt.
+    - **No extra FFmpeg / PyAV needed**: OpenCV decodes the H.264 with its bundled decoder.
+    - **Long recordings use temp disk**: the script writes the whole wrist stream to a temporary file before decoding, so it needs about as much space as the recording. To inspect only the opening frames, `break` out of the `iter_messages` loop after a packet count.
+
 ??? question "Where do the tactile intrinsics / rectification parameters come from?"
     They are fixed by the sensor model and available with the dataset; nothing is calibrated on site. The reference image is each episode's first frame of the `rectify` stream, and at export it is geometrically rectified in the orientation chosen for the project (700 × 400 by default, or 400 × 700 with a further 90° counterclockwise). Recording always keeps the raw image; rectification happens only at export. See [Wrist fisheye rectification](../backpack/system.md#undistort) and [Export formats](../backpack/projects-export.md#lerobot).
 

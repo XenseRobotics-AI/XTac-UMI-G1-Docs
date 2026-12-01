@@ -378,4 +378,6 @@ In these cases undistortion does not fail but falls back to the SDK's built-in r
 In code, prefer `Calibration::resolve_fisheye_for(width, height)` (returns `(calibration, is_reference, reason)`) over `read_fisheye()`. From SDK 0.5.0 with firmware 1.3.1, intrinsics are stored separately for 640×480 and 1920×1080 and picked by the camera resolution; a gripper calibrated only at the other resolution raises instead of falling back to the reference, see [SDK · Wrist camera and fisheye undistortion](../sdk/index.md#camera).
 
 - **Reference values are for viewing only**. Use device-specific intrinsics at the current resolution for measurement or visual calibration. See the [SDK fisheye calibration instructions](../sdk/index.md#camera) to write and verify calibration for that resolution.
+
+How these parameters are stored in the exported file, and how to rebuild the undistortion and crop with OpenCV, is in [FAQ · How undistortion parameters are stored in an xhe file](../product/faq.md#calibration).
 - **An off-center or slightly tilted rectified frame does not mean bad calibration**: undistortion centers on the principal point, not the frame center, and the sensor need not sit on the optical center (one unit: `cx = 359.1`, fingertip midpoint x = 360.1, about 1px apart). Do not change `cx`; forcing 320 makes it worse and adds tilt.
