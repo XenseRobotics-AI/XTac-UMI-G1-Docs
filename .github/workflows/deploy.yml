@@ -90,6 +90,25 @@ jobs:
           echo "target=${target}" >> "${GITHUB_OUTPUT}"
           echo "发布 ${{ github.ref_name }} → ${target}"
 
+      # 仓库于 2026-12-02 由 XTac-UMI-G1-Docs 改名为小写 xtac-umi-g1-docs,Pages 路径随之变化且旧路径不跳转。
+      # 补发改名前的旧提交时,源码里仍是旧站点地址;先统一换成当前 SITE_BASE,
+      # 否则 canonical、sitemap、英文旧地址跳转和文内绝对链接都会指向已 404 的旧路径。
+      - name: 统一改名前的旧站点地址
+        working-directory: src
+        run: |
+          set -euo pipefail
+          # 站点地址(Pages 路径区分大小写,必须换);仓库链接与页头仓库名(github.com 不区分大小写,换掉以免显示旧名)
+          old_site='https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs'
+          old_repo='XenseRobotics-AI/XTac-UMI-G1-Docs'
+          files="$(grep -rlF -e "${old_site}" -e "${old_repo}" mkdocs.yml docs || true)"
+          if [[ -n "${files}" ]]; then
+              echo "${files}" | xargs sed -i -e "s#${old_site}#${SITE_BASE}#g" \
+                  -e "s#${old_repo}#XenseRobotics-AI/${{ github.event.repository.name }}#g"
+          fi
+          left="$(grep -rF -e "${old_site}" -e "${old_repo}" mkdocs.yml docs | wc -l || true)"
+          echo "替换文件数: $(echo -n "${files}" | grep -c . || true),残留旧地址: ${left}"
+          [[ "${left}" -eq 0 ]]
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
