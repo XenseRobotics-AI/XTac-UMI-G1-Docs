@@ -33,7 +33,7 @@ sudo apt install -y git curl v4l-utils
 
 ```bash
 cd ~
-git clone --branch v0.5.1 https://github.com/XenseRobotics-AI/TacCap-Gripper.git
+git clone --branch v0.5.1 https://github.com/XenseRobotics-AI/taccap-gripper.git
 cd TacCap-Gripper
 ```
 

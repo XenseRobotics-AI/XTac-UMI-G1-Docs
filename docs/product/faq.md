@@ -29,7 +29,7 @@
     背包版导出的左手 TCP 在 `mirrored-v1` 下绕自身 X 轴转了 180°，所以相比同轴约定 **`r4..r6` 反号、`r1..r3` 不变**。`tcp.*` 与 `head.*` 同一取法。见[每帧记录内容](../pc/recording.md#53)与[导出格式](../backpack/projects-export.md#lerobot)。
 
 ??? question "`tcp.*` 和 `head.*` 分别是什么？在同一个世界系吗？"
-    - **`tcp.*`**：夹爪末端（两指中点）位姿，由追踪器位姿经内置的追踪器→末端变换换算得到。PC 版数据集不落追踪器原始位姿（Rerun 里的 `tracker pose` 仅供查看）；背包版原始 MCAP 记录头显与追踪器位姿，导出的才是换算后的 `tcp.*`。夹爪本体坐标系、末端定义与追踪器安装位置以 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description) 的 URDF / MJCF 为准；要改换算关系见 [RobotConfig](../pc/recording.md#robotconfig)。
+    - **`tcp.*`**：夹爪末端（两指中点）位姿，由追踪器位姿经内置的追踪器→末端变换换算得到。PC 版数据集不落追踪器原始位姿（Rerun 里的 `tracker pose` 仅供查看）；背包版原始 MCAP 记录头显与追踪器位姿，导出的才是换算后的 `tcp.*`。夹爪本体坐标系、末端定义与追踪器安装位置以 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) 的 URDF / MJCF 为准；要改换算关系见 [RobotConfig](../pc/recording.md#robotconfig)。
     - **`head.*`**：头显位姿，经同一套 Pico→world 变换映射进同一个世界系，布局也相同。它同时是观测和动作，策略可以像命令夹爪一样命令头部朝向。
 
 ## 内外参 {#calibration}

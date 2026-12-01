@@ -115,7 +115,7 @@ Velocities and accelerations are recorded as read; zeros while a device is still
 | Parent → child | `umi` | `pico-stereo` | `pico-mono` | Source |
 |---|---|---|---|---|
 | `{left,right}_tracker` → `{left,right}_tcp` | Required | Required | Required | each gripper's tracker-to-TCP calibration, as used at the start of the recording |
-| `{left,right}_tcp` → `{left,right}_wrist_optical` | Required | Required | Required | design values from the gripper model ([XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description)), not a per-unit calibration |
+| `{left,right}_tcp` → `{left,right}_wrist_optical` | Required | Required | Required | design values from the gripper model ([XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)), not a per-unit calibration |
 | `head` → `head_{left,right}_optical` | — | Required | — | camera extrinsics reported by the headset, converted into `head` |
 | `head` → `head_optical` | — | — | Required | as above |
 

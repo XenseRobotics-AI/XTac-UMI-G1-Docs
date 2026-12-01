@@ -1,13 +1,13 @@
 name: Deploy docs
 
 # 站点从 gh-pages 分支发布(仓库 Settings → Pages → Source 选 gh-pages / root):
-#   main → vA.B.C/ 子目录  https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/vA.B.C/
+#   main → vA.B.C/ 子目录  https://xenserobotics-ai.github.io/xtac-umi-g1-docs/vA.B.C/
 #          A.B.C 是发布的软件版本(XTac-UMI Collector 版本),不是文档仓库版本:
 #          先读页脚「文档 vX.Y.Z」,再到 docs/common/reference.md 版本表里查它配套的 Collector 版本。
 #          同一 Collector 版本重发会覆盖该目录(放该版本最新的文档)。
 #          根目录与 latest/ 只放跳转桩,指向最新版本;versions.json 驱动顶栏的版本下拉框。
 #          根目录的维护见 scripts/site_versions.py。
-#   dev  → dev/vA.B.C/ 子目录  https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/dev/vA.B.C/
+#   dev  → dev/vA.B.C/ 子目录  https://xenserobotics-ai.github.io/xtac-umi-g1-docs/dev/vA.B.C/
 #          预览站与正式站同一布局:dev/ 与 dev/latest/ 只放跳转桩,dev/versions.json 驱动预览站自己的版本下拉框,
 #          下拉框里只有各版本的预览版,不会跳回正式站。
 # 自己用 git + rsync 写 gh-pages,能精确控制删除范围:
@@ -49,7 +49,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE_BASE: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs
+  SITE_BASE: https://xenserobotics-ai.github.io/xtac-umi-g1-docs
 
 jobs:
   deploy:

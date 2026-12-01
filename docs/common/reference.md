@@ -33,7 +33,7 @@
 ## 支持与反馈 {#support}
 
 - 先查故障排查：[PC 版](../pc/troubleshooting.md)（含常见问题）、[背包版](../backpack/troubleshooting.md)。
-- 文档内容、链接或示例问题：提交到[文档仓库 Issues](https://github.com/XenseRobotics-AI/XTac-UMI-G1-Docs/issues)。
+- 文档内容、链接或示例问题：提交到[文档仓库 Issues](https://github.com/XenseRobotics-AI/xtac-umi-g1-docs/issues)。
 - 硬件、固件、缺件或返修：联系售后团队，并提供设备 SN。
 
 反馈时请附带：
@@ -54,10 +54,10 @@
 | 资源 | 地址 | 说明 |
 |---|---|---|
 | 数采主仓库 `xense-taccap-lerobot` | <https://github.com/XenseRobotics-AI/xense-taccap-lerobot> | PC 版采集软件，附带设备说明与 CHANGELOG |
-| 夹爪 SDK `TacCap-Gripper` | <https://github.com/XenseRobotics-AI/TacCap-Gripper> | 子模块 `third_party/taccap-gripper/`；SDK 文档在 `docs/` 目录 |
-| 追踪器 PC 服务 `XenseVR-PC-Service` | <https://github.com/XenseRobotics-AI/XenseVR-PC-Service> | 不是子模块，以 `.deb` 安装到 `/opt/apps/roboticsservice`，见[一键安装](../pc/install.md#24) |
+| 夹爪 SDK `TacCap-Gripper` | <https://github.com/XenseRobotics-AI/taccap-gripper> | 子模块 `third_party/taccap-gripper/`；SDK 文档在 `docs/` 目录 |
+| 追踪器 PC 服务 `XenseVR-PC-Service` | <https://github.com/XenseRobotics-AI/xensevr-pc-service> | 不是子模块，以 `.deb` 安装到 `/opt/apps/roboticsservice`，见[一键安装](../pc/install.md#24) |
 | 视触觉传感器 SDK `xensesdk` | <https://github.com/XenseRobotics/xensesdk> | [文档站](https://docs.xenserobotics.com/) |
-| 夹爪模型 `XTac-UMI-Description` | <https://github.com/XenseRobotics-AI/XTac-UMI-Description> | 主夹爪（左 / 右）与从夹爪的 URDF、Xacro、MJCF、USD 模型，含从夹爪法兰转接件；支持 ROS 2 与纯 Python |
+| 夹爪模型 `XTac-UMI-Description` | <https://github.com/XenseRobotics-AI/xtac-umi-description> | 主夹爪（左 / 右）与从夹爪的 URDF、Xacro、MJCF、USD 模型，含从夹爪法兰转接件；支持 ROS 2 与纯 Python |
 | 本地可视化工具 `xense-lerobot-viewer` | <https://github.com/XenseRobotics-AI/xense-lerobot-viewer> | 开源，在浏览器里查看本地 LeRobot 数据集 |
 
 ## 文档版本与配套软件 {#doc-version}

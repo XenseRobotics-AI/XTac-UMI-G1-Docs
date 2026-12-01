@@ -33,7 +33,7 @@ Terms, feedback channels, related repositories and the version matching table sh
 ## Support and feedback {#support}
 
 - Check troubleshooting first: [Developer Kit](../pc/troubleshooting.md) (it includes the FAQ), [Backpack Kit](../backpack/troubleshooting.md).
-- Problems with the documentation's content, links or examples: file them in the [docs repository Issues](https://github.com/XenseRobotics-AI/XTac-UMI-G1-Docs/issues).
+- Problems with the documentation's content, links or examples: file them in the [docs repository Issues](https://github.com/XenseRobotics-AI/xtac-umi-g1-docs/issues).
 - Hardware, firmware, missing items or repairs: contact our after-sales team with the device SN.
 
 Please include:
@@ -54,10 +54,10 @@ The repositories below belong to the Developer Kit (apart from the gripper model
 | Resource | URL | Notes |
 |---|---|---|
 | Data-collection main repo `xense-taccap-lerobot` | <https://github.com/XenseRobotics-AI/xense-taccap-lerobot> | The Developer Kit's collection software; ships the device notes and the CHANGELOG |
-| Gripper SDK `TacCap-Gripper` | <https://github.com/XenseRobotics-AI/TacCap-Gripper> | Submodule `third_party/taccap-gripper/`; SDK docs in `docs/` |
-| Tracker PC service `XenseVR-PC-Service` | <https://github.com/XenseRobotics-AI/XenseVR-PC-Service> | Not a submodule; installed as a `.deb` into `/opt/apps/roboticsservice`, see [One-shot install](../pc/install.md#24) |
+| Gripper SDK `TacCap-Gripper` | <https://github.com/XenseRobotics-AI/taccap-gripper> | Submodule `third_party/taccap-gripper/`; SDK docs in `docs/` |
+| Tracker PC service `XenseVR-PC-Service` | <https://github.com/XenseRobotics-AI/xensevr-pc-service> | Not a submodule; installed as a `.deb` into `/opt/apps/roboticsservice`, see [One-shot install](../pc/install.md#24) |
 | Visuotactile sensor SDK `xensesdk` | <https://github.com/XenseRobotics/xensesdk> | [Docs site](https://docs.xenserobotics.com/) |
-| Gripper models `XTac-UMI-Description` | <https://github.com/XenseRobotics-AI/XTac-UMI-Description> | URDF, Xacro, MJCF and USD models of the leader (left / right) and follower grippers, including the follower flange adapter; for ROS 2 and plain Python |
+| Gripper models `XTac-UMI-Description` | <https://github.com/XenseRobotics-AI/xtac-umi-description> | URDF, Xacro, MJCF and USD models of the leader (left / right) and follower grippers, including the follower flange adapter; for ROS 2 and plain Python |
 | Local viewer `xense-lerobot-viewer` | <https://github.com/XenseRobotics-AI/xense-lerobot-viewer> | Open source; browse a local LeRobot dataset in the browser |
 
 ## Documentation version and matching software {#doc-version}

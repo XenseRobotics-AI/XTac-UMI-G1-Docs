@@ -1,6 +1,6 @@
 # SDK & development
 
-`xense.taccap` (repository [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper)) is the SDK for the XTac UMI G1 grippers. It provides both Python and C++ interfaces, for writing your own programs that read the leader gripper and control the follower gripper. This page is written for SDK 0.5.1.
+`xense.taccap` (repository [TacCap-Gripper](https://github.com/XenseRobotics-AI/taccap-gripper)) is the SDK for the XTac UMI G1 grippers. It provides both Python and C++ interfaces, for writing your own programs that read the leader gripper and control the follower gripper. This page is written for SDK 0.5.1.
 
 ## What it can do {#scope}
 
@@ -57,7 +57,7 @@ add_subdirectory(path/to/TacCap-Gripper taccap-gripper-build)
 target_link_libraries(my_target PRIVATE taccap_core)
 ```
 
-For the build environment use the `taccap` environment created by the standalone install above; it has every build dependency. The C++ interface uses the same names as Python, in the `xense::taccap` namespace. For gripper models in ROS 2 (URDF / Xacro), see [XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description).
+For the build environment use the `taccap` environment created by the standalone install above; it has every build dependency. The C++ interface uses the same names as Python, in the `xense::taccap` namespace. For gripper models in ROS 2 (URDF / Xacro), see [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description).
 
 ## API essentials {#api}
 
@@ -190,7 +190,7 @@ python python/examples/rerun_viewer.py left --save rig.rrd --duration 20   # sav
 
 ## Migrating from older versions {#migrate}
 
-The full list of changes is in the SDK's [CHANGELOG](https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.1/CHANGELOG.md). These notes start from SDK 0.4.3.
+The full list of changes is in the SDK's [CHANGELOG](https://github.com/XenseRobotics-AI/taccap-gripper/blob/v0.5.1/CHANGELOG.md). These notes start from SDK 0.4.3.
 
 **0.4.3 → 0.4.4** (no API changes)
 

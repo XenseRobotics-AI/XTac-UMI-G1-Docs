@@ -9,7 +9,7 @@
 site_name: XTac UMI 文档
 site_description: XTac UMI 穿戴式多模态数据采集系统:XTac UMI G1 视触觉夹爪、数采背包与 PC 开发套件的产品介绍与使用手册
 site_author: 千觉机器人
-site_url: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/
+site_url: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/
 copyright: Copyright &copy; 2026 千觉机器人科技(上海)有限公司 · 文档 v0.1.4
 
 # 不打包进站点的 docs 内文件(素材说明)
@@ -27,8 +27,8 @@ validation:
     unrecognized_links: warn
 
 # 文档仓库(右上角链接)
-repo_url: https://github.com/XenseRobotics-AI/XTac-UMI-G1-Docs
-repo_name: XenseRobotics-AI/XTac-UMI-G1-Docs
+repo_url: https://github.com/XenseRobotics-AI/xtac-umi-g1-docs
+repo_name: XenseRobotics-AI/xtac-umi-g1-docs
 edit_uri: ""
 
 theme:
@@ -186,39 +186,39 @@ plugins:
         # 英文站的旧地址。redirects 插件只在默认语言(中文)构建里运行,所以键写成
         # en/<旧名>.md 让跳转页落到 /en/<旧名>/,目标必须是完整 URL(相对 .md 目标会被
         # 当成中文页校验)。
-        en/01-overview.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/product/g1/
-        en/hardware.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/common/gripper/
-        en/highlights.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/product/g1/
-        en/02-environment.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/install/
-        en/03-host-hardware.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/host-setup/
-        en/04-calibration.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/calibration/
-        en/05-data-collection.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/recording/
-        en/best-practices.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/recording/
-        en/06-dataset.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/dataset/
-        en/data-management.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/dataset/
-        en/07-faq-reference.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/common/reference/
-        en/sdk-overview.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/sdk/
-        en/sdk-install.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/sdk/
-        en/sdk-examples.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/sdk/
-        en/quickstart.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/quickstart/
-        en/install.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/install/
-        en/host-setup.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/host-setup/
-        en/calibration.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/calibration/
-        en/recording.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/recording/
-        en/dataset.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/dataset/
-        en/troubleshooting.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/troubleshooting/
-        en/versions.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/versions/
-        en/reference.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/recording/
-        en/device.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/product/g1/
-        en/maintenance.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/common/maintenance/
-        en/product/highlights.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/product/g1/
-        en/product/backpack.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/backpack/
-        en/backpack/playback.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/backpack/projects-export/
-        en/backpack/update.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/backpack/versions/
-        en/pc/reference.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/pc/recording/
-        en/sdk/install.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/sdk/
-        en/sdk/api.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/sdk/
-        en/sdk/examples.md: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/en/sdk/
+        en/01-overview.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/product/g1/
+        en/hardware.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/common/gripper/
+        en/highlights.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/product/g1/
+        en/02-environment.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/install/
+        en/03-host-hardware.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/host-setup/
+        en/04-calibration.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/calibration/
+        en/05-data-collection.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/recording/
+        en/best-practices.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/recording/
+        en/06-dataset.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/dataset/
+        en/data-management.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/dataset/
+        en/07-faq-reference.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/common/reference/
+        en/sdk-overview.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/sdk/
+        en/sdk-install.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/sdk/
+        en/sdk-examples.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/sdk/
+        en/quickstart.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/quickstart/
+        en/install.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/install/
+        en/host-setup.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/host-setup/
+        en/calibration.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/calibration/
+        en/recording.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/recording/
+        en/dataset.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/dataset/
+        en/troubleshooting.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/troubleshooting/
+        en/versions.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/versions/
+        en/reference.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/recording/
+        en/device.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/product/g1/
+        en/maintenance.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/common/maintenance/
+        en/product/highlights.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/product/g1/
+        en/product/backpack.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/backpack/
+        en/backpack/playback.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/backpack/projects-export/
+        en/backpack/update.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/backpack/versions/
+        en/pc/reference.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/pc/recording/
+        en/sdk/install.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/sdk/
+        en/sdk/api.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/sdk/
+        en/sdk/examples.md: https://xenserobotics-ai.github.io/xtac-umi-g1-docs/en/sdk/
 
 markdown_extensions:
   - abbr
@@ -272,7 +272,7 @@ extra_javascript:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/XenseRobotics-AI/XTac-UMI-G1-Docs
+      link: https://github.com/XenseRobotics-AI/xtac-umi-g1-docs
 
 # 顶栏四个标签:产品(介绍与评估)/ 背包版 / PC 版(各自完整的操作主线)/ 通用(两边共用)
 nav:

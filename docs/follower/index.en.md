@@ -1,6 +1,6 @@
 # Follower gripper overview
 
-The follower gripper mounts on the robot's end effector, opens and closes under motor drive, and performs the motion captured with the leader gripper. This chapter shows how to control it with the `xense.taccap` SDK. It is written against [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper) **v0.5.1** and applies to both the Backpack Kit and the Developer Kit; features marked “0.4.4 and later” need 0.4.4 or newer.
+The follower gripper mounts on the robot's end effector, opens and closes under motor drive, and performs the motion captured with the leader gripper. This chapter shows how to control it with the `xense.taccap` SDK. It is written against [TacCap-Gripper](https://github.com/XenseRobotics-AI/taccap-gripper) **v0.5.1** and applies to both the Backpack Kit and the Developer Kit; features marked “0.4.4 and later” need 0.4.4 or newer.
 
 ![XTac UMI G1 follower gripper](../assets/product/follower-scene-front.webp){ width="720" }
 
@@ -52,4 +52,4 @@ The **continuous stall rating** is the torque the fingers can hold indefinitely 
 4. Write your own program: [API and examples](api.md)
 5. Upgrade the firmware: [Firmware and motor upgrades](firmware.md)
 6. When something goes wrong: [Follower gripper troubleshooting](troubleshooting.md)
-7. Add it to your robot model: [XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description) (URDF, Xacro, MJCF, USD; ROS 2 supported)
+7. Add it to your robot model: [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) (URDF, Xacro, MJCF, USD; ROS 2 supported)

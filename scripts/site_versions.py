@@ -128,7 +128,7 @@ def publish(pages, version, title):
                 f.write(STUB.format(u=html.escape(target)))
             n += 1
 
-    base = os.environ.get('SITE_PATH', '/XTac-UMI-G1-Docs/')
+    base = os.environ.get('SITE_PATH', '/xtac-umi-g1-docs/')
     with open(os.path.join(pages, '404.html'), 'w', encoding='utf-8') as f:
         f.write(NOT_FOUND.format(base=base, latest=latest))
     open(os.path.join(pages, '.nojekyll'), 'a').close()

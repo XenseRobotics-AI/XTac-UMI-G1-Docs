@@ -115,7 +115,7 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 | 父系 → 子系 | `umi` | `pico-stereo` | `pico-mono` | 来源 |
 |---|---|---|---|---|
 | `{left,right}_tracker` → `{left,right}_tcp` | 必有 | 必有 | 必有 | 每台夹爪的追踪器到 TCP 标定，录制开始时所用的值 |
-| `{left,right}_tcp` → `{left,right}_wrist_optical` | 必有 | 必有 | 必有 | 夹爪模型的设计值（[XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description)），不是逐台标定 |
+| `{left,right}_tcp` → `{left,right}_wrist_optical` | 必有 | 必有 | 必有 | 夹爪模型的设计值（[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)），不是逐台标定 |
 | `head` → `head_{left,right}_optical` | — | 必有 | — | 头显上报的相机外参，换算到 `head` 系 |
 | `head` → `head_optical` | — | — | 必有 | 同上 |
 

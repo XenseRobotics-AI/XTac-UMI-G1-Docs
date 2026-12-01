@@ -224,7 +224,7 @@ Everything is open source except `xensesdk`, whose license is not stated. The Ba
 | Repo / package | License | Notes |
 |---|---|---|
 | [`xense-taccap-lerobot`](https://github.com/XenseRobotics-AI/xense-taccap-lerobot) | Apache-2.0 | Data-collection repo, customized from lerobot 0.5.1 |
-| [`xense.taccap`](https://github.com/XenseRobotics-AI/TacCap-Gripper) | Apache-2.0 | Gripper SDK, included in the data-collection repo as a submodule; [developer docs](../sdk/index.md) |
-| [`xensevr_pc_service_sdk`](https://github.com/XenseRobotics-AI/XenseVR-PC-Service) | Apache-2.0 | Pico4 Ultra Enterprise PC service, installed as a `.deb` |
+| [`xense.taccap`](https://github.com/XenseRobotics-AI/taccap-gripper) | Apache-2.0 | Gripper SDK, included in the data-collection repo as a submodule; [developer docs](../sdk/index.md) |
+| [`xensevr_pc_service_sdk`](https://github.com/XenseRobotics-AI/xensevr-pc-service) | Apache-2.0 | Pico4 Ultra Enterprise PC service, installed as a `.deb` |
 | [`xensesdk`](https://github.com/XenseRobotics/xensesdk) | not stated | Visuotactile sensor SDK, installed by the setup script; [developer docs](https://docs.xenserobotics.com/) |
 | [`xense-lerobot-viewer`](https://github.com/XenseRobotics-AI/xense-lerobot-viewer) | Apache-2.0 | Open-source local visualization tool for browsing LeRobot datasets in the browser |
