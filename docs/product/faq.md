@@ -48,6 +48,299 @@
     - 写内参：`fisheye_cal.py set-fisheye right --from-npz cam.npz`（从夹爪加 `--follower`）。
     - PC 版录制时 `--robot.wrist_undistort=true` 会用本夹爪 flash 里的内参在写入前矫正；回退到参考内参时会告警，并记进 `meta/hardware.json`。见[鱼眼矫正](../pc/recording.md#57)。
 
+    字段逐个含义、以及可直接运行的 OpenCV 示例，见下面两条问答。
+
+??? question "去畸变参数在 `.xhe.mcap` 里是怎么存的？每个字段什么意思？"
+
+    存在文件级 metadata 记录 `xhe.capture` 的 `taccap.recording` 里，键为 `xumi.camera_calibration.v1`，按 topic 分相机；腕部是 `/camera/{left|right}/fisheye/h264`。下面是从一个 1920×1080 的包里取出的实际内容（数值有截断）：
+
+    ```json
+    {
+      "rectify_kind": "fisheye",
+      "source_size": [1920, 1080],
+      "rectified": false,
+      "rectify_enabled": false,
+      "rectify_config": {
+        "fx": 474.6485, "fy": 473.8540, "cx": 969.8588, "cy": 555.7504,
+        "k1": -0.01787, "k2": -0.00044, "k3": -0.00084, "k4": -0.00006,
+        "calibrated_width": 1920, "calibrated_height": 1080,
+        "balance": 0.0, "edge_compression": 0.0
+      },
+      "projection": {
+        "model": "opencv_fisheye",
+        "width": 1920, "height": 1080,
+        "camera_matrix": [[474.6485, 0.0, 969.8588], [0.0, 473.8540, 555.7504], [0.0, 0.0, 1.0]],
+        "distortion_coefficients": [-0.01787, -0.00044, -0.00084, -0.00006]
+      }
+    }
+    ```
+
+    | 字段 | 含义 |
+    |---|---|
+    | `source_size` | 这份文件里腕部原始画面的宽高 |
+    | `rectified` | 文件里的像素是否**已经**矫正过。`false` 是原始鱼眼；`true` 时不要再矫一遍 |
+    | `rectify_enabled` | 开录时冻结的导出开关：导出时是否去畸变 |
+    | `rectify_config` | 去畸变配方。与像素是否已矫正无关，离线也能据此重建重映射表 |
+    | `fx` / `fy` | 焦距（像素），量纲基准是 `calibrated_width × calibrated_height` |
+    | `cx` / `cy` | 主点（像素），同一基准 |
+    | `k1`–`k4` | Kannala-Brandt 径向畸变系数，作用于入射角 θ，**与分辨率无关**，不参与缩放 |
+    | `calibrated_width` / `calibrated_height` | 这 8 个内参的标定分辨率：640×480（VGA 槽）或 1920×1080（固件 1.3.1 起的 1080p 槽） |
+    | `balance` | 取景，0–1。0 = 自然焦距 + 裁到无黑边；1 = 0.70 宽视野 + 保留全幅黑边 |
+    | `edge_compression` | 边缘压缩，0–1。0 = 标准直线投影；1 = 边缘渐进压缩，视野更大、拉伸更少 |
+    | `projection` | 这份文件里像素的几何。原始鱼眼时是 `opencv_fisheye` 的 K 与 D，已换算到 `source_size` |
+
+    这 8 个内参由产测工具写进每只夹爪的 flash；xhe 只是把开录时读到的那一份连同标定分辨率一起记下来，所以导出的包在没有设备的机器上也能重建同一张去畸变表。
+
+    设备重建投影用的就是 OpenCV 鱼眼（Kannala-Brandt）模型：
+
+    ```text
+    f' = f × (1 − 0.30 · balance)          # balance 0 → 自然焦距；1 → 0.70 宽视野
+    α  = 1 − 0.50 · edge_compression       # 0 → 标准直线投影；1 → atan 的边缘压缩
+    r  = |((u − cx)/f'x, (v − cy)/f'y)|    # 去畸变图上的像素 (u, v)
+    θ  = atan(α · r) / α
+    θd = θ · (1 + k1θ² + k2θ⁴ + k3θ⁶ + k4θ⁸)
+    x  = cx + fx · (u − cx)/f'x · θd/r     # y 同理
+    ```
+
+    - **有效像素**：源坐标落在画幅内，且在光心为圆心、半径 `0.99 × min(cx, W−1−cx, cy, H−1−cy)` 的圆内。这套镜头的成像圆基本内切于画幅高度，直接按整幅去畸变会在上下和左右留下黑边。
+    - **裁边**：`balance = 0` 取最大的居中全有效矩形；`balance = 1` 用整幅、保留黑边；中间值线性插值。裁完再缩回 `source_size`，所以导出的形状与原始帧一致。
+    - **两档内参不能互换**：640×480 与 1920×1080 是不同取景，`fx` / `cx` 不能按宽高分别缩放。只有同为 4:3 的采集才能按比例缩放使用 640×480 内参；16:9 采集必须用 1080p 槽，否则记录里会标记尺寸不匹配、且开矫正时拒绝开录。
+    - **内参来源**：同一条录制的 `fisheye_calibration_sources` 写明每侧是 `per_unit`（本台标定）还是 `model_default`（未标定，用机型级参考内参）。
+    - **用 Foxglove / Rerun 看**：文件里另有 `/camera/{side}/wrist/calibration` 通道（`foxglove.CameraCalibration`，模型写作 `kannala_brandt`），这两个工具能直接画出去畸变画面；自己写代码处理时读上面这段 JSON 更省事。
+
+??? question "怎么用 OpenCV 自己把腕部鱼眼矫正、裁掉黑边再保存？"
+
+    下面这段脚本从 `.xhe.mcap` 取标定和腕部视频，解出一帧，按设备同一套配方去畸变、裁边，保存成 PNG。已在 0.5.x 的 `.xhe.mcap`（1920×1080，左右两侧）上跑通。
+
+    ```bash
+    pip install numpy opencv-python-headless mcap
+    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 5 -o left.png
+    ```
+
+    ```python
+    #!/usr/bin/env python3
+    """从 .xhe.mcap 取腕部鱼眼标定，解码一帧，按设备同一套配方去畸变、裁掉黑边后保存。
+
+    依赖：pip install numpy opencv-python-headless mcap
+    用法：python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 0 -o out.png
+    """
+    import argparse, json, os, tempfile
+    import numpy as np
+    import cv2
+
+
+    # ── 1. 从 xhe.mcap 的元数据里取标定 ─────────────────────────────────────────
+    def read_calibration(mcap_path, side):
+        from mcap.reader import make_reader
+        topic = f"/camera/{side}/fisheye/h264"
+        with open(mcap_path, "rb") as f:
+            for md in make_reader(f).iter_metadata():
+                if md.name != "xhe.capture":
+                    continue
+                episode = json.loads(md.metadata["taccap.recording"])
+                cameras = json.loads(episode["xumi.camera_calibration.v1"])["cameras"]
+                if topic in cameras:
+                    return cameras[topic]
+        raise SystemExit(f"{mcap_path} 里没有 {topic} 的标定")
+
+
+    # ── 2. 把腕部 H.264 码流写到临时文件，用 OpenCV 解出第 N 帧 ────────────────
+    def varint(buf, i):
+        value = shift = 0
+        while True:
+            byte = buf[i]; i += 1
+            value |= (byte & 0x7F) << shift
+            if not byte & 0x80:
+                return value, i
+            shift += 7
+
+
+    def compressed_video_payload(buf):
+        """foxglove.CompressedVideo：field 3 = data(bytes)。只取这一个字段。"""
+        i = 0
+        while i < len(buf):
+            key, i = varint(buf, i)
+            field, wire = key >> 3, key & 7
+            if wire == 2:
+                length, i = varint(buf, i)
+                value = buf[i:i + length]; i += length
+                if field == 3:
+                    return value
+            elif wire == 0:
+                _, i = varint(buf, i)
+            elif wire == 5:
+                i += 4
+            elif wire == 1:
+                i += 8
+            else:
+                break
+        return None
+
+
+    def read_frame(mcap_path, side, index):
+        from mcap.reader import make_reader
+        topic = f"/camera/{side}/wrist/video"
+        with tempfile.NamedTemporaryFile(suffix=".h264", delete=False) as tmp:
+            path = tmp.name
+        try:
+            with open(mcap_path, "rb") as f, open(path, "wb") as out:
+                for _, _, msg in make_reader(f).iter_messages(topics=[topic]):
+                    payload = compressed_video_payload(msg.data)
+                    if payload:
+                        out.write(payload)
+            cap = cv2.VideoCapture(path)
+            frame = None
+            for i in range(index + 1):
+                ok, frame = cap.read()
+                if not ok:
+                    raise SystemExit(f"解码失败：{path} 只有 {i} 帧")
+            cap.release()
+            return frame
+        finally:
+            os.unlink(path)
+
+
+    # ── 3. 按设备配方去畸变 ─────────────────────────────────────────────────────
+    def undistort_maps(cal):
+        """返回 (map1, map2, K, K')，与设备 build_fisheye_undistort_map 的几何一致。"""
+        width, height = cal["source_size"]
+        K = np.array(cal["projection"]["camera_matrix"], np.float64)
+        D = np.array(cal["projection"]["distortion_coefficients"], np.float64).reshape(-1, 1)
+        recipe = cal["rectify_config"]
+        balance = float(recipe.get("balance", 0.0))
+        alpha = 1.0 - 0.5 * float(recipe.get("edge_compression", 0.0))
+
+        # balance 在 1.0（自然焦距）与 0.70（宽视野）之间线性插值；光心不动
+        focal = 1.0 + balance * (0.70 - 1.0)
+        K_new = K.copy()
+        K_new[0, 0] *= focal
+        K_new[1, 1] *= focal
+
+        if alpha == 1.0:                      # 常见情况：标准直线投影
+            m1, m2 = cv2.fisheye.initUndistortRectifyMap(
+                K, D, np.eye(3), K_new, (width, height), cv2.CV_32FC1)
+        else:                                 # 边缘压缩：theta = atan(alpha*r)/alpha
+            xs, ys = np.meshgrid(np.arange(width, dtype=np.float64),
+                                 np.arange(height, dtype=np.float64))
+            nx = (xs - K_new[0, 2]) / K_new[0, 0]
+            ny = (ys - K_new[1, 2]) / K_new[1, 1]
+            r = np.hypot(nx, ny)
+            theta = np.arctan(alpha * r) / alpha
+            t2 = theta * theta
+            k1, k2, k3, k4 = D.ravel()
+            theta_d = theta * (1 + k1 * t2 + (k2 * t2 + (k3 * t2 + k4 * t2) * t2) * t2)
+            scale = np.where(r > 1e-12, theta_d / np.maximum(r, 1e-12), 1.0)
+            m1 = (K[0, 2] + K[0, 0] * nx * scale).astype(np.float32)
+            m2 = (K[1, 2] + K[1, 1] * ny * scale).astype(np.float32)
+        return m1, m2, K, K_new
+
+
+    def valid_mask(cal, K, K_new, alpha):
+        """设备判定：源坐标在画幅内，且落在光心 0.99×最小边距的圆内。"""
+        width, height = cal["source_size"]
+        D = np.array(cal["projection"]["distortion_coefficients"], np.float64).ravel()
+        xs, ys = np.meshgrid(np.arange(width, dtype=np.float64),
+                             np.arange(height, dtype=np.float64))
+        nx = (xs - K_new[0, 2]) / K_new[0, 0]
+        ny = (ys - K_new[1, 2]) / K_new[1, 1]
+        r = np.hypot(nx, ny)
+        theta = np.arctan(alpha * r) / alpha
+        t2 = theta * theta
+        theta_d = theta * (1 + D[0] * t2 + (D[1] * t2 + (D[2] * t2 + D[3] * t2) * t2) * t2)
+        scale = np.where(r > 1e-12, theta_d / np.maximum(r, 1e-12), 1.0)
+        sx = K[0, 2] + K[0, 0] * nx * scale
+        sy = K[1, 2] + K[1, 1] * ny * scale
+        ok = (sx >= 0) & (sy >= 0) & (sx <= width - 1) & (sy <= height - 1)
+        radius = 0.99 * min(K[0, 2], width - 1 - K[0, 2], K[1, 2], height - 1 - K[1, 2])
+        if radius > 0:
+            ok &= (sx - K[0, 2]) ** 2 + (sy - K[1, 2]) ** 2 <= radius * radius
+        return ok
+
+
+    def half_up(value):
+        """与设备一致：四舍五入，.5 远离零（Python 的 round 是银行家舍入）。"""
+        return int(np.floor(value + 0.5))
+
+
+    def crop_roi(ok, balance, low=0.05, iterations=24):
+        """最大居中全有效矩形（二分），再按 balance 向全幅插值。"""
+        height, width = ok.shape
+        integral = np.zeros((height + 1, width + 1), np.int64)
+        integral[1:, 1:] = np.cumsum(np.cumsum(~ok, axis=0), axis=1)
+
+        def centered(scale):
+            w = int(np.clip(half_up(width * scale), 1, width))
+            h = int(np.clip(half_up(height * scale), 1, height))
+            left, top = (width - w) // 2, (height - h) // 2
+            return left, top, left + w, top + h
+
+        high = 1.0
+        for _ in range(iterations):
+            middle = (low + high) / 2
+            l, t, r, b = centered(middle)
+            if integral[b, r] - integral[t, r] - integral[b, l] + integral[t, l] == 0:
+                low = middle
+            else:
+                high = middle
+        vl, vt, vr, vb = centered(low)
+        b_ = float(np.clip(balance, 0.0, 1.0))
+        l = half_up(vl * (1 - b_)); t = half_up(vt * (1 - b_))
+        r = half_up(vr + (width - vr) * b_); b = half_up(vb + (height - vb) * b_)
+        l = max(0, min(l, width - 1)); t = max(0, min(t, height - 1))
+        r = max(l + 1, min(r, width)); b = max(t + 1, min(b, height))
+        return l, t, r - l, b - t
+
+
+    def process(image, cal):
+        width, height = cal["source_size"]
+        m1, m2, K, K_new = undistort_maps(cal)
+        alpha = 1.0 - 0.5 * float(cal["rectify_config"].get("edge_compression", 0.0))
+        full = cv2.remap(image, m1, m2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        l, t, w, h = crop_roi(valid_mask(cal, K, K_new, alpha),
+                              float(cal["rectify_config"].get("balance", 0.0)))
+        crop = full[t:t + h, l:l + w]
+        # 与设备导出一致：裁完再缩回采集尺寸，下游 shape 不变
+        return cv2.resize(crop, (width, height), interpolation=cv2.INTER_LINEAR), (l, t, w, h)
+
+
+    def main():
+        ap = argparse.ArgumentParser()
+        ap.add_argument("mcap")
+        ap.add_argument("--side", default="left", choices=["left", "right"])
+        ap.add_argument("--frame", type=int, default=0)
+        ap.add_argument("-o", "--out", default="rectified.png")
+        args = ap.parse_args()
+
+        cal = read_calibration(args.mcap, args.side)
+        print("calibration:", json.dumps(cal["projection"], ensure_ascii=False))
+        print("recipe     :", json.dumps(cal["rectify_config"], ensure_ascii=False))
+        image = read_frame(args.mcap, args.side, args.frame)
+        print("input      :", image.shape)
+        out, roi = process(image, cal)
+        cv2.imwrite(args.out, out)
+        print(f"crop roi   : left={roi[0]} top={roi[1]} {roi[2]}x{roi[3]}")
+        print("saved      :", args.out, out.shape)
+
+
+    if __name__ == "__main__":
+        main()
+    ```
+
+    输出（1920×1080 的样本）：
+
+    ```text
+    input      : (1080, 1920, 3)
+    crop roi   : left=121 top=68 1678x944
+    saved      : left.png (1080, 1920, 3)
+    ```
+
+    - **输出与原始帧同尺寸**：裁边后缩回 `source_size`，方便直接替换进训练管线。只想看裁边效果，把 `cv2.resize` 那一行去掉。
+    - **手里已有单帧图片**：删掉 `read_frame`，改用 `cv2.imread` 即可，去畸变与裁边部分不用动。
+    - **`rectified: true` 的文件不要再跑**：像素已经矫正过，再矫一次会过度去畸变。
+    - **不要为了让画面居中改 `cx`**：去畸变绕主点，主点偏离画幅中心是正常的；挪回图心反而引入倾斜。
+    - **不需要额外装 FFmpeg / PyAV**：H.264 由 OpenCV 自带的解码器解。
+    - **长录制注意临时占用**：脚本会把整条腕部码流先写到临时文件再解码，占用与录制体积相当。只看开头几帧时，在 `iter_messages` 循环里按包数提前 `break` 即可。
+
 ??? question "触觉的内参 / 矫正参数从哪来？"
     由传感器型号决定，随数据集一起可用，不需要现场标定：参考图是每个 episode 的第一帧 `rectify` 流，导出时按项目所选方向做几何矫正（默认 700 × 400，可逆时针 90° 得 400 × 700）。录制始终保存原始画面，矫正只在导出时做。见[腕部鱼眼矫正](../backpack/system.md#undistort)与[导出格式](../backpack/projects-export.md#lerobot)。
 
