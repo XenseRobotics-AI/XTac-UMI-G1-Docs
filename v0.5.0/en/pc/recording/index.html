@@ -2926,8 +2926,9 @@
 <p>In code, prefer <code>Calibration::resolve_fisheye_for(width, height)</code> (returns <code>(calibration, is_reference, reason)</code>) over <code>read_fisheye()</code>. From SDK 0.5.0 with firmware 1.3.1, intrinsics are stored separately for 640×480 and 1920×1080 and picked by the camera resolution; a gripper calibrated only at the other resolution raises instead of falling back to the reference, see <a href="../../sdk/#camera">SDK · Wrist camera and fisheye undistortion</a>.</p>
 <ul>
 <li><strong>Reference values are for viewing only</strong>. Use device-specific intrinsics at the current resolution for measurement or visual calibration. See the <a href="../../sdk/#camera">SDK fisheye calibration instructions</a> to write and verify calibration for that resolution.</li>
-<li><strong>An off-center or slightly tilted rectified frame does not mean bad calibration</strong>: undistortion centers on the principal point, not the frame center, and the sensor need not sit on the optical center (one unit: <code>cx = 359.1</code>, fingertip midpoint x = 360.1, about 1px apart). Do not change <code>cx</code>; forcing 320 makes it worse and adds tilt.</li>
 </ul>
+<p>How these parameters are stored in the exported file, and how to rebuild the undistortion and crop with OpenCV, is in <a href="../../product/faq/#calibration">FAQ · How undistortion parameters are stored in an xhe file</a>.
+- <strong>An off-center or slightly tilted rectified frame does not mean bad calibration</strong>: undistortion centers on the principal point, not the frame center, and the sensor need not sit on the optical center (one unit: <code>cx = 359.1</code>, fingertip midpoint x = 360.1, about 1px apart). Do not change <code>cx</code>; forcing 320 makes it worse and adds tilt.</p>
 
 
 
