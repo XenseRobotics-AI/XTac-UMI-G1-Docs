@@ -88,7 +88,7 @@ The follower gripper mounts on the robot's end effector and is not side-specific
 
     ![Follower gripper flange mounting dimensions](../assets/hardware/follower-flange-2.webp){ width="420" }
 
-Adapter hole pattern, mounting frame and gripper models (URDF / MJCF / USD) are in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description).
+Adapter hole pattern, mounting frame and gripper models (URDF / MJCF / USD) are in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description).
 
 ### Power and communication connection
 

@@ -29,7 +29,7 @@
     背包版导出的左手 TCP 在 `mirrored-v1` 下绕自身 X 轴转了 180°，所以相比同轴约定 **`r4..r6` 反号、`r1..r3` 不变**。`tcp.*` 与 `head.*` 同一取法。见[每帧记录内容](../pc/recording.md#53)与[导出格式](../backpack/projects-export.md#lerobot)。
 
 ??? question "`tcp.*` 和 `head.*` 分别是什么？在同一个世界系吗？"
-    - **`tcp.*`**：夹爪末端（两指中点）位姿，由追踪器位姿经内置的追踪器→末端变换换算得到。PC 版数据集不落追踪器原始位姿（Rerun 里的 `tracker pose` 仅供查看）；背包版原始 MCAP 记录头显与追踪器位姿，导出的才是换算后的 `tcp.*`。夹爪本体坐标系、末端定义与追踪器安装位置以 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description) 的 URDF / MJCF 为准；要改换算关系见 [RobotConfig](../pc/recording.md#robotconfig)。
+    - **`tcp.*`**：夹爪末端（两指中点）位姿，由追踪器位姿经内置的追踪器→末端变换换算得到。PC 版数据集不落追踪器原始位姿（Rerun 里的 `tracker pose` 仅供查看）；背包版原始 MCAP 记录头显与追踪器位姿，导出的才是换算后的 `tcp.*`。夹爪本体坐标系、末端定义与追踪器安装位置以 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) 的 URDF / MJCF 为准；要改换算关系见 [RobotConfig](../pc/recording.md#robotconfig)。
     - **`head.*`**：头显位姿，经同一套 Pico→world 变换映射进同一个世界系，布局也相同。它同时是观测和动作，策略可以像命令夹爪一样命令头部朝向。
 
 ## 内外参 {#calibration}
@@ -103,32 +103,40 @@
 
     ```bash
     pip install numpy opencv-python-headless mcap
-    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 5 -o left.png
+    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 300 -o left.png            # 单帧
+    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 0 --count 90 -o left.mp4  # 连续 90 帧存 mp4
+    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 300 --no-resize -o crop.png  # 只裁边、不缩回原尺寸
+    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --verify                           # 与 cv2.fisheye 对拍
     ```
 
     ```python
     #!/usr/bin/env python3
-    """从 .xhe.mcap 取腕部鱼眼标定，解码一帧，按设备配方去畸变、裁掉黑边后保存。
-
-    依赖：pip install numpy opencv-python-headless mcap
-    用法：python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 5 -o left.png
-    """
+    # 从 .xhe.mcap 取腕部鱼眼标定与视频，按设备同一几何去畸变、裁边，保存单帧 / 多帧 / mp4。
+    # 依赖：pip install numpy opencv-python-headless mcap
+    # 用法：
+    #   python xhe_fisheye.py EP.xhe.mcap --side left --frame 300 -o left.png
+    #   python xhe_fisheye.py EP.xhe.mcap --side left --frame 0 --count 90 -o left.mp4
+    #   python xhe_fisheye.py EP.xhe.mcap --side left --frame 300 --no-resize -o crop.png
+    #   python xhe_fisheye.py EP.xhe.mcap --side left --verify
     import argparse, json, os, tempfile
     import numpy as np
     import cv2
+    from mcap.reader import make_reader
 
 
     def read_calibration(path, side):
-        from mcap.reader import make_reader
-        key = f"/camera/{side}/fisheye/h264"
-        with open(path, "rb") as f:
+        key = f'/camera/{side}/fisheye/h264'
+        with open(path, 'rb') as f:
             for md in make_reader(f).iter_metadata():
-                if md.name == "xhe.capture":
-                    episode = json.loads(md.metadata["taccap.recording"])
-                    cameras = json.loads(episode["xumi.camera_calibration.v1"])["cameras"]
+                if md.name == 'xhe.capture':
+                    episode = json.loads(md.metadata['taccap.recording'])
+                    cameras = json.loads(episode['xumi.camera_calibration.v1'])['cameras']
                     if key in cameras:
-                        return cameras[key]
-        raise SystemExit(f"{path} 里没有 {key} 的标定")
+                        cal = cameras[key]
+                        if cal.get('rectified'):
+                            raise SystemExit('rectified=true：像素已矫正，不要再去畸变')
+                        return cal
+        raise SystemExit(f'{path} 里没有 {key} 的标定')
 
 
     def varint(buf, i):
@@ -142,7 +150,7 @@
 
 
     def video_payload(buf):
-        """foxglove.CompressedVideo：只取 field 3（H.264 数据）。"""
+        # foxglove.CompressedVideo：只取 field 3（H.264 数据）
         i = 0
         while i < len(buf):
             key, i = varint(buf, i)
@@ -161,37 +169,37 @@
         return None
 
 
-    def read_frame(path, side, index):
-        """整条腕部码流写到临时文件，用 OpenCV 解出第 index 帧。"""
-        from mcap.reader import make_reader
-        with tempfile.NamedTemporaryFile(suffix=".h264", delete=False) as tmp:
+    def iter_frames(path, side, start, count):
+        # 码流写临时文件后用 OpenCV 解码，只解到 start+count 帧就停
+        with tempfile.NamedTemporaryFile(suffix='.h264', delete=False) as tmp:
             stream = tmp.name
         try:
-            with open(path, "rb") as f, open(stream, "wb") as out:
-                for _, _, msg in make_reader(f).iter_messages(topics=[f"/camera/{side}/wrist/video"]):
+            with open(path, 'rb') as f, open(stream, 'wb') as out:
+                for _, _, msg in make_reader(f).iter_messages(topics=[f'/camera/{side}/wrist/video']):
                     data = video_payload(msg.data)
                     if data:
                         out.write(data)
-            cap, frame = cv2.VideoCapture(stream), None
-            for _ in range(index + 1):
+            cap = cv2.VideoCapture(stream)
+            for index in range(start + count):
                 ok, frame = cap.read()
                 if not ok:
-                    raise SystemExit("解码失败")
+                    raise SystemExit(f'解码在第 {index} 帧失败（录制不足 {start + count} 帧？）')
+                if index >= start:
+                    yield index, frame
             cap.release()
-            return frame
         finally:
             os.unlink(stream)
 
 
     def crop_roi(valid, balance):
-        """最大居中全有效矩形（二分 24 次），再按 balance 向全幅插值。"""
+        # 最大居中全有效矩形（二分 24 次），再按 balance 向全幅插值
         h, w = valid.shape
         integral = np.zeros((h + 1, w + 1), np.int64)
         integral[1:, 1:] = np.cumsum(np.cumsum(~valid, axis=0), axis=1)
 
         def centered(scale):
-            cw, ch = int(np.floor(w * scale + 0.5)), int(np.floor(h * scale + 0.5))
-            cw, ch = min(max(cw, 1), w), min(max(ch, 1), h)
+            cw = min(max(int(np.floor(w * scale + 0.5)), 1), w)
+            ch = min(max(int(np.floor(h * scale + 0.5)), 1), h)
             left, top = (w - cw) // 2, (h - ch) // 2
             return left, top, left + cw, top + ch
 
@@ -207,30 +215,30 @@
         k = max(0.0, min(balance, 1.0))
         l = int(np.floor(l * (1 - k) + 0.5)); t = int(np.floor(t * (1 - k) + 0.5))
         r = int(np.floor(r + (w - r) * k + 0.5)); b = int(np.floor(b + (h - b) * k + 0.5))
-        return max(0, l), max(0, t), min(r, w) - max(0, l), min(b, h) - max(0, t)
+        l, t = max(0, l), max(0, t)
+        return l, t, min(r, w) - l, min(b, h) - t
 
 
-    def undistort_and_crop(image, cal):
-        """与设备 build_fisheye_undistort_map 同一几何，输出与输入同尺寸。"""
-        w, h = cal["source_size"]
-        recipe = cal["rectify_config"]
-        K = np.array(cal["projection"]["camera_matrix"], np.float64)
-        D = np.array(cal["projection"]["distortion_coefficients"], np.float64)
-        balance = float(recipe.get("balance", 0.0))
-        alpha = 1.0 - 0.5 * float(recipe.get("edge_compression", 0.0))
+    def build_maps(cal):
+        # 与设备 build_fisheye_undistort_map 同一几何；返回重映射表、有效掩码、裁剪窗口等
+        w, h = cal['source_size']
+        recipe = cal['rectify_config']
+        K = np.array(cal['projection']['camera_matrix'], np.float64)
+        D = np.array(cal['projection']['distortion_coefficients'], np.float64)
+        balance = float(np.clip(recipe.get('balance', 0.0), 0.0, 1.0))
+        alpha = 1.0 - 0.5 * float(np.clip(recipe.get('edge_compression', 0.0), 0.0, 1.0))
 
-        K_new = K.copy()
-        scale = 1.0 - 0.30 * balance          # balance 0 → 自然焦距，1 → 0.70
-        K_new[0, 0] *= scale
-        K_new[1, 1] *= scale
+        Kn = K.copy()
+        Kn[0, 0] *= 1.0 - 0.30 * balance   # balance 0 自然焦距，1 为 0.70 宽视野
+        Kn[1, 1] *= 1.0 - 0.30 * balance
 
         xs, ys = np.meshgrid(np.arange(w, dtype=np.float64), np.arange(h, dtype=np.float64))
-        nx = (xs - K_new[0, 2]) / K_new[0, 0]
-        ny = (ys - K_new[1, 2]) / K_new[1, 1]
+        nx = (xs - Kn[0, 2]) / Kn[0, 0]
+        ny = (ys - Kn[1, 2]) / Kn[1, 1]
         r = np.hypot(nx, ny)
         theta = np.arctan(alpha * r) / alpha
         t2 = theta * theta
-        theta_d = theta * (1 + D[0] * t2 + (D[1] * t2 + (D[2] * t2 + D[3] * t2) * t2) * t2)
+        theta_d = theta * (1 + D[0] * t2 + D[1] * t2 ** 2 + D[2] * t2 ** 3 + D[3] * t2 ** 4)
         ratio = np.where(r > 1e-12, theta_d / np.maximum(r, 1e-12), 1.0)
         sx = K[0, 2] + K[0, 0] * nx * ratio
         sy = K[1, 2] + K[1, 1] * ny * ratio
@@ -239,38 +247,71 @@
         radius = 0.99 * min(K[0, 2], w - 1 - K[0, 2], K[1, 2], h - 1 - K[1, 2])
         if radius > 0:
             valid &= (sx - K[0, 2]) ** 2 + (sy - K[1, 2]) ** 2 <= radius * radius
-
         map_x = np.where(valid, sx, -2.0).astype(np.float32)   # -2：无有效源，remap 出黑
         map_y = np.where(valid, sy, -2.0).astype(np.float32)
-        full = cv2.remap(image, map_x, map_y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        return dict(map_x=map_x, map_y=map_y, valid=valid, K=K, Kn=Kn, D=D, alpha=alpha,
+                    balance=balance, size=(w, h), roi=crop_roi(valid, balance))
 
-        l, t, cw, ch = crop_roi(valid, balance)
-        return cv2.resize(full[t:t + ch, l:l + cw], (w, h), interpolation=cv2.INTER_LINEAR), (l, t, cw, ch)
+
+    def verify(m):
+        # 与 OpenCV 自带实现对拍（仅标准直线投影 edge_compression=0 时可比）
+        if abs(m['alpha'] - 1.0) > 1e-9:
+            print('edge_compression != 0：OpenCV 无对应实现，跳过对拍'); return
+        rx, ry = cv2.fisheye.initUndistortRectifyMap(m['K'], m['D'], np.eye(3), m['Kn'], m['size'], cv2.CV_32FC1)
+        err = np.hypot(m['map_x'] - rx, m['map_y'] - ry)[m['valid']]
+        print(f'对拍 cv2.fisheye：有效像素 {err.size}，最大误差 {err.max():.4f} px，平均 {err.mean():.5f} px')
+
+
+    def process(frame, m, resize):
+        full = cv2.remap(frame, m['map_x'], m['map_y'], cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        l, t, cw, ch = m['roi']
+        crop = full[t:t + ch, l:l + cw]
+        return cv2.resize(crop, m['size'], interpolation=cv2.INTER_LINEAR) if resize else crop
 
 
     def main():
         ap = argparse.ArgumentParser()
-        ap.add_argument("mcap")
-        ap.add_argument("--side", default="left", choices=["left", "right"])
-        ap.add_argument("--frame", type=int, default=0)
-        ap.add_argument("-o", "--out", default="rectified.png")
+        ap.add_argument('mcap')
+        ap.add_argument('--side', default='left', choices=['left', 'right'])
+        ap.add_argument('--frame', type=int, default=0, help='起始帧序号')
+        ap.add_argument('--count', type=int, default=1, help='连续处理的帧数')
+        ap.add_argument('--no-resize', action='store_true', help='保存裁剪后的原始尺寸，不缩回采集尺寸')
+        ap.add_argument('--verify', action='store_true', help='与 cv2.fisheye 对拍后退出')
+        ap.add_argument('-o', '--out', default='rectified.png', help='.png / .mp4 / 目录')
         args = ap.parse_args()
 
         cal = read_calibration(args.mcap, args.side)
-        image = read_frame(args.mcap, args.side, args.frame)
-        out, roi = undistort_and_crop(image, cal)
-        cv2.imwrite(args.out, out)
-        print("input:", image.shape, "crop roi:", roi, "saved:", args.out, out.shape)
+        m = build_maps(cal)
+        print('source_size:', m['size'], 'balance:', m['balance'], 'alpha:', m['alpha'], 'crop roi:', m['roi'])
+        if args.verify:
+            verify(m); return
+
+        writer = None
+        if args.out.endswith('.png') is False and args.out.endswith('.mp4') is False:
+            os.makedirs(args.out, exist_ok=True)
+        for index, frame in iter_frames(args.mcap, args.side, args.frame, args.count):
+            out = process(frame, m, not args.no_resize)
+            if args.out.endswith('.mp4'):
+                if writer is None:
+                    writer = cv2.VideoWriter(args.out, cv2.VideoWriter_fourcc(*'mp4v'), 30.0, (out.shape[1], out.shape[0]))
+                writer.write(out)
+            else:
+                path = args.out if args.out.endswith('.png') else os.path.join(args.out, f'{index:06d}.png')
+                cv2.imwrite(path, out)
+        if writer is not None:
+            writer.release()
+        print('saved:', args.out, 'output shape:', out.shape)
 
 
-    if __name__ == "__main__":
+    if __name__ == '__main__':
         main()
     ```
 
     输出：
 
     ```text
-    input: (1080, 1920, 3) crop roi: (148, 83, 1623, 913) saved: left.png (1080, 1920, 3)
+    source_size: (1920, 1080) balance: 0.0 alpha: 1.0 crop roi: (104, 58, 1711, 963)
+    saved: left.png output shape: (1080, 1920, 3)
     ```
 
     - 输出与原始帧同尺寸（裁完缩回）；只想看裁边效果，把 `return` 里的 `cv2.resize` 去掉、直接返回裁剪结果。

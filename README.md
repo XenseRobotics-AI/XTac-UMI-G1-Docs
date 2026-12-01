@@ -78,7 +78,7 @@ mkdocs build --strict
 按 commit 号记录的历史变更放在
 [xense-taccap-lerobot 的 CHANGELOG](https://github.com/XenseRobotics-AI/xense-taccap-lerobot/blob/main/CHANGELOG.md),
 SDK 的开发文档放在
-[TacCap-Gripper 的 docs/](https://github.com/XenseRobotics-AI/TacCap-Gripper/tree/main/docs),
+[TacCap-Gripper 的 docs/](https://github.com/XenseRobotics-AI/taccap-gripper/tree/main/docs),
 本站不重复。
 
 ## 双语约定
@@ -111,8 +111,8 @@ SDK 的开发文档放在
 
 | 分支 | 角色 | 地址 |
 |---|---|---|
-| `dev` | 集成分支,日常改动都进这里,自动发布预览站 | <https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/dev/> |
-| `main` | 生产,只接受来自 `dev` 的 PR | <https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/> |
+| `dev` | 集成分支,日常改动都进这里,自动发布预览站 | <https://xenserobotics-ai.github.io/xtac-umi-g1-docs/dev/> |
+| `main` | 生产,只接受来自 `dev` 的 PR | <https://xenserobotics-ai.github.io/xtac-umi-g1-docs/> |
 | `gh-pages` | 构建产物,由 CI 维护 | — |
 
 ### 一次改动的完整步骤
@@ -123,7 +123,7 @@ git switch dev && git pull
 git switch -c docs/改点什么
 
 # 2. 改完先在本地看
-mkdocs serve                       # http://127.0.0.1:8000/XTac-UMI-G1-Docs/
+mkdocs serve                       # http://127.0.0.1:8000/xtac-umi-g1-docs/
 mkdocs build --strict              # 必须零告警,CI 用的是同一条命令
 
 # 3. 合进 dev(或提 PR 到 dev)

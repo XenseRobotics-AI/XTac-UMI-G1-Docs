@@ -29,7 +29,7 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
     The Backpack Kit's exported left-hand TCP is turned 180° about its own X axis under the `mirrored-v1` convention, so compared with the same-axes convention **`r4..r6` flip sign and `r1..r3` stay the same**. `tcp.*` and `head.*` are taken the same way. See [What each frame records](../pc/recording.md#53) and [Export formats](../backpack/projects-export.md#lerobot).
 
 ??? question "What are `tcp.*` and `head.*`, and are they in the same world frame?"
-    - **`tcp.*`**: the gripper tip (the midpoint of the two fingers), converted from the tracker pose through the built-in tracker-to-tip transform. The Developer Kit dataset does not carry the raw tracker pose (the `tracker pose` in the Rerun panel is for inspection only); the Backpack Kit's raw MCAP records headset and tracker poses, and what gets exported is the converted `tcp.*`. The gripper's own frame, the tip definition and the tracker mounting position are set by the URDF / MJCF in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description); to change the transform, see [RobotConfig](../pc/recording.md#robotconfig).
+    - **`tcp.*`**: the gripper tip (the midpoint of the two fingers), converted from the tracker pose through the built-in tracker-to-tip transform. The Developer Kit dataset does not carry the raw tracker pose (the `tracker pose` in the Rerun panel is for inspection only); the Backpack Kit's raw MCAP records headset and tracker poses, and what gets exported is the converted `tcp.*`. The gripper's own frame, the tip definition and the tracker mounting position are set by the URDF / MJCF in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description); to change the transform, see [RobotConfig](../pc/recording.md#robotconfig).
     - **`head.*`**: the headset pose, mapped into the same world frame through the same Pico→world transform, with the same layout. It is both an observation and an action: a policy can command the head's orientation just as it commands a gripper.
 
 ## Intrinsics and extrinsics {#calibration}
@@ -103,33 +103,41 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
 
     ```bash
     pip install numpy opencv-python-headless mcap
-    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 5 -o left.png
+    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 300 -o left.png            # single frame
+    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 0 --count 90 -o left.mp4  # 90 consecutive frames to mp4
+    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 300 --no-resize -o crop.png  # crop only, keep the cropped size
+    python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --verify                           # cross-check against cv2.fisheye
     ```
 
     ```python
     #!/usr/bin/env python3
-    """Read the wrist fisheye calibration from an .xhe.mcap, decode one frame,
-    undistort it with the device's recipe, crop the black border and save it.
-
-    Dependencies: pip install numpy opencv-python-headless mcap
-    Usage: python xhe_fisheye.py EP-xxxx.xhe.mcap --side left --frame 5 -o left.png
-    """
+    # Read the wrist fisheye calibration and video from an .xhe.mcap, undistort and crop with the
+    # same geometry the device uses, then save a single frame, several frames or an mp4.
+    # Requires: pip install numpy opencv-python-headless mcap
+    # Usage:
+    #   python xhe_fisheye.py EP.xhe.mcap --side left --frame 300 -o left.png
+    #   python xhe_fisheye.py EP.xhe.mcap --side left --frame 0 --count 90 -o left.mp4
+    #   python xhe_fisheye.py EP.xhe.mcap --side left --frame 300 --no-resize -o crop.png
+    #   python xhe_fisheye.py EP.xhe.mcap --side left --verify
     import argparse, json, os, tempfile
     import numpy as np
     import cv2
+    from mcap.reader import make_reader
 
 
     def read_calibration(path, side):
-        from mcap.reader import make_reader
-        key = f"/camera/{side}/fisheye/h264"
-        with open(path, "rb") as f:
+        key = f'/camera/{side}/fisheye/h264'
+        with open(path, 'rb') as f:
             for md in make_reader(f).iter_metadata():
-                if md.name == "xhe.capture":
-                    episode = json.loads(md.metadata["taccap.recording"])
-                    cameras = json.loads(episode["xumi.camera_calibration.v1"])["cameras"]
+                if md.name == 'xhe.capture':
+                    episode = json.loads(md.metadata['taccap.recording'])
+                    cameras = json.loads(episode['xumi.camera_calibration.v1'])['cameras']
                     if key in cameras:
-                        return cameras[key]
-        raise SystemExit(f"no {key} calibration in {path}")
+                        cal = cameras[key]
+                        if cal.get('rectified'):
+                            raise SystemExit('rectified=true: the pixels are already rectified, do not undistort again')
+                        return cal
+        raise SystemExit(f'{path} has no calibration for {key}')
 
 
     def varint(buf, i):
@@ -143,7 +151,7 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
 
 
     def video_payload(buf):
-        """foxglove.CompressedVideo: take field 3 (the H.264 data) only."""
+        # foxglove.CompressedVideo: take only field 3 (the H.264 data)
         i = 0
         while i < len(buf):
             key, i = varint(buf, i)
@@ -162,37 +170,37 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
         return None
 
 
-    def read_frame(path, side, index):
-        """Write the whole wrist stream to a temp file, decode frame index with OpenCV."""
-        from mcap.reader import make_reader
-        with tempfile.NamedTemporaryFile(suffix=".h264", delete=False) as tmp:
+    def iter_frames(path, side, start, count):
+        # Write the stream to a temp file, decode it with OpenCV, stop after start+count frames
+        with tempfile.NamedTemporaryFile(suffix='.h264', delete=False) as tmp:
             stream = tmp.name
         try:
-            with open(path, "rb") as f, open(stream, "wb") as out:
-                for _, _, msg in make_reader(f).iter_messages(topics=[f"/camera/{side}/wrist/video"]):
+            with open(path, 'rb') as f, open(stream, 'wb') as out:
+                for _, _, msg in make_reader(f).iter_messages(topics=[f'/camera/{side}/wrist/video']):
                     data = video_payload(msg.data)
                     if data:
                         out.write(data)
-            cap, frame = cv2.VideoCapture(stream), None
-            for _ in range(index + 1):
+            cap = cv2.VideoCapture(stream)
+            for index in range(start + count):
                 ok, frame = cap.read()
                 if not ok:
-                    raise SystemExit("decode failed")
+                    raise SystemExit(f'decoding failed at frame {index} (fewer than {start + count} frames?)')
+                if index >= start:
+                    yield index, frame
             cap.release()
-            return frame
         finally:
             os.unlink(stream)
 
 
     def crop_roi(valid, balance):
-        """Largest centred all-valid rectangle (24 bisection steps), then interpolate to the full frame by balance."""
+        # Largest centered all-valid rectangle (24 bisection steps), then interpolate to full frame by balance
         h, w = valid.shape
         integral = np.zeros((h + 1, w + 1), np.int64)
         integral[1:, 1:] = np.cumsum(np.cumsum(~valid, axis=0), axis=1)
 
         def centered(scale):
-            cw, ch = int(np.floor(w * scale + 0.5)), int(np.floor(h * scale + 0.5))
-            cw, ch = min(max(cw, 1), w), min(max(ch, 1), h)
+            cw = min(max(int(np.floor(w * scale + 0.5)), 1), w)
+            ch = min(max(int(np.floor(h * scale + 0.5)), 1), h)
             left, top = (w - cw) // 2, (h - ch) // 2
             return left, top, left + cw, top + ch
 
@@ -208,30 +216,30 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
         k = max(0.0, min(balance, 1.0))
         l = int(np.floor(l * (1 - k) + 0.5)); t = int(np.floor(t * (1 - k) + 0.5))
         r = int(np.floor(r + (w - r) * k + 0.5)); b = int(np.floor(b + (h - b) * k + 0.5))
-        return max(0, l), max(0, t), min(r, w) - max(0, l), min(b, h) - max(0, t)
+        l, t = max(0, l), max(0, t)
+        return l, t, min(r, w) - l, min(b, h) - t
 
 
-    def undistort_and_crop(image, cal):
-        """Same geometry as the device's build_fisheye_undistort_map; output has the input's size."""
-        w, h = cal["source_size"]
-        recipe = cal["rectify_config"]
-        K = np.array(cal["projection"]["camera_matrix"], np.float64)
-        D = np.array(cal["projection"]["distortion_coefficients"], np.float64)
-        balance = float(recipe.get("balance", 0.0))
-        alpha = 1.0 - 0.5 * float(recipe.get("edge_compression", 0.0))
+    def build_maps(cal):
+        # Same geometry as the device's build_fisheye_undistort_map; returns remap tables, valid mask, crop window
+        w, h = cal['source_size']
+        recipe = cal['rectify_config']
+        K = np.array(cal['projection']['camera_matrix'], np.float64)
+        D = np.array(cal['projection']['distortion_coefficients'], np.float64)
+        balance = float(np.clip(recipe.get('balance', 0.0), 0.0, 1.0))
+        alpha = 1.0 - 0.5 * float(np.clip(recipe.get('edge_compression', 0.0), 0.0, 1.0))
 
-        K_new = K.copy()
-        scale = 1.0 - 0.30 * balance          # balance 0 → natural focal, 1 → 0.70
-        K_new[0, 0] *= scale
-        K_new[1, 1] *= scale
+        Kn = K.copy()
+        Kn[0, 0] *= 1.0 - 0.30 * balance   # balance 0: natural focal length, 1: the 0.70 wide view
+        Kn[1, 1] *= 1.0 - 0.30 * balance
 
         xs, ys = np.meshgrid(np.arange(w, dtype=np.float64), np.arange(h, dtype=np.float64))
-        nx = (xs - K_new[0, 2]) / K_new[0, 0]
-        ny = (ys - K_new[1, 2]) / K_new[1, 1]
+        nx = (xs - Kn[0, 2]) / Kn[0, 0]
+        ny = (ys - Kn[1, 2]) / Kn[1, 1]
         r = np.hypot(nx, ny)
         theta = np.arctan(alpha * r) / alpha
         t2 = theta * theta
-        theta_d = theta * (1 + D[0] * t2 + (D[1] * t2 + (D[2] * t2 + D[3] * t2) * t2) * t2)
+        theta_d = theta * (1 + D[0] * t2 + D[1] * t2 ** 2 + D[2] * t2 ** 3 + D[3] * t2 ** 4)
         ratio = np.where(r > 1e-12, theta_d / np.maximum(r, 1e-12), 1.0)
         sx = K[0, 2] + K[0, 0] * nx * ratio
         sy = K[1, 2] + K[1, 1] * ny * ratio
@@ -240,38 +248,71 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
         radius = 0.99 * min(K[0, 2], w - 1 - K[0, 2], K[1, 2], h - 1 - K[1, 2])
         if radius > 0:
             valid &= (sx - K[0, 2]) ** 2 + (sy - K[1, 2]) ** 2 <= radius * radius
-
-        map_x = np.where(valid, sx, -2.0).astype(np.float32)   # -2: no valid source, remap yields black
+        map_x = np.where(valid, sx, -2.0).astype(np.float32)   # -2: no valid source, remap outputs black
         map_y = np.where(valid, sy, -2.0).astype(np.float32)
-        full = cv2.remap(image, map_x, map_y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        return dict(map_x=map_x, map_y=map_y, valid=valid, K=K, Kn=Kn, D=D, alpha=alpha,
+                    balance=balance, size=(w, h), roi=crop_roi(valid, balance))
 
-        l, t, cw, ch = crop_roi(valid, balance)
-        return cv2.resize(full[t:t + ch, l:l + cw], (w, h), interpolation=cv2.INTER_LINEAR), (l, t, cw, ch)
+
+    def verify(m):
+        # Cross-check against OpenCV's own implementation (comparable only when edge_compression=0)
+        if abs(m['alpha'] - 1.0) > 1e-9:
+            print('edge_compression != 0: OpenCV has no equivalent, skipping the cross-check'); return
+        rx, ry = cv2.fisheye.initUndistortRectifyMap(m['K'], m['D'], np.eye(3), m['Kn'], m['size'], cv2.CV_32FC1)
+        err = np.hypot(m['map_x'] - rx, m['map_y'] - ry)[m['valid']]
+        print(f'cv2.fisheye cross-check: {err.size} valid pixels, max error {err.max():.4f} px, mean {err.mean():.5f} px')
+
+
+    def process(frame, m, resize):
+        full = cv2.remap(frame, m['map_x'], m['map_y'], cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        l, t, cw, ch = m['roi']
+        crop = full[t:t + ch, l:l + cw]
+        return cv2.resize(crop, m['size'], interpolation=cv2.INTER_LINEAR) if resize else crop
 
 
     def main():
         ap = argparse.ArgumentParser()
-        ap.add_argument("mcap")
-        ap.add_argument("--side", default="left", choices=["left", "right"])
-        ap.add_argument("--frame", type=int, default=0)
-        ap.add_argument("-o", "--out", default="rectified.png")
+        ap.add_argument('mcap')
+        ap.add_argument('--side', default='left', choices=['left', 'right'])
+        ap.add_argument('--frame', type=int, default=0, help='first frame index')
+        ap.add_argument('--count', type=int, default=1, help='number of consecutive frames')
+        ap.add_argument('--no-resize', action='store_true', help='save the cropped size, do not resize back to the capture size')
+        ap.add_argument('--verify', action='store_true', help='cross-check against cv2.fisheye and exit')
+        ap.add_argument('-o', '--out', default='rectified.png', help='.png / .mp4 / directory')
         args = ap.parse_args()
 
         cal = read_calibration(args.mcap, args.side)
-        image = read_frame(args.mcap, args.side, args.frame)
-        out, roi = undistort_and_crop(image, cal)
-        cv2.imwrite(args.out, out)
-        print("input:", image.shape, "crop roi:", roi, "saved:", args.out, out.shape)
+        m = build_maps(cal)
+        print('source_size:', m['size'], 'balance:', m['balance'], 'alpha:', m['alpha'], 'crop roi:', m['roi'])
+        if args.verify:
+            verify(m); return
+
+        writer = None
+        if args.out.endswith('.png') is False and args.out.endswith('.mp4') is False:
+            os.makedirs(args.out, exist_ok=True)
+        for index, frame in iter_frames(args.mcap, args.side, args.frame, args.count):
+            out = process(frame, m, not args.no_resize)
+            if args.out.endswith('.mp4'):
+                if writer is None:
+                    writer = cv2.VideoWriter(args.out, cv2.VideoWriter_fourcc(*'mp4v'), 30.0, (out.shape[1], out.shape[0]))
+                writer.write(out)
+            else:
+                path = args.out if args.out.endswith('.png') else os.path.join(args.out, f'{index:06d}.png')
+                cv2.imwrite(path, out)
+        if writer is not None:
+            writer.release()
+        print('saved:', args.out, 'output shape:', out.shape)
 
 
-    if __name__ == "__main__":
+    if __name__ == '__main__':
         main()
     ```
 
     Output:
 
     ```text
-    input: (1080, 1920, 3) crop roi: (148, 83, 1623, 913) saved: left.png (1080, 1920, 3)
+    source_size: (1920, 1080) balance: 0.0 alpha: 1.0 crop roi: (104, 58, 1711, 963)
+    saved: left.png output shape: (1080, 1920, 3)
     ```
 
     - The output has the same size as the raw frame (the crop is scaled back); to see the bare crop only, drop `cv2.resize` from the `return` and return the crop directly.

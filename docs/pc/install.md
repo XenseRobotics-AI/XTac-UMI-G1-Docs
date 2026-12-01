@@ -91,7 +91,7 @@
 
     | 包 | 来源 |
     |---|---|
-    | `xense.taccap`（触觉夹爪 SDK） | 唯一的子模块 [`third_party/taccap-gripper`](https://github.com/XenseRobotics-AI/TacCap-Gripper) |
+    | `xense.taccap`（触觉夹爪 SDK） | 唯一的子模块 [`third_party/taccap-gripper`](https://github.com/XenseRobotics-AI/taccap-gripper) |
     | `xensesdk`（视触觉传感器 SDK） | `setup_env.sh --install` 自动安装 |
     | `xensevr_pc_service_sdk`（Pico4） | Python 绑定在主仓库；C SDK（`PXREARobotSDK.h` + `libPXREARobotSDK.so`）取自 [XenseVR PC Service `.deb`](#24)，随新版 `.deb` 更新，不靠重跑 `--install` |
 
@@ -112,7 +112,7 @@
 
     按 `conda_environment.yaml` 更新环境，从 `pyproject.toml` 装主包，装 `xensesdk` 与 XenseVR PC Service 守护进程，再编译 `xensevr_pc_service_sdk` 与 `xense.taccap`。PC Service 的 `.deb`：
 
-    - **下载**：从 [v0.2.1 release](https://github.com/XenseRobotics-AI/XenseVR-PC-Service/releases/tag/v0.2.1) 取当前架构的包（约 110MB），`$XENSEVR_DEB_URL` 可覆盖地址；下载失败则 `--install` 停下，离线或打过补丁的包用 `$XENSEVR_DEB` 指向本地文件。
+    - **下载**：从 [v0.2.1 release](https://github.com/XenseRobotics-AI/xensevr-pc-service/releases/tag/v0.2.1) 取当前架构的包（约 110MB），`$XENSEVR_DEB_URL` 可覆盖地址；下载失败则 `--install` 停下，离线或打过补丁的包用 `$XENSEVR_DEB` 指向本地文件。
     - **安装**：`sudo dpkg -i` 装到 `/opt/apps/roboticsservice`；同版本已装则跳过，下了一半的文件会复用。
     - **版本**：v0.2.1 重编了 C SDK，v0.2.0 会拿旧 SDK 编 Pico4 绑定；[头显双目与头部位姿](recording.md#56)需 PC Service ≥ v0.2.0，追踪器不受影响。
 

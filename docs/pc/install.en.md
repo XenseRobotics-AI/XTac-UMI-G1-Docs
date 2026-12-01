@@ -91,7 +91,7 @@ Both paths produce the same collection environment, and both need internet acces
 
     | Package | Source |
     |---|---|
-    | `xense.taccap` (tactile gripper SDK) | The only submodule, [`third_party/taccap-gripper`](https://github.com/XenseRobotics-AI/TacCap-Gripper) |
+    | `xense.taccap` (tactile gripper SDK) | The only submodule, [`third_party/taccap-gripper`](https://github.com/XenseRobotics-AI/taccap-gripper) |
     | `xensesdk` (visuotactile sensor SDK) | Installed automatically by `setup_env.sh --install` |
     | `xensevr_pc_service_sdk` (Pico4U) | Python bindings in the main repo; the C SDK (`PXREARobotSDK.h` + `libPXREARobotSDK.so`) comes from the [XenseVR PC Service `.deb`](#24) and is updated by a new `.deb`, not by re-running `--install` |
 
@@ -112,7 +112,7 @@ Both paths produce the same collection environment, and both need internet acces
 
     It updates the environment from `conda_environment.yaml`, installs the main package from `pyproject.toml`, installs `xensesdk` and the XenseVR PC Service daemon, then builds `xensevr_pc_service_sdk` and `xense.taccap`. About the PC Service `.deb`:
 
-    - **Download**: the package for the current architecture (about 110MB) comes from the [v0.2.1 release](https://github.com/XenseRobotics-AI/XenseVR-PC-Service/releases/tag/v0.2.1); `$XENSEVR_DEB_URL` overrides the URL. If the download fails, `--install` stops; for an offline or patched package, point `$XENSEVR_DEB` at a local file.
+    - **Download**: the package for the current architecture (about 110MB) comes from the [v0.2.1 release](https://github.com/XenseRobotics-AI/xensevr-pc-service/releases/tag/v0.2.1); `$XENSEVR_DEB_URL` overrides the URL. If the download fails, `--install` stops; for an offline or patched package, point `$XENSEVR_DEB` at a local file.
     - **Install**: `sudo dpkg -i` into `/opt/apps/roboticsservice`; skipped if the same version is installed, and a partial download is reused.
     - **Version**: v0.2.1 rebuilt the C SDK, while v0.2.0 would build the Pico4 bindings against the old SDK. The [headset stereo view and head pose](recording.md#56) need PC Service ≥ v0.2.0; the tracker is unaffected.
 

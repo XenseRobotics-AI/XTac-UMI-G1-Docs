@@ -6,7 +6,7 @@ First confirm the devices work with `lerobot-teleoperate`, then record a `LeRobo
 
 - `taccap_gripper` recording is self-driven; there are no `--teleop.*` arguments.
 - Shifted-frame pairing: the observation from step *t-1* is paired with the pose from step *t* as its action (EEF TCP pose + normalized `gripper.pos`, plus the headset pose with the [head camera](#56) on), so each episode is one frame shorter.
-- `tcp.*` is the gripper tip, not the tracker, derived from the tracker pose through a built-in mount transform (one per side); the tip and tracker positions are defined in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description).
+- `tcp.*` is the gripper tip, not the tracker, derived from the tracker pose through a built-in mount transform (one per side); the tip and tracker positions are defined in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description).
 - The world frame is gravity-aligned, X forward / Y left / Z up, frozen the instant XTac UMI XR starts; see [frame alignment](../common/pico4.md#pico-frame).
 - `--display_data=true` opens Rerun's `/world` 3D view (`--show_trajectory=false` turns the trail off); see [Coordinate frames · The pose view during collection](../common/coordinates.md#world-view).
 
@@ -143,7 +143,7 @@ For the complete definitions see lerobot's official [recording guide](https://hu
 | `robot.enable_gripper` / `robot.enable_imu` | `true` / `false` | The gripper's own readings / the IMU channel |
 | `robot.gripper_stream_hz` | `100` | Rate at which the leader firmware pushes encoder (and, when enabled, IMU) readings; `0` polls every frame; falls back to polling with a warning if the stream fails |
 | `robot.gripper_open_rad` | `1.7` | **Follower only**; a leader uses the measured travel limit in its firmware and is refused if uncalibrated, see [Gripper calibration (zero + travel)](calibration.md#41) |
-| `robot.tracker_to_ee_pos` | `None` | Override the tracker-to-gripper-tip translation; `None` = built-in value (matches [XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description)) |
+| `robot.tracker_to_ee_pos` | `None` | Override the tracker-to-gripper-tip translation; `None` = built-in value (matches [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)) |
 | `robot.tracker_to_ee_quat` | `None` | Override the tracker-to-gripper-tip rotation |
 | `robot.tracker_wait_timeout` | `10.0` | Seconds to wait for tracker data |
 

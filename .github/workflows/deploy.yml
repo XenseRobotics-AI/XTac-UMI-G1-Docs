@@ -1,13 +1,13 @@
 name: Deploy docs
 
 # 站点从 gh-pages 分支发布(仓库 Settings → Pages → Source 选 gh-pages / root):
-#   main → vA.B.C/ 子目录  https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/vA.B.C/
+#   main → vA.B.C/ 子目录  https://xenserobotics-ai.github.io/xtac-umi-g1-docs/vA.B.C/
 #          A.B.C 是发布的软件版本(XTac-UMI Collector 版本),不是文档仓库版本:
 #          先读页脚「文档 vX.Y.Z」,再到 docs/common/reference.md 版本表里查它配套的 Collector 版本。
 #          同一 Collector 版本重发会覆盖该目录(放该版本最新的文档)。
 #          根目录与 latest/ 只放跳转桩,指向最新版本;versions.json 驱动顶栏的版本下拉框。
 #          根目录的维护见 scripts/site_versions.py。
-#   dev  → dev/vA.B.C/ 子目录  https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/dev/vA.B.C/
+#   dev  → dev/vA.B.C/ 子目录  https://xenserobotics-ai.github.io/xtac-umi-g1-docs/dev/vA.B.C/
 #          预览站与正式站同一布局:dev/ 与 dev/latest/ 只放跳转桩,dev/versions.json 驱动预览站自己的版本下拉框,
 #          下拉框里只有各版本的预览版,不会跳回正式站。
 # 自己用 git + rsync 写 gh-pages,能精确控制删除范围:
@@ -49,7 +49,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE_BASE: https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs
+  SITE_BASE: https://xenserobotics-ai.github.io/xtac-umi-g1-docs
 
 jobs:
   deploy:
@@ -89,6 +89,25 @@ jobs:
           echo "url=${SITE_BASE}/${root}${version}/" >> "${GITHUB_OUTPUT}"
           echo "target=${target}" >> "${GITHUB_OUTPUT}"
           echo "发布 ${{ github.ref_name }} → ${target}"
+
+      # 仓库于 2026-12-02 由 XTac-UMI-G1-Docs 改名为小写 xtac-umi-g1-docs,Pages 路径随之变化且旧路径不跳转。
+      # 补发改名前的旧提交时,源码里仍是旧站点地址;先统一换成当前 SITE_BASE,
+      # 否则 canonical、sitemap、英文旧地址跳转和文内绝对链接都会指向已 404 的旧路径。
+      - name: 统一改名前的旧站点地址
+        working-directory: src
+        run: |
+          set -euo pipefail
+          # 站点地址(Pages 路径区分大小写,必须换);仓库链接与页头仓库名(github.com 不区分大小写,换掉以免显示旧名)
+          old_site='https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs'
+          old_repo='XenseRobotics-AI/XTac-UMI-G1-Docs'
+          files="$(grep -rlF -e "${old_site}" -e "${old_repo}" mkdocs.yml docs || true)"
+          if [[ -n "${files}" ]]; then
+              echo "${files}" | xargs sed -i -e "s#${old_site}#${SITE_BASE}#g" \
+                  -e "s#${old_repo}#XenseRobotics-AI/${{ github.event.repository.name }}#g"
+          fi
+          left="$(grep -rF -e "${old_site}" -e "${old_repo}" mkdocs.yml docs | wc -l || true)"
+          echo "替换文件数: $(echo -n "${files}" | grep -c . || true),残留旧地址: ${left}"
+          [[ "${left}" -eq 0 ]]
 
       - uses: actions/setup-python@v5
         with:

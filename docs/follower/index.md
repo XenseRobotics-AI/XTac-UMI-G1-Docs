@@ -1,6 +1,6 @@
 # 从夹爪概览
 
-从夹爪（Follower）装在机器人末端，由电机驱动开合，执行主夹爪采集到的动作。本章讲怎样用 `xense.taccap` SDK 控制它，按 [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper) **v0.5.1** 编写，背包版与 PC 版都适用；标注「0.4.4 起」的功能需要 0.4.4 及以上。
+从夹爪（Follower）装在机器人末端，由电机驱动开合，执行主夹爪采集到的动作。本章讲怎样用 `xense.taccap` SDK 控制它，按 [TacCap-Gripper](https://github.com/XenseRobotics-AI/taccap-gripper) **v0.5.1** 编写，背包版与 PC 版都适用；标注「0.4.4 起」的功能需要 0.4.4 及以上。
 
 ![XTac UMI G1 从夹爪](../assets/product/follower-scene-front.webp){ width="720" }
 
@@ -52,4 +52,4 @@
 4. 写自己的程序：[API 与示例](api.md)
 5. 升级固件：[固件与电机升级](firmware.md)
 6. 出问题时：[从夹爪故障排查](troubleshooting.md)
-7. 加进机器人模型：[XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description)（URDF、Xacro、MJCF、USD，支持 ROS 2）
+7. 加进机器人模型：[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)（URDF、Xacro、MJCF、USD，支持 ROS 2）

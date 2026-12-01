@@ -110,27 +110,27 @@
 
 相对 0.4.6 的变化：
 
-1. **夹爪固件须先升到 1.2.7**：0.4.7 要求主夹爪固件 ≥ 1.2.7，低于此版本拒绝开录。升级包不含夹爪固件，**先在 0.4.6 上刷好固件，再导入 0.4.7 升级包**，见[升级顺序](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/backpack/update/#order)。
-2. **录制中 USB 设备断连即停录**：夹爪，或本条用到的腕部鱼眼、视触觉相机掉线时，自动停止并判为失败，设备恢复后需重新开录，见[录制中 USB 设备断连](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/backpack/monitor-record/#usb-disconnect)。
-3. **相机帧率偏低提示**：录制卡实时提示「帧率偏低」；停录时某路偏低时长超过本条的 5%，标为「数据可疑」，见[停止后](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/backpack/monitor-record/#record-stop)。
-4. **语音播报**：可选播报位置（Pico / 背包）；新增「夹爪左右放反」「左夹爪断开连接」「右夹爪断开连接」「夹爪开录位置超出有效范围」四句，见[语音播报](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/backpack/gripper/#voice-cues)。
-5. **开录初始位置**：位姿视图可显示双手应在的范围（开录包围盒）；越界提示写明哪只手往哪个方向超出多少厘米，见[开录初始位姿检查](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/backpack/monitor-record/#initial-pose)。
+1. **夹爪固件须先升到 1.2.7**：0.4.7 要求主夹爪固件 ≥ 1.2.7，低于此版本拒绝开录。升级包不含夹爪固件，**先在 0.4.6 上刷好固件，再导入 0.4.7 升级包**，见[升级顺序](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/update/#order)。
+2. **录制中 USB 设备断连即停录**：夹爪，或本条用到的腕部鱼眼、视触觉相机掉线时，自动停止并判为失败，设备恢复后需重新开录，见[录制中 USB 设备断连](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#usb-disconnect)。
+3. **相机帧率偏低提示**：录制卡实时提示「帧率偏低」；停录时某路偏低时长超过本条的 5%，标为「数据可疑」，见[停止后](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#record-stop)。
+4. **语音播报**：可选播报位置（Pico / 背包）；新增「夹爪左右放反」「左夹爪断开连接」「右夹爪断开连接」「夹爪开录位置超出有效范围」四句，见[语音播报](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/gripper/#voice-cues)。
+5. **开录初始位置**：位姿视图可显示双手应在的范围（开录包围盒）；越界提示写明哪只手往哪个方向超出多少厘米，见[开录初始位姿检查](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#initial-pose)。
 6. **Tracker 电量**：位姿视图显示左右 Tracker 电量。
-7. **清理残留数据**：系统 → 设备信息可扫描并勾选清理设备上的残留文件，见[设备信息](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/backpack/system/#device-info)。
+7. **清理残留数据**：系统 → 设备信息可扫描并勾选清理设备上的残留文件，见[设备信息](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/system/#device-info)。
 8. **项目与任务**：按项目、任务名称搜索并高亮；不能新建重名的项目，或同一项目下重名的任务。关闭实时预览后，相机卡片中央以大号数字显示帧率。
 9. **导出时间对齐**：训练数据导出时各路相机分别取最近帧，位姿与开合度按帧时刻插值。**升级后已有导出会显示需要重新导出**；原始录制格式不变。
-10. **不再提供手动回滚**：升级包默认不带「回滚到上一版本」入口；升级失败时自动回退上一版本的保护保留，见[回滚](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/backpack/update/#rollback)。
+10. **不再提供手动回滚**：升级包默认不带「回滚到上一版本」入口；升级失败时自动回退上一版本的保护保留，见[回滚](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/update/#rollback)。
 11. **配套头显应用**：XTac UMI XR 升到 0.3.9（Tracker 电量由头显应用上报）。
-12. **原始 MCAP 下载**：工程模式下可按单条录制下载保留在设备上的原始 MCAP，用于技术支持与数据分析；电脑、手机端均有入口，见[下载原始录制](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/backpack/projects-export/#raw-mcap)。
+12. **原始 MCAP 下载**：工程模式下可按单条录制下载保留在设备上的原始 MCAP，用于技术支持与数据分析；电脑、手机端均有入口，见[下载原始录制](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/projects-export/#raw-mcap)。
 
 ### 0.4.6（2026-10-27） {#v046}
 
 相对 0.4.3 的变化：
 
-1. **开录初始位姿检查**：录头显画面的模式，开录前检查双手是否在身体前下方的初始范围内，不在就拒绝开录；范围按项目的头显佩戴方式选用，见[开录初始位姿检查](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/backpack/monitor-record/#initial-pose)。
+1. **开录初始位姿检查**：录头显画面的模式，开录前检查双手是否在身体前下方的初始范围内，不在就拒绝开录；范围按项目的头显佩戴方式选用，见[开录初始位姿检查](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#initial-pose)。
 2. **开录前自动重置坐标系**：每次开录前，设备先让头显重置世界坐标系，并核对左右 tracker 没有拿反。
-3. **新建项目新增两项**：「头显佩戴方式」（戴头 / 挂脖，仅录头显画面的模式）与「导出质量」（高质量 / 标准 / 紧凑），都是建完固定，见[选项目与任务](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/backpack/monitor-record/#project-task)。
-4. **导出数据的位姿以每条开录时的头显为原点**：每条录制的第 0 帧头显位置为原点、朝向为 X 轴，Z 轴仍朝上，见[坐标系 · 导出数据的原点](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/common/coordinates/#episode-origin)。位姿改为插值对齐，相机帧时刻更准；左手 TCP 改用镜像约定（`tcp_frame_convention = mirrored-v1`）。
+3. **新建项目新增两项**：「头显佩戴方式」（戴头 / 挂脖，仅录头显画面的模式）与「导出质量」（高质量 / 标准 / 紧凑），都是建完固定，见[选项目与任务](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#project-task)。
+4. **导出数据的位姿以每条开录时的头显为原点**：每条录制的第 0 帧头显位置为原点、朝向为 X 轴，Z 轴仍朝上，见[坐标系 · 导出数据的原点](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/common/coordinates/#episode-origin)。位姿改为插值对齐，相机帧时刻更准；左手 TCP 改用镜像约定（`tcp_frame_convention = mirrored-v1`）。
 5. **升级后需要重新导出**：位姿数值整体变化，升级前已导出或已上传的数据集会显示需重新导出；新旧导出不要混在同一个数据集里。原始录制不受影响。
 6. **导出与上传**：下载、上传、归档、删除都要先勾选录制；上传前列出本次文件清单，确认后才开始；上传时显示速度和当前组预计剩余时间；新增腾讯云 COS 上传后端。删除录制时一并清理它的导出产物。
 7. **诊断包**：系统 → 设备信息可一键下载加密诊断包（运行日志、内核日志与版本信息），报修时交给技术支持。
@@ -160,4 +160,4 @@
 1. 选中项目或头显重连后，自动同步头显的单目 / 双目、分辨率与图像源；开录前再核对一次，未确认则不开录。
 2. 新建项目可以选择头显的鱼眼原图或去畸变画面。
 
-升级步骤与回滚见[升级与 OTA](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/backpack/update/)；升级遇到问题联系[支持](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/v0.4.7/common/reference/#support)。
+升级步骤与回滚见[升级与 OTA](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/update/)；升级遇到问题联系[支持](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/common/reference/#support)。

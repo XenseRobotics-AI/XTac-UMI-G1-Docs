@@ -1,6 +1,6 @@
 # SDK 与二次开发
 
-`xense.taccap`（仓库 [TacCap-Gripper](https://github.com/XenseRobotics-AI/TacCap-Gripper)）是 XTac UMI G1 夹爪的开发包，提供 Python 与 C++ 两种接口，用于自己编写程序读取主夹爪、控制从夹爪。本页按 SDK 0.5.1 编写。
+`xense.taccap`（仓库 [TacCap-Gripper](https://github.com/XenseRobotics-AI/taccap-gripper)）是 XTac UMI G1 夹爪的开发包，提供 Python 与 C++ 两种接口，用于自己编写程序读取主夹爪、控制从夹爪。本页按 SDK 0.5.1 编写。
 
 ## 能做什么 {#scope}
 
@@ -57,7 +57,7 @@ add_subdirectory(path/to/TacCap-Gripper taccap-gripper-build)
 target_link_libraries(my_target PRIVATE taccap_core)
 ```
 
-编译使用上面单独安装时创建的 `taccap` 环境，其中已含全部编译依赖。C++ 接口与 Python 同名，位于 `xense::taccap` 命名空间。ROS 2 里的夹爪模型（URDF / Xacro）见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/XTac-UMI-Description)。
+编译使用上面单独安装时创建的 `taccap` 环境，其中已含全部编译依赖。C++ 接口与 Python 同名，位于 `xense::taccap` 命名空间。ROS 2 里的夹爪模型（URDF / Xacro）见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)。
 
 ## API 要点 {#api}
 
@@ -190,7 +190,7 @@ python python/examples/rerun_viewer.py left --save rig.rrd --duration 20   # 存
 
 ## 从旧版本迁移 {#migrate}
 
-完整变更见 SDK 的 [CHANGELOG](https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.1/CHANGELOG.md)。文档从 SDK 0.4.3 起记录迁移要点。
+完整变更见 SDK 的 [CHANGELOG](https://github.com/XenseRobotics-AI/taccap-gripper/blob/v0.5.1/CHANGELOG.md)。文档从 SDK 0.4.3 起记录迁移要点。
 
 **0.4.3 → 0.4.4**（接口不变）
 
