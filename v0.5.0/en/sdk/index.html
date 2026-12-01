@@ -2098,7 +2098,7 @@
 
 
 <h1 id="sdk--development">SDK &amp; development<a class="headerlink" href="#sdk--development" title="锚点链接">¶</a></h1>
-<p><code>xense.taccap</code> (repository <a href="https://github.com/XenseRobotics-AI/TacCap-Gripper">TacCap-Gripper</a>) is the SDK for the XTac UMI G1 grippers. It provides both Python and C++ interfaces, for writing your own programs that read the leader gripper and control the follower gripper. This page is written for SDK 0.5.1.</p>
+<p><code>xense.taccap</code> (repository <a href="https://github.com/XenseRobotics-AI/taccap-gripper">TacCap-Gripper</a>) is the SDK for the XTac UMI G1 grippers. It provides both Python and C++ interfaces, for writing your own programs that read the leader gripper and control the follower gripper. This page is written for SDK 0.5.1.</p>
 <h2 id="scope">What it can do<a class="headerlink" href="#scope" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2162,7 +2162,7 @@
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">add_subdirectory</span><span class="p">(</span><span class="s">path/to/TacCap-Gripper</span><span class="w"> </span><span class="s">taccap-gripper-build</span><span class="p">)</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_target</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">taccap_core</span><span class="p">)</span>
 </span></code></pre></div>
-<p>For the build environment use the <code>taccap</code> environment created by the standalone install above; it has every build dependency. The C++ interface uses the same names as Python, in the <code>xense::taccap</code> namespace. For gripper models in ROS 2 (URDF / Xacro), see <a href="https://github.com/XenseRobotics-AI/XTac-UMI-Description">XTac-UMI-Description</a>.</p>
+<p>For the build environment use the <code>taccap</code> environment created by the standalone install above; it has every build dependency. The C++ interface uses the same names as Python, in the <code>xense::taccap</code> namespace. For gripper models in ROS 2 (URDF / Xacro), see <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>.</p>
 <h2 id="api">API essentials<a class="headerlink" href="#api" title="锚点链接">¶</a></h2>
 <p>Examples are in Python. For full documentation use <code>help()</code>, for example <code>help(t.FollowerGripper)</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">xense.taccap</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">t</span>
@@ -2300,7 +2300,7 @@ Firmware upgrades: for a leader gripper see <a href="../pc/versions/#ota">Firmwa
 <p>The collection environment has no visuotactile inference engine, so marker flow, resultant force and depth fail with <code>No module named 'onnxruntime'</code>. When running in the collection environment, add <code>--no-force</code> to <code>rerun_viewer.py</code> and <code>gripper_console.py --rerun</code>, and <code>--outputs rectify,difference</code> to <code>tactile_sensor.py</code>. The standalone <code>taccap</code> environment does not have this limit.</p>
 </div>
 <h2 id="migrate">Migrating from older versions<a class="headerlink" href="#migrate" title="锚点链接">¶</a></h2>
-<p>The full list of changes is in the SDK's <a href="https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.1/CHANGELOG.md">CHANGELOG</a>. These notes start from SDK 0.4.3.</p>
+<p>The full list of changes is in the SDK's <a href="https://github.com/XenseRobotics-AI/taccap-gripper/blob/v0.5.1/CHANGELOG.md">CHANGELOG</a>. These notes start from SDK 0.4.3.</p>
 <p><strong>0.4.3 → 0.4.4</strong> (no API changes)</p>
 <ul>
 <li>New <a href="#tactile">visuotactile</a> and <a href="#full-chain">full-chain check</a> examples.</li>

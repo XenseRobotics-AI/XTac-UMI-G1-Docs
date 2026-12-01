@@ -2098,7 +2098,7 @@
 
 
 <h1 id="sdk-与二次开发">SDK 与二次开发<a class="headerlink" href="#sdk-与二次开发" title="锚点链接">¶</a></h1>
-<p><code>xense.taccap</code>（仓库 <a href="https://github.com/XenseRobotics-AI/TacCap-Gripper">TacCap-Gripper</a>）是 XTac UMI G1 夹爪的开发包，提供 Python 与 C++ 两种接口，用于自己编写程序读取主夹爪、控制从夹爪。本页按 SDK 0.5.1 编写。</p>
+<p><code>xense.taccap</code>（仓库 <a href="https://github.com/XenseRobotics-AI/taccap-gripper">TacCap-Gripper</a>）是 XTac UMI G1 夹爪的开发包，提供 Python 与 C++ 两种接口，用于自己编写程序读取主夹爪、控制从夹爪。本页按 SDK 0.5.1 编写。</p>
 <h2 id="scope">能做什么<a class="headerlink" href="#scope" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2162,7 +2162,7 @@
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">add_subdirectory</span><span class="p">(</span><span class="s">path/to/TacCap-Gripper</span><span class="w"> </span><span class="s">taccap-gripper-build</span><span class="p">)</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_target</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">taccap_core</span><span class="p">)</span>
 </span></code></pre></div>
-<p>编译使用上面单独安装时创建的 <code>taccap</code> 环境，其中已含全部编译依赖。C++ 接口与 Python 同名，位于 <code>xense::taccap</code> 命名空间。ROS 2 里的夹爪模型（URDF / Xacro）见 <a href="https://github.com/XenseRobotics-AI/XTac-UMI-Description">XTac-UMI-Description</a>。</p>
+<p>编译使用上面单独安装时创建的 <code>taccap</code> 环境，其中已含全部编译依赖。C++ 接口与 Python 同名，位于 <code>xense::taccap</code> 命名空间。ROS 2 里的夹爪模型（URDF / Xacro）见 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>。</p>
 <h2 id="api">API 要点<a class="headerlink" href="#api" title="锚点链接">¶</a></h2>
 <p>示例为 Python；完整说明可用 <code>help()</code> 查看，例如 <code>help(t.FollowerGripper)</code>。</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">xense.taccap</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">t</span>
@@ -2300,7 +2300,7 @@
 <p>数采环境不带视触觉推理引擎，标记点位移、合力和深度会报 <code>No module named 'onnxruntime'</code>。在数采环境里运行时，<code>rerun_viewer.py</code> 和 <code>gripper_console.py --rerun</code> 加 <code>--no-force</code>，<code>tactile_sensor.py</code> 加 <code>--outputs rectify,difference</code>。单独安装的 <code>taccap</code> 环境没有这个限制。</p>
 </div>
 <h2 id="migrate">从旧版本迁移<a class="headerlink" href="#migrate" title="锚点链接">¶</a></h2>
-<p>完整变更见 SDK 的 <a href="https://github.com/XenseRobotics-AI/TacCap-Gripper/blob/v0.5.1/CHANGELOG.md">CHANGELOG</a>。文档从 SDK 0.4.3 起记录迁移要点。</p>
+<p>完整变更见 SDK 的 <a href="https://github.com/XenseRobotics-AI/taccap-gripper/blob/v0.5.1/CHANGELOG.md">CHANGELOG</a>。文档从 SDK 0.4.3 起记录迁移要点。</p>
 <p><strong>0.4.3 → 0.4.4</strong>（接口不变）</p>
 <ul>
 <li>新增<a href="#tactile">视触觉</a>与<a href="#full-chain">全链路检查</a>示例。</li>

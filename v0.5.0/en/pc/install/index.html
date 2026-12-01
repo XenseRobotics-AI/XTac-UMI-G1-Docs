@@ -2249,7 +2249,7 @@
 <tbody>
 <tr>
 <td><code>xense.taccap</code> (tactile gripper SDK)</td>
-<td>The only submodule, <a href="https://github.com/XenseRobotics-AI/TacCap-Gripper"><code>third_party/taccap-gripper</code></a></td>
+<td>The only submodule, <a href="https://github.com/XenseRobotics-AI/taccap-gripper"><code>third_party/taccap-gripper</code></a></td>
 </tr>
 <tr>
 <td><code>xensesdk</code> (visuotactile sensor SDK)</td>
@@ -2271,7 +2271,7 @@
 </span></code></pre></div>
 <p>It updates the environment from <code>conda_environment.yaml</code>, installs the main package from <code>pyproject.toml</code>, installs <code>xensesdk</code> and the XenseVR PC Service daemon, then builds <code>xensevr_pc_service_sdk</code> and <code>xense.taccap</code>. About the PC Service <code>.deb</code>:</p>
 <ul>
-<li><strong>Download</strong>: the package for the current architecture (about 110MB) comes from the <a href="https://github.com/XenseRobotics-AI/XenseVR-PC-Service/releases/tag/v0.2.1">v0.2.1 release</a>; <code>$XENSEVR_DEB_URL</code> overrides the URL. If the download fails, <code>--install</code> stops; for an offline or patched package, point <code>$XENSEVR_DEB</code> at a local file.</li>
+<li><strong>Download</strong>: the package for the current architecture (about 110MB) comes from the <a href="https://github.com/XenseRobotics-AI/xensevr-pc-service/releases/tag/v0.2.1">v0.2.1 release</a>; <code>$XENSEVR_DEB_URL</code> overrides the URL. If the download fails, <code>--install</code> stops; for an offline or patched package, point <code>$XENSEVR_DEB</code> at a local file.</li>
 <li><strong>Install</strong>: <code>sudo dpkg -i</code> into <code>/opt/apps/roboticsservice</code>; skipped if the same version is installed, and a partial download is reused.</li>
 <li><strong>Version</strong>: v0.2.1 rebuilt the C SDK, while v0.2.0 would build the Pico4 bindings against the old SDK. The <a href="../recording/#56">headset stereo view and head pose</a> need PC Service ≥ v0.2.0; the tracker is unaffected.</li>
 </ul>
